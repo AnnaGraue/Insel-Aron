@@ -332,6 +332,8 @@ export const BUILD: Record<string, (k: Kit) => void> = {
 
   segelboot: (k) => boat(k, '#fff8e4', '#3b6f9c'),
   segelboot2: (k) => boat(k, '#f3e8d2', '#d9534a'),
+  /** Arons Segelboot am Steg (ohne Boje) */
+  segelboot3: (k) => boat(k, '#fff8e4', '#2fa84f', false),
 
   /** Wasserfontäne weit draußen */
   fontaene: (k) => {
@@ -964,7 +966,7 @@ function stall(k: Kit, stripe: string, goods: string[]) {
 }
 
 /** Segelboot an der Boje: Rumpf, Mast, Baum mit grauer Persenning (liegt im Wasser) */
-function boat(k: Kit, hull: string, stripe: string) {
+function boat(k: Kit, hull: string, stripe: string, buoy = true) {
   const y = -0.45
   const shape = new THREE.Shape()
   shape.moveTo(-1.9, 0)
@@ -981,7 +983,20 @@ function boat(k: Kit, hull: string, stripe: string) {
   // Persenning über dem Baum
   k.solid.push(prism(2.4, 0.5, 0.95, '#9aa3ad', [-0.7, y + 0.62, 0]))
   // Boje
-  k.solid.push(S(0.22, '#ff8a3d', [3.1, y + 0.06, 0.4], 1, 1))
+  if (buoy) k.solid.push(S(0.22, '#ff8a3d', [3.1, y + 0.06, 0.4], 1, 1))
+  // ohne Boje heißt: Arons Boot, das fährt – also Segel hoch (Großsegel hinten, Fock vorn)
+  if (!buoy) {
+    const tri = (pts: [number, number][]) => {
+      const sh = new THREE.Shape()
+      sh.moveTo(pts[0][0], pts[0][1])
+      for (const [x, yy] of pts.slice(1)) sh.lineTo(x, yy)
+      sh.closePath()
+      return new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false })
+    }
+    k.solid.push(tint(place(tri([[0.28, y + 1.2], [-2.0, y + 1.2], [0.28, y + 4.9]]), { p: [0, 0, -0.025] }), '#fff8e4'))
+    k.solid.push(tint(place(tri([[0.45, y + 1.3], [2.05, y + 1.3], [0.45, y + 4.2]]), { p: [0, 0, -0.025] }), '#ff8a3d'))
+    k.solid.push(B(0.3, 0.16, 0.05, '#ff4f6d', [0.5, y + 5.2, 0]))
+  }
 }
 
 function build(defs: PieceDef[], site: Site) {

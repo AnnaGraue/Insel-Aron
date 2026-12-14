@@ -633,4 +633,224 @@ function Cockpit() {
   )
 }
 
-export const ARON_GAMES: Record<AronGameKind, () => ReactNode> = { torwurf: Torwurf, slalom: Slalom, sup: Sup, tacho: Tacho, grillen: Grillen, kanu: Kanu, fahrschule: Fahrschule, cockpit: Cockpit }
+// ---------------------------------------------------------------- Wellenreiten (Boje im Meer)
+
+const WAVES = 6
+/** Eine Welle rollt von links durchs Bild; tippe, wenn sie unter dem Boot ist */
+function Wellen() {
+  const [x, setX] = useState(-30)
+  const [wave, setWave] = useState(0)
+  const [hits, setHits] = useState(0)
+  const [flash, setFlash] = useState<'hit' | 'miss' | null>(null)
+  const speed = useRef(2.6)
+  const done = wave >= WAVES
+  const medal = grade(hits, 3, 5)
+  useTicker(!done && !flash, 30, () => {
+    setX((v) => {
+      const n = v + speed.current
+      if (n > 230) {
+        // verpasst: die Welle ist durch
+        setFlash('miss')
+        pop(0.5)
+        window.setTimeout(() => {
+          setFlash(null)
+          setWave((w) => w + 1)
+        }, 450)
+        return -30
+      }
+      return n
+    })
+  })
+  const ride = () => {
+    if (done || flash) return
+    const hit = Math.abs(x - 100) < 20
+    setFlash(hit ? 'hit' : 'miss')
+    if (hit) {
+      chime([659, 880], 0.06, 0.1)
+      setHits((h) => h + 1)
+    } else thud(0.8)
+    window.setTimeout(() => {
+      setFlash(null)
+      setX(-30)
+      speed.current = 2.6 + wave * 0.4
+      setWave((w) => w + 1)
+      if (wave + 1 >= WAVES) window.setTimeout(sparkle, 300)
+    }, 450)
+  }
+  return (
+    <Shell title={title('wellen')} hint={done ? doneHint(medal) : `Tipp, wenn die Welle unterm Boot ist! ${hits} von ${WAVES}`} done={done} onDone={() => finish([medal])}>
+      <svg viewBox="0 0 200 150" className="game-art" onPointerDown={ride}>
+        <rect x="0" y="0" width="200" height="150" fill="#bfe6f2" />
+        <circle cx="160" cy="30" r="12" fill="#ffd23f" />
+        <rect x="0" y="80" width="200" height="70" fill="#4fb2e6" />
+        {!done && <path d={`M${x - 30} 80q15-32 30 0t30 0`} fill="#7fd0f5" stroke="#fff" strokeWidth="3" />}
+        <g className={flash === 'hit' ? 'drop' : ''} style={{ transform: flash === 'hit' ? 'translateY(-14px)' : 'none', transition: 'transform 0.2s' }}>
+          <path d="M78 86h44l-6 12H84Z" fill="#8c8c8c" />
+          <rect x="84" y="80" width="32" height="8" rx="3" fill="#3f4a5e" />
+          <circle cx="100" cy="72" r="7" fill="#f3c9a5" />
+          <rect x="93" y="79" width="14" height="10" rx="4" fill="#3bb2a0" />
+        </g>
+        {flash === 'miss' && <text x="100" y="60" textAnchor="middle" fontSize="16" fontWeight="800" fill="#3a2c28" fontFamily="Fredoka, sans-serif">Platsch!</text>}
+        {done && <MedalBadge medal={medal} />}
+      </svg>
+      <Scoreboard now={hits} max={WAVES} />
+      {!done && (
+        <div className="game-choices">
+          <button onPointerDown={ride}>
+            <b>🌊</b>
+            Jetzt!
+          </button>
+        </div>
+      )}
+    </Shell>
+  )
+}
+
+// ---------------------------------------------------------------- Regatta (Boje im Meer)
+
+const WINDS = ['Links', 'Mitte', 'Rechts']
+const LEGS = 8
+/** Der Wind kommt von einer Seite: segel dorthin, bevor er dreht */
+function Regatta() {
+  const [wind, setWind] = useState(1)
+  const [leg, setLeg] = useState(0)
+  const [ok, setOk] = useState(0)
+  const [pick, setPick] = useState<number | null>(null)
+  const [timer, setTimer] = useState(100)
+  const done = leg >= LEGS
+  const medal = grade(ok, 5, 8)
+  const next = (good: boolean) => {
+    if (good) {
+      chime([784, 1046.5], 0.06, 0.1)
+      setOk((o) => o + 1)
+    } else pop(0.6)
+    window.setTimeout(() => {
+      setPick(null)
+      setWind((w) => (w + 1 + Math.floor(Math.random() * 2)) % 3)
+      setTimer(100)
+      setLeg((l) => l + 1)
+      if (leg + 1 >= LEGS) window.setTimeout(sparkle, 300)
+    }, 450)
+  }
+  useTicker(!done && pick === null, 50, () => {
+    setTimer((t) => {
+      if (t <= 0) {
+        setPick(-1)
+        next(false)
+        return 0
+      }
+      return t - (2.2 + leg * 0.35)
+    })
+  })
+  const sail = (i: number) => {
+    if (done || pick !== null) return
+    setPick(i)
+    next(i === wind)
+  }
+  return (
+    <Shell title={title('regatta')} hint={done ? doneHint(medal) : `Segel dahin, wo der Wind herkommt! ${ok} von ${LEGS}`} done={done} onDone={() => finish([medal])}>
+      <svg viewBox="0 0 200 150" className="game-art">
+        <rect x="0" y="0" width="200" height="150" fill="#4fb2e6" />
+        {!done && (
+          <g style={{ transform: `translateX(${(wind - 1) * 60}px)`, transition: 'transform 0.2s' }}>
+            <path d="M100 14c-10 0-14 6-14 10s4 10 14 10 14-6 14-10-4-10-14-10Z" fill="#fff" opacity=".9" />
+            <path d="M100 40l-8-10h16Z" fill="#fff" />
+            <path d="M92 22q8-6 16 0M92 28q8-6 16 0" fill="none" stroke="#bfe6f2" strokeWidth="2" strokeLinecap="round" />
+          </g>
+        )}
+        {!done && <rect x="20" y="138" width={160 * (timer / 100)} height="6" rx="3" fill="#ffd23f" />}
+        <g style={{ transform: `translateX(${((pick === null || pick < 0 ? 1 : pick) - 1) * 60}px)`, transition: 'transform 0.25s' }}>
+          <path d="M80 110h40l-6 12H86Z" fill="#c98f55" />
+          <path d="M100 60v50" stroke="#5a4634" strokeWidth="2.5" />
+          <path d={pick === wind ? 'M100 62l24 44H100Z' : 'M100 62l16 44h-16Z'} fill="#fff8e4" />
+          <path d="M98 70 84 100h14Z" fill="#ff8a3d" />
+        </g>
+        {done && <MedalBadge medal={medal} />}
+      </svg>
+      <Scoreboard now={ok} max={LEGS} />
+      {!done && (
+        <div className="game-choices">
+          {WINDS.map((w, i) => (
+            <button key={w} onPointerDown={() => sail(i)}>
+              <b>{['◀', '▲', '▶'][i]}</b>
+              {w}
+            </button>
+          ))}
+        </div>
+      )}
+    </Shell>
+  )
+}
+
+// ---------------------------------------------------------------- Enten-Rettung (Boje im Fluss)
+
+const DUCKS = 5
+/** Eine Ente treibt hin und her: wirf den Ring, wenn sie im Kreis ist */
+function Rettung() {
+  const [dx, setDx] = useState(20)
+  const dir = useRef(1)
+  const [duck, setDuck] = useState(0)
+  const [saved, setSaved] = useState(0)
+  const [ring, setRing] = useState<'hit' | 'miss' | null>(null)
+  const done = duck >= DUCKS
+  const medal = grade(saved, 3, 5)
+  useTicker(!done && !ring, 30, () => {
+    setDx((v) => {
+      const sp = 2.2 + duck * 0.5
+      let n = v + dir.current * sp
+      if (n > 180 || n < 20) {
+        dir.current *= -1
+        n = Math.max(20, Math.min(180, n))
+      }
+      return n
+    })
+  })
+  const throwRing = () => {
+    if (done || ring) return
+    const hit = Math.abs(dx - 100) < 22
+    setRing(hit ? 'hit' : 'miss')
+    if (hit) {
+      chime([659, 880, 1046.5], 0.06, 0.1)
+      setSaved((s) => s + 1)
+    } else pop(0.5)
+    window.setTimeout(() => {
+      setRing(null)
+      setDx(dir.current > 0 ? 20 : 180)
+      setDuck((d) => d + 1)
+      if (duck + 1 >= DUCKS) window.setTimeout(sparkle, 300)
+    }, 550)
+  }
+  return (
+    <Shell title={title('rettung')} hint={done ? doneHint(medal) : `Wirf den Ring, wenn die Ente im Kreis ist! ${saved} von ${DUCKS}`} done={done} onDone={() => finish([medal])}>
+      <svg viewBox="0 0 200 150" className="game-art" onPointerDown={throwRing}>
+        <rect x="0" y="0" width="200" height="150" fill="#8fd16a" />
+        <rect x="0" y="40" width="200" height="80" fill="#4fb2e6" />
+        <path d="M0 48q25-8 50 0t50 0 50 0 50 0" fill="none" stroke="#7fd0f5" strokeWidth="3" />
+        <circle cx="100" cy="80" r="26" fill="none" stroke="#fff" strokeWidth="3" strokeDasharray="6 5" opacity=".9" />
+        {!done && (
+          <g style={{ transform: `translateX(${dx - 100}px)` }}>
+            <ellipse cx="100" cy="84" rx="13" ry="8" fill="#ffd23f" />
+            <circle cx={dir.current > 0 ? 110 : 90} cy="74" r="7" fill="#ffd23f" />
+            <path d={dir.current > 0 ? 'M116 74l8 2-8 3Z' : 'M84 74l-8 2 8 3Z'} fill="#ff8a3d" />
+            <circle cx={dir.current > 0 ? 112 : 88} cy="72" r="1.5" fill="#3a2c28" />
+          </g>
+        )}
+        {ring && <circle cx={ring === 'hit' ? dx : 100} cy="84" r="17" fill="none" stroke="#ff4f6d" strokeWidth="6" className="drop" />}
+        <path d="M70 128h60l-6 12H76Z" fill="#8c8c8c" />
+        <circle cx="100" cy="118" r="7" fill="#f3c9a5" />
+        {done && <MedalBadge medal={medal} />}
+      </svg>
+      <Scoreboard now={saved} max={DUCKS} />
+      {!done && (
+        <div className="game-choices">
+          <button onPointerDown={throwRing}>
+            <b>⭕</b>
+            Werfen!
+          </button>
+        </div>
+      )}
+    </Shell>
+  )
+}
+
+export const ARON_GAMES: Record<AronGameKind, () => ReactNode> = { torwurf: Torwurf, slalom: Slalom, sup: Sup, tacho: Tacho, grillen: Grillen, kanu: Kanu, fahrschule: Fahrschule, cockpit: Cockpit, wellen: Wellen, regatta: Regatta, rettung: Rettung }

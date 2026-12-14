@@ -6,7 +6,7 @@ import { groveKey } from './Garden'
 import { WEED_SPOTS, pullWeed, waterWild } from './garden'
 import { addItem, bump, checkStamps, equip, findsLeft, giveTool, isVeg, pendingToolGift, pickUp, plotStage, showCard, startAct, toast, today } from './inventory'
 import { runtime } from './runtime'
-import { VEHICLES, type VehicleId, benchFront, benches, dismount, hasVehicle, honk, mount, parkedAt, partsLeft, pickPart, pickTrash, sitOnBench, trashLeft } from './extras'
+import { BOATS, BUOYS, type BoatId, VEHICLES, type VehicleId, benchFront, benches, boardBoat, boatHome, dismount, hasVehicle, honk, leaveBoat, mount, parkedAt, partsLeft, pickPart, pickTrash, shoreNear, sitOnBench, trashLeft } from './extras'
 import { awaken, fanfare, jingleFound, paper, pour, rustle, thanks, thud, squeak } from './sounds'
 import { MEDALS, chapterById, chapters, datumText, isAronGame, memKey, memoriesOf, personById, spiel, splitText, type AronGameKind, type Chapter, type GameKind, type Line, type Medal, type Photo } from './story'
 import { DUO, busy, currentChapter, duoAt, foundIn, levelInfo, searchChapter, useGift, type Choice, type DuoId, type Page } from './store'
@@ -107,6 +107,14 @@ export function interactables(): Interactable[] {
   const p = runtime.player
   // im Wasser gibt es nichts zu tun außer schwimmen
   if (runtime.swimming) return []
+  // im Boot: aussteigen am Ufer, zurück zum Steg, spielen an den Bojen
+  if (runtime.afloat) {
+    const list: Interactable[] = []
+    if (shoreNear()) list.push({ id: 'aussteigen', label: spiel.boote.aussteigen, x: p.x, z: p.z, h: 1.2, r: 0.2, stand: { x: p.x, z: p.z } })
+    for (const b of BUOYS) if (Math.abs(b.x - p.x) < 7 && Math.abs(b.z - p.z) < 7) list.push({ id: 'boje:' + b.kind, label: spiel.spiele[b.kind].tun, x: b.x, z: b.z, h: 1.2, r: 1.6, stand: { x: p.x, z: p.z } })
+    list.push({ id: 'steg', label: spiel.boote.steg, x: p.x, z: p.z, h: 1.0, r: 0.2, stand: { x: p.x, z: p.z } })
+    return list
+  }
   const list: Interactable[] = [
     { id: 'anna', label: annaLabel(s), x: a.x, z: a.z, h: 2.1, r: 0.55, stand: towards(a, p, 1.55) },
     { id: 'door', label: 'Reingehen', x: DOOR.x, z: DOOR.z, h: 2.4, r: 0.7, stand: DOOR_STAND },
@@ -122,6 +130,10 @@ export function interactables(): Interactable[] {
     if (!hasVehicle(v, s)) continue
     const b = parkedAt(v)
     if (Math.abs(b.x - p.x) < 8 && Math.abs(b.z - p.z) < 8) list.push({ id: v === 'motorrad' ? 'motorrad' : 'fahrzeug:' + v, label: spiel.motorrad.aufsteigen, x: b.x, z: b.z, h: 1.1, r: 0.8, stand: towards(b, p, 1.3) })
+  }
+  for (const id of BOATS) {
+    const b = runtime.boats[id]
+    if (Math.abs(b.x - p.x) < 9 && Math.abs(b.z - p.z) < 9) list.push({ id: 'boot:' + id, label: spiel.boote.einsteigen, x: b.x, z: b.z, h: 1.0, r: 1.7, stand: towards(b, p, 2.2) })
   }
   for (const t of trashLeft()) if (Math.abs(t.x - p.x) < 6 && Math.abs(t.z - p.z) < 6) list.push({ id: 'muell:' + t.id, label: spiel.muell.tun, x: t.x, z: t.z, h: 0.4, r: 0.35, stand: towards(t, p, 0.85) })
   for (const t of partsLeft()) if (Math.abs(t.x - p.x) < 6 && Math.abs(t.z - p.z) < 6) list.push({ id: 'teil:' + t.id, label: spiel.bastel.teil.tun, x: t.x, z: t.z, h: 0.4, r: 0.35, stand: towards(t, p, 0.85) })
@@ -264,6 +276,14 @@ export function interact(id: string) {
   if (id === 'angeln') return line.phase === 'aus' ? cast() : pull()
   if (runtime.act) return
   if (id === 'motorrad') return mount()
+  if (id.startsWith('boot:')) return boardBoat(id.slice(5) as BoatId)
+  if (id === 'aussteigen') return leaveBoat()
+  if (id === 'steg') return boatHome()
+  if (id.startsWith('boje:')) {
+    const b = BUOYS.find((x) => x.kind === id.slice(5))
+    if (b) return playGame(b.kind, { x: b.x, z: b.z, h: 1.0 })
+    return
+  }
   if (id.startsWith('fahrzeug:')) return mount(id.slice(9) as VehicleId)
   if (id.startsWith('teil:')) return pickPart(id.slice(5))
   if (id === 'absteigen') return dismount()
@@ -839,7 +859,7 @@ const NUMBERS = ['keine', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sie
 
 // ---------------------------------------------------------------- Erinnerungen finden
 
-const GAME_LABEL: Record<GameKind, string> = { gitarre: 'Gitarre spielen', bagel: 'Bagel machen', kakao: 'Kakao trinken', mahlen: 'Pfeffer mahlen', tanzen: 'Tanzen', torwurf: spiel.spiele.torwurf.tun, slalom: spiel.spiele.slalom.tun, sup: spiel.spiele.sup.tun, tacho: spiel.spiele.tacho.tun, grillen: spiel.spiele.grillen.tun, kanu: spiel.spiele.kanu.tun, fahrschule: spiel.spiele.fahrschule.tun, cockpit: spiel.spiele.cockpit.tun }
+const GAME_LABEL: Record<GameKind, string> = { gitarre: 'Gitarre spielen', bagel: 'Bagel machen', kakao: 'Kakao trinken', mahlen: 'Pfeffer mahlen', tanzen: 'Tanzen', torwurf: spiel.spiele.torwurf.tun, slalom: spiel.spiele.slalom.tun, sup: spiel.spiele.sup.tun, tacho: spiel.spiele.tacho.tun, grillen: spiel.spiele.grillen.tun, kanu: spiel.spiele.kanu.tun, fahrschule: spiel.spiele.fahrschule.tun, cockpit: spiel.spiele.cockpit.tun, wellen: spiel.spiele.wellen.tun, regatta: spiel.spiele.regatta.tun, rettung: spiel.spiele.rettung.tun }
 function memoryLabel(m: MemorySpot, hearts: string[], fresh: string) {
   if (!hearts.includes(m.key)) return fresh
   if (m.mem.extra === 'aussicht') return 'Aussicht genießen'

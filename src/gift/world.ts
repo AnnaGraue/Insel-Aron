@@ -218,7 +218,7 @@ const riverPt = (r: number, off: number): Vec => {
   return { x: p.x - Math.cos(RIVER_PHI) * off, z: p.z - Math.sin(RIVER_PHI) * off }
 }
 export const POND = { ...riverPt(16.3, 0), r: 4.4 }
-export const river: Vec[] = [riverPt(16.3, 0), riverPt(21, 0), riverPt(31, 0), riverPt(35.5, 2.7), riverPt(40.5, -1.4), riverPt(45, 1.2), riverPt(51, 0)]
+export const river: Vec[] = [riverPt(16.3, 0), riverPt(21, 0), riverPt(31, 0), riverPt(35.5, 2.7), riverPt(40.5, -1.4), riverPt(45, 1.2), riverPt(51, 0), riverPt(56, -0.8), riverPt(63, 0)]
 const RIVER_HALF = 2.3
 /** Abstand zum Ufer von Teich und Fluss: negativ = im Wasser */
 export function inlandD(x: number, z: number) {

@@ -4,6 +4,8 @@ import * as THREE from 'three'
 import { toon } from '../materials/toon'
 import { EXTRA_BENCHES, bikeColor, parkedAt, partsLeft, trashLeft, type VehicleId } from './extras'
 import { hasPlan } from './plans'
+import { BUOYS, type BoatId } from './extras'
+import { BUILD, type Kit } from './Quarters'
 import { fuse, place, tint, type Geo } from './geo'
 import { runtime } from './runtime'
 import { useGift } from './store'
@@ -189,6 +191,93 @@ export function Vehicles() {
       {plans.includes('roller') && <Vehicle kind="roller" />}
       {plans.includes('schnee') && <Vehicle kind="schnee" />}
     </>
+  )
+}
+
+// ---------------------------------------------------------------- Boote am Steg
+
+/** eine Kulisse aus Quarters.tsx, gedreht: dort zeigt der Bug nach +x, hier fährt alles nach +z */
+function boatPiece(kind: string): Geo {
+  const k: Kit = { solid: [], glow: [] }
+  BUILD[kind]?.(k)
+  return fuse(k.solid.map((g) => place(g, { r: [0, -Math.PI / 2, 0] })))
+}
+
+/** Ein Boot: liegt am Steg (oder wo er ausgestiegen ist) oder fährt mit ihm; schaukelt leicht */
+function Boat({ kind }: { kind: BoatId }) {
+  const group = useRef<THREE.Group>(null)
+  const geo = useMemo(() => boatPiece(kind === 'segelboot' ? 'segelboot3' : 'schlauchboot'), [kind])
+  const st = useRef({ lean: 0, wake: 0 })
+  useFrame(({ clock }, dt) => {
+    const g = group.current
+    if (!g) return
+    const t = clock.elapsedTime
+    const s = st.current
+    const bob = Math.sin(t * 1.2 + (kind === 'segelboot' ? 1 : 0)) * 0.06
+    if (runtime.afloat === kind) {
+      const p = runtime.player
+      g.position.set(p.x, bob, p.z)
+      const lean = -runtime.joy.x * Math.min(1, runtime.speed / 4) * 0.12
+      s.lean = THREE.MathUtils.damp(s.lean, lean, 4, dt)
+      g.rotation.set(Math.sin(t * 0.9) * 0.03 - Math.min(0.08, runtime.speed * 0.012), runtime.playerYaw, s.lean + Math.sin(t * 0.7) * 0.03, 'YXZ')
+      // Kielwasser
+      s.wake += dt
+      if (runtime.speed > 1.5 && s.wake > 0.12) {
+        s.wake = 0
+        runtime.fx.push({ kind: 'spritzer', x: p.x - Math.sin(runtime.playerYaw) * 1.3, y: -0.3, z: p.z - Math.cos(runtime.playerYaw) * 1.3, n: 2 })
+      }
+    } else {
+      const b = runtime.boats[kind]
+      g.position.set(b.x, bob, b.z)
+      s.lean = THREE.MathUtils.damp(s.lean, 0, 4, dt)
+      g.rotation.set(Math.sin(t * 0.9) * 0.03, b.yaw, Math.sin(t * 0.7) * 0.04, 'YXZ')
+    }
+  })
+  return (
+    <group ref={group}>
+      <mesh geometry={geo} material={toon('#ffffff', { vertexColors: true, side: THREE.DoubleSide })} castShadow />
+    </group>
+  )
+}
+
+export function Boats() {
+  return (
+    <>
+      <Boat kind="schlauchboot" />
+      <Boat kind="segelboot" />
+    </>
+  )
+}
+
+/** Bojen für die Wasserspiele: rot-weiß, mit Fähnchen, schaukeln */
+export function Buoys() {
+  const group = useRef<THREE.Group>(null)
+  const geo = useMemo(
+    () =>
+      fuse([
+        C(0.45, 0.35, 0.5, '#ff4f6d', [0, 0.1, 0], 12),
+        C(0.47, 0.45, 0.22, '#ffffff', [0, 0.46, 0], 12),
+        C(0.35, 0.47, 0.22, '#ff4f6d', [0, 0.68, 0], 12),
+        C(0.04, 0.04, 1.2, IRON, [0, 1.3, 0], 6),
+        B(0.5, 0.3, 0.03, '#ffd23f', [0.25, 1.75, 0]),
+      ]),
+    [],
+  )
+  useFrame(({ clock }) => {
+    const g = group.current
+    if (!g) return
+    const t = clock.elapsedTime
+    g.children.forEach((c, i) => {
+      c.position.y = -0.1 + Math.sin(t * 1.1 + i * 2) * 0.08
+      c.rotation.set(Math.sin(t * 0.8 + i) * 0.08, t * 0.1 + i, Math.sin(t * 0.6 + i) * 0.08)
+    })
+  })
+  return (
+    <group ref={group}>
+      {BUOYS.map((b) => (
+        <mesh key={b.kind} geometry={geo} material={solid()} position={[b.x, -0.1, b.z]} castShadow />
+      ))}
+    </group>
   )
 }
 

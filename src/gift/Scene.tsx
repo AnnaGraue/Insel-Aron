@@ -34,7 +34,7 @@ import { Animals } from './Animals'
 import { SkyEvents } from './Sky'
 import { Post } from './Post'
 import { EdgeArrow, HeartTrail, HiddenHearts } from './Trail'
-import { ExtraBenches, HouseLights, Parts, Trash, Vehicles } from './Extras'
+import { Boats, Buoys, ExtraBenches, HouseLights, Parts, Trash, Vehicles } from './Extras'
 import * as world from './world'
 
 const debug = typeof location !== 'undefined' && location.search.includes('debug')
@@ -83,7 +83,7 @@ export function Scene() {
         <Clouds />
         <Ground />
         <StaticMerge>
-          <Harbor radius={G.radius} />
+          <Harbor radius={G.radius} length={G.dockLen} rowboat={false} />
         </StaticMerge>
         <Hut kind="home" wall="#fbeed3" roof={PALETTE.dach} accent="#6fa8c9" />
         <Landmarks />
@@ -98,6 +98,8 @@ export function Scene() {
         <Post />
         <Animals />
         <Vehicles />
+        <Boats />
+        <Buoys />
         <Parts />
         <HouseLights />
         <Trash />

@@ -13,7 +13,8 @@ export const G = {
   walk: 2.9,
   /** ab hier ist Wasser zum Angeln (Abstand von der Wiesenkante) */
   water: 4.9,
-  dockLen: 9.5,
+  /** der Steg reicht über den Strand bis ins tiefe Wasser, wo die Boote liegen */
+  dockLen: 28,
   /** so weit kann er hinausschwimmen */
   swim: 97,
   /** halbe Kantenlänge der Bodenkarte: Land, Strand und die kleinen Inseln */

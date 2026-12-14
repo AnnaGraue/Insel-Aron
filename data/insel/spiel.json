@@ -1721,6 +1721,33 @@
         "Fast alles richtig!",
         "Alle Schalter richtig! Abflug!"
       ]
+    },
+    "wellen": {
+      "name": "Wellenreiten",
+      "tun": "Wellen reiten",
+      "fertig": [
+        "Nass geworden! Nochmal?",
+        "Fast alle Wellen! Stark.",
+        "Jede Welle erwischt! Surfer!"
+      ]
+    },
+    "regatta": {
+      "name": "Regatta",
+      "tun": "Segeln",
+      "fertig": [
+        "Flaute! Nochmal?",
+        "Fast immer im Wind!",
+        "Immer im Wind! Regatta-Sieger!"
+      ]
+    },
+    "rettung": {
+      "name": "Enten-Rettung",
+      "tun": "Ring werfen",
+      "fertig": [
+        "Ein paar Enten gerettet. Nochmal?",
+        "Fast alle Enten gerettet!",
+        "Alle Enten gerettet! Held!"
+      ]
     }
   },
   "motorrad": {
@@ -1838,5 +1865,23 @@
         "tun": "Aufsteigen"
       }
     ]
+  },
+  "boote": {
+    "einsteigen": "Einsteigen",
+    "aussteigen": "Aussteigen",
+    "steg": "Zurück zum Steg",
+    "zurueck": "Das Boot liegt wieder am Steg.",
+    "ufer": "Hier ist das Ufer zu weit. Fahr näher ran!",
+    "boje": "Spielen",
+    "los": [
+      "Leinen los!",
+      "Ahoi, Kapitän Aron!",
+      "Volle Fahrt voraus!",
+      "Schipp, schipp!"
+    ],
+    "namen": {
+      "schlauchboot": "Schlauchboot",
+      "segelboot": "Segelboot"
+    }
   }
 }

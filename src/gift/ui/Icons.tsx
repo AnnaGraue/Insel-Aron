@@ -346,6 +346,16 @@ const DRAW: Record<string, ReactNode> = {
       <path d="M20 42c0-9 5-15 12-15s12 6 12 15Z" fill="#8fd16a" />
     </>
   ),
+  boot: (
+    <>
+      <path d="M6 30h36l-5 9H11Z" fill="#c98f55" />
+      <path d="M6 30h36" stroke="#8a5f3c" strokeWidth="2" />
+      <path d="M24 8v22" stroke="#5a4634" strokeWidth="2.5" />
+      <path d="M24 10l14 16H24Z" fill="#fff8e4" />
+      <path d="M22 14 12 26h10Z" fill="#ff8a3d" />
+      <path d="M4 41c4 3 8 3 12 0s8-3 12 0 8 3 12 0" fill="none" stroke="#4fd1ff" strokeWidth="3" strokeLinecap="round" />
+    </>
+  ),
   teil: (
     <>
       <circle cx="24" cy="24" r="13" fill="#8f959e" />

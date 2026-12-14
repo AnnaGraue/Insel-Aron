@@ -54,6 +54,10 @@ export const runtime = {
   gather: null as { x: number; z: number; until: number } | null,
   /** wo das Motorrad geparkt steht */
   bike: { x: 2.7, z: 5.4, yaw: 2.5 },
+  /** sitzt er in einem Boot? welches? */
+  afloat: null as null | 'schlauchboot' | 'segelboot',
+  /** wo die Boote liegen */
+  boats: { schlauchboot: { x: 3.2, z: 67, yaw: 0 }, segelboot: { x: -3.8, z: 67.5, yaw: 0 } } as Record<'schlauchboot' | 'segelboot', { x: number; z: number; yaw: number }>,
   /** worauf er gerade sitzt (Motorrad, Roller Leonardo, Schneeschiebemaschine) */
   vehicle: 'motorrad' as 'motorrad' | 'roller' | 'schnee',
   /** wo die gebastelten Fahrzeuge geparkt stehen */

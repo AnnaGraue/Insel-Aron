@@ -78,8 +78,10 @@ export interface Photo {
 
 export type OldGameKind = 'gitarre' | 'bagel' | 'kakao' | 'mahlen' | 'tanzen'
 /** Arons Spiele mit Bronze, Silber und Gold */
-export type AronGameKind = 'torwurf' | 'slalom' | 'sup' | 'tacho' | 'grillen' | 'kanu' | 'fahrschule' | 'cockpit'
-export const ARON_GAME_KINDS: AronGameKind[] = ['torwurf', 'slalom', 'sup', 'tacho', 'grillen', 'kanu', 'fahrschule', 'cockpit']
+export type AronGameKind = 'torwurf' | 'slalom' | 'sup' | 'tacho' | 'grillen' | 'kanu' | 'fahrschule' | 'cockpit' | 'wellen' | 'regatta' | 'rettung'
+export const ARON_GAME_KINDS: AronGameKind[] = ['torwurf', 'slalom', 'sup', 'tacho', 'grillen', 'kanu', 'fahrschule', 'cockpit', 'wellen', 'regatta', 'rettung']
+/** die Spiele auf dem Wasser: nur vom Boot aus, an den Bojen */
+export const WATER_GAMES: AronGameKind[] = ['wellen', 'regatta', 'rettung']
 export const isAronGame = (k: string): k is AronGameKind => (ARON_GAME_KINDS as string[]).includes(k)
 export type Medal = 'bronze' | 'silber' | 'gold'
 export const MEDALS: Medal[] = ['bronze', 'silber', 'gold']
@@ -279,6 +281,8 @@ export const spiel = spielJson as unknown as {
   /** Tagesaufgaben und Pokalschrank: Überschriften */
   aufgaben: { titel: string; geschafft: string; leer: string; pokale: string; ohne: string }
   /** das Motorrad vor dem Haus */
+  /** Schlauchboot und Segelboot am Steg */
+  boote: { einsteigen: string; aussteigen: string; steg: string; zurueck: string; ufer: string; boje: string; los: string[]; namen: Record<'schlauchboot' | 'segelboot', string> }
   motorrad: { zurueck: string; aufsteigen: string; absteigen: string; hupen: string; los: string[]; hupe: string[] }
   /** Müll auf der Wiese: Aufheben bringt eine Münze */
   muell: { tun: string; danke: string[]; muenze: number; voll: string }

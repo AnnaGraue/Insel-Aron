@@ -14,7 +14,7 @@ import { wishHand } from './wishes'
 import { spiel } from './story'
 import { busy, isUnlocked, useGift } from './store'
 import { heartSpots, heightAt, isDeep, resolvePosition, isWater } from './world'
-import { dismount, rideSpeed } from './extras'
+import { boatSeatY, boatSpeed, boatable, dismount, rideSpeed } from './extras'
 
 const PUFFS = 10
 
@@ -44,7 +44,7 @@ export function Player() {
     const acting = !!runtime.act || line.phase === 'wurf' || line.phase === 'zug'
 
     // ---------------------------------------------------- schwimmt er?
-    const deep = game.scene === 'island' && isDeep(p.x, p.z, runtime.swimming)
+    const deep = game.scene === 'island' && !runtime.afloat && isDeep(p.x, p.z, runtime.swimming)
     if (deep && runtime.riding) dismount(true)
     if (deep !== runtime.swimming) {
       runtime.swimming = deep
@@ -59,7 +59,7 @@ export function Player() {
         }
       }
     }
-    const maxSpeed = runtime.swimming ? PLAYER.swimSpeed : runtime.riding ? rideSpeed() : runtime.handInHand ? PLAYER.speed * 1.3 : PLAYER.speed
+    const maxSpeed = runtime.swimming ? PLAYER.swimSpeed : runtime.afloat ? boatSpeed() : runtime.riding ? rideSpeed() : runtime.handInHand ? PLAYER.speed * 1.3 : PLAYER.speed
 
     // ---------------------------------------------------- Bewegung
     let desiredYaw = runtime.playerYaw
@@ -111,7 +111,7 @@ export function Player() {
       }
     }
     runtime.speed = THREE.MathUtils.damp(runtime.speed, speedTarget, speedTarget > runtime.speed ? 9 : 14, dt)
-    runtime.playerYaw = angleDamp(runtime.playerYaw, desiredYaw, runtime.riding ? 5 : 11, dt)
+    runtime.playerYaw = angleDamp(runtime.playerYaw, desiredYaw, runtime.riding ? 5 : runtime.afloat ? 3.5 : 11, dt)
 
     if (runtime.speed > 0.01 && speedTarget > 0) {
       const bx = p.x
@@ -124,6 +124,19 @@ export function Player() {
         p.x = bx
         p.z = bz
         runtime.speed = 0
+      }
+      // mit dem Boot bleibt er auf dem Wasser: am Ufer und am Steg ist Schluss
+      if (runtime.afloat && !boatable(p.x, p.z)) {
+        p.x = bx
+        p.z = bz
+        runtime.speed = 0
+      }
+      if (runtime.afloat) {
+        s.rode += Math.hypot(p.x - bx, p.z - bz)
+        if (s.rode >= 25) {
+          s.rode -= 25
+          bump('bootmeter', 25)
+        }
       }
       if (runtime.handInHand) {
         // Hand in Hand: Meter zählen (für den Stempel)
@@ -168,7 +181,7 @@ export function Player() {
         }
       }
     }
-    p.y = THREE.MathUtils.damp(p.y, runtime.swimming ? -0.92 + Math.sin(now / 420) * 0.05 : heightAt(p.x, p.z), runtime.swimming ? 6 : 14, dt)
+    p.y = THREE.MathUtils.damp(p.y, runtime.swimming ? -0.92 + Math.sin(now / 420) * 0.05 : runtime.afloat ? boatSeatY() + Math.sin(now / 800) * 0.06 : heightAt(p.x, p.z), runtime.swimming || runtime.afloat ? 6 : 14, dt)
 
     // ---------------------------------------------------- was ist in der Nähe?
     let nearest: string | null = null
@@ -213,7 +226,7 @@ export function Player() {
     pose.tool = game.scene === 'island' && !runtime.swimming ? game.tool : null
     // in Szenen: was die Seite der Sprechblase für ihn vorsieht; Hand in Hand: Arm zu ihr
     const scene = page?.er ?? null
-    pose.act = runtime.swimming ? 'schwimmen' : runtime.riding ? (runtime.vehicle === 'roller' ? 'halten' : 'sitzen') : scene ?? runtime.act?.kind ?? (line.phase === 'zug' ? 'ziehen' : line.phase === 'warten' || line.phase === 'biss' || line.phase === 'wurf' ? 'halten' : null)
+    pose.act = runtime.swimming ? 'schwimmen' : runtime.riding ? (runtime.vehicle === 'roller' ? 'halten' : 'sitzen') : runtime.afloat ? 'sitzen' : scene ?? runtime.act?.kind ?? (line.phase === 'zug' ? 'ziehen' : line.phase === 'warten' || line.phase === 'biss' || line.phase === 'wurf' ? 'halten' : null)
     pose.side = -1
     if (runtime.swimming) runtime.handInHand = false
     const a = runtime.anna

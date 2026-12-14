@@ -22,6 +22,8 @@ export interface DailyTask {
 export const TASKS: DailyTask[] = [
   { id: 'muell3', key: 'muell', n: 3, text: 'Heb 3 Stück Müll auf', icon: 'muell' },
   { id: 'muell6', key: 'muell', n: 6, text: 'Heb 6 Stück Müll auf', icon: 'muell' },
+  { id: 'boot1', key: 'boot', n: 1, text: 'Fahr mit einem Boot raus', icon: 'boot' },
+  { id: 'boot100', key: 'bootmeter', n: 100, text: 'Fahr 100 Meter Boot', icon: 'boot' },
   { id: 'teil2', key: 'teil', n: 2, text: 'Find 2 Teile für Papa', icon: 'teil' },
   { id: 'teil4', key: 'teil', n: 4, text: 'Find 4 Teile für Papa', icon: 'teil' },
   { id: 'fahr300', key: 'fahrmeter', n: 300, text: 'Fahr 300 Meter Motorrad', icon: 'motorrad' },

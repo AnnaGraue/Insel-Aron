@@ -69,7 +69,7 @@ function paintGround() {
       const land = sd(x, z)
       const o = (j * M + i) * 4
       if (land > 7) continue
-      const river = Math.abs(x) < 56 && Math.abs(z) < 56 ? wet(x, z) : 99
+      const river = Math.abs(x) < 68 && Math.abs(z) < 68 ? wet(x, z) : 99
       // welliger Wiesenrand
       const edge = Math.max(land - 0.25 - 0.3 * Math.sin(x * 1.3 + z * 0.4) - 0.2 * Math.sin(z * 2.1 - x * 0.7 + 1.3), 0.95 - river + 0.2 * Math.sin((x + z) * 1.7))
       mGrass.img.data[o + 3] = 255 * (1 - step(edge, -0.1, 0.1))

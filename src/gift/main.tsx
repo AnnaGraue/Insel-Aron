@@ -20,11 +20,11 @@ import * as extras from './extras'
 import './daily'
 import { useGift } from './store'
 import { Studio } from './Studio'
-import { sites, isWater } from './world'
+import { sites, isWater, groundAt } from './world'
 
 setSoundGate(() => useGift.getState().settings.sound)
 // Zum Prüfen im Browser: mit „#dev“ in der Adresse kommt man an Spielstand und Figur heran
-if (location.hash.includes('dev')) (window as unknown as { insel: unknown }).insel = { runtime, useGift, sites, interact, interactables, extras, finale, together, isWater }
+if (location.hash.includes('dev')) (window as unknown as { insel: unknown }).insel = { runtime, useGift, sites, interact, interactables, extras, finale, together, isWater, groundAt }
 keepAudioAwake()
 /** das Viertel, in dem er gerade steht (nur freigeschaltete): es färbt die Musik */
 function placeNow(done: string[]) {

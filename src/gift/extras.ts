@@ -2,10 +2,11 @@ import { chime, pop } from '../audio/sound'
 import { addItem, bump, showCard, startAct, toast, today } from './inventory'
 import { earn, hasPlan } from './plans'
 import { runtime } from './runtime'
-import { fanfare, thud } from './sounds'
+import { fanfare, splash, thud } from './sounds'
 import { spiel } from './story'
 import { useGift } from './store'
-import { coastR, heightAt, islandColliders, pieces, polar, type Piece, type Vec, isWater } from './world'
+import { coastR, groundAt, heightAt, islandColliders, onDock, pieces, polar, river, type Piece, type Vec, isWater } from './world'
+import { G } from './config'
 
 /**
  * Arons Extras: das Motorrad vor dem Haus, Müll auf der Wiese, Bänke zum Hinsetzen, Äpfel essen.
@@ -155,6 +156,87 @@ export function pickTrash(id: string) {
     toast(`${nextLine('muell', spiel.muell.danke)} +${spiel.muell.muenze} Münze`, 'muell')
     if (trashLeft().length === 0) window.setTimeout(() => toast(spiel.muell.voll, 'stern'), 1400)
   }, 420)
+}
+
+// ---------------------------------------------------------------- Boote
+
+export type BoatId = 'schlauchboot' | 'segelboot'
+export const BOATS: BoatId[] = ['schlauchboot', 'segelboot']
+/** wo die Boote am Steg liegen: rechts das Schlauchboot, links das Segelboot */
+export const BOAT_HOME: Record<BoatId, { x: number; z: number; yaw: number }> = { schlauchboot: { x: 3.2, z: G.radius + 27, yaw: 0 }, segelboot: { x: -3.8, z: G.radius + 27.5, yaw: 0 } }
+export const boatSpeed = () => (runtime.afloat === 'segelboot' ? 8.5 : 5.5)
+/** kann ein Boot hier schwimmen? (tief genug, nicht am Steg) */
+export const boatable = (x: number, z: number) => !onDock(x, z) && groundAt(x, z) < -0.8
+/** wie tief er im Boot sitzt */
+export const boatSeatY = () => (runtime.afloat === 'segelboot' ? 0.0 : -0.1)
+
+/** Bojen draußen: hier gibt es die Wasserspiele (zwei im Meer, eine im Fluss) */
+export const BUOYS: { kind: 'wellen' | 'regatta' | 'rettung'; x: number; z: number }[] = [
+  { kind: 'wellen', x: 16, z: G.radius + 32 },
+  { kind: 'regatta', x: -6, z: G.radius + 42 },
+  { kind: 'rettung', x: river[4].x, z: river[4].z },
+]
+
+export function boardBoat(id: BoatId) {
+  if (runtime.afloat || runtime.riding || runtime.swimming || runtime.act) return
+  const b = runtime.boats[id]
+  runtime.afloat = id
+  runtime.player.set(b.x, boatSeatY(), b.z)
+  runtime.playerYaw = b.yaw
+  runtime.target = null
+  runtime.pending = null
+  thud(0.7)
+  splash(false)
+  toast(nextLine('boot', spiel.boote.los), 'boot')
+  bump('boot')
+  bump('boot:' + id)
+}
+
+/** das Ufer in der Nähe: ein Punkt an Land (oder auf dem Steg), höchstens 2.6 m weit weg */
+export function shoreNear(): Vec | null {
+  const p = runtime.player
+  let best: Vec | null = null
+  let bestD = 2.6
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2
+    for (const d of [1.2, 1.8, 2.4]) {
+      const x = p.x + Math.sin(a) * d
+      const z = p.z + Math.cos(a) * d
+      if (d < bestD && (onDock(x, z) || (!isWater(x, z) && groundAt(x, z) > -0.3))) {
+        best = { x, z }
+        bestD = d
+      }
+    }
+  }
+  return best
+}
+
+/** aussteigen: das Boot bleibt liegen, er steigt ans Ufer */
+export function leaveBoat() {
+  const id = runtime.afloat
+  if (!id) return
+  const shore = shoreNear()
+  if (!shore) return toast(spiel.boote.ufer, 'boot')
+  runtime.boats[id] = { x: runtime.player.x, z: runtime.player.z, yaw: runtime.playerYaw }
+  runtime.afloat = null
+  runtime.speed = 0
+  runtime.player.set(shore.x, heightAt(shore.x, shore.z), shore.z)
+  pop(1.1)
+}
+
+/** zurück zum Steg: Boot und Aron liegen wieder dort, wo sie losgefahren sind */
+export function boatHome() {
+  const id = runtime.afloat
+  if (!id) return
+  runtime.boats[id] = { ...BOAT_HOME[id] }
+  runtime.afloat = null
+  runtime.speed = 0
+  const b = BOAT_HOME[id]
+  const x = Math.max(-1.0, Math.min(1.0, b.x))
+  runtime.player.set(x, heightAt(x, b.z), b.z)
+  runtime.playerYaw = b.x > 0 ? Math.PI / 2 : -Math.PI / 2
+  toast(spiel.boote.zurueck, 'boot')
+  pop(1.1)
 }
 
 // ---------------------------------------------------------------- Teile für Papas Werkstatt
