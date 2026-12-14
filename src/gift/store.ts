@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { safeStorage } from '../lib/storage'
-import { allMemories, chapters, memKey, memoriesOf, spiel, type Chapter, type Emote, type GameKind, type Photo, type SceneAct, type Shot, type Who } from './story'
+import { ARON_GAME_KINDS, allMemories, chapters, memKey, memoriesOf, spiel, type Chapter, type Emote, type GameKind, type Photo, type SceneAct, type Shot, type Who } from './story'
 import { STAMPS } from './things'
 import type { ToolId } from './tools3d'
 import { heartSpots } from './world'
@@ -353,7 +353,7 @@ const LEVEL_AT = [0, 0.04, 0.09, 0.15, 0.22, 0.3, 0.38, 0.47, 0.56, 0.66, 0.77, 
 
 /** alle Sterne, die es fest zu holen gibt (Tageswünsche kommen obendrauf) */
 const maxPoints = () =>
-  chapters.length * POINTS_PER_CHAPTER + heartSpots.length + STAMPS.length + allMemories.length + spiel.personen.filter((p) => p.wunsch).length + spiel.personen.filter((p) => p.aufgabe).length + spiel.kasse.plaene.length + spiel.liebespost.briefe.length
+  chapters.length * POINTS_PER_CHAPTER + heartSpots.length + STAMPS.length + allMemories.length + spiel.personen.filter((p) => p.wunsch).length + spiel.personen.filter((p) => p.aufgabe).length + spiel.kasse.plaene.length + spiel.liebespost.briefe.length + ARON_GAME_KINDS.length
 
 export function levelInfo(done: number, hearts: number) {
   const max = maxPoints()

@@ -7,7 +7,7 @@ import { WEED_SPOTS, pullWeed, waterWild } from './garden'
 import { addItem, bump, checkStamps, equip, findsLeft, giveTool, isVeg, pendingToolGift, pickUp, plotStage, showCard, startAct, toast, today } from './inventory'
 import { runtime } from './runtime'
 import { awaken, fanfare, jingleFound, paper, pour, rustle, thanks, thud, squeak } from './sounds'
-import { chapterById, chapters, datumText, memKey, memoriesOf, personById, spiel, splitText, type Chapter, type GameKind, type Line, type Photo } from './story'
+import { MEDALS, chapterById, chapters, datumText, isAronGame, memKey, memoriesOf, personById, spiel, splitText, type AronGameKind, type Chapter, type GameKind, type Line, type Medal, type Photo } from './story'
 import { DUO, busy, currentChapter, duoAt, foundIn, levelInfo, searchChapter, useGift, type Choice, type DuoId, type Page } from './store'
 import { THINGS, thingName } from './things'
 import { BOARD, CRATE, PLAN_SPOTS, earn, eggReady, planById, usePlan } from './plans'
@@ -771,12 +771,26 @@ const NUMBERS = ['keine', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sie
 
 // ---------------------------------------------------------------- Erinnerungen finden
 
-const GAME_LABEL: Record<GameKind, string> = { gitarre: 'Gitarre spielen', bagel: 'Bagel machen', kakao: 'Kakao trinken', mahlen: 'Pfeffer mahlen', tanzen: 'Tanzen' }
+const GAME_LABEL: Record<GameKind, string> = { gitarre: 'Gitarre spielen', bagel: 'Bagel machen', kakao: 'Kakao trinken', mahlen: 'Pfeffer mahlen', tanzen: 'Tanzen', torwurf: spiel.spiele.torwurf.tun, slalom: spiel.spiele.slalom.tun, sup: spiel.spiele.sup.tun, tacho: spiel.spiele.tacho.tun, grillen: spiel.spiele.grillen.tun, kanu: spiel.spiele.kanu.tun, fahrschule: spiel.spiele.fahrschule.tun, cockpit: spiel.spiele.cockpit.tun }
 function memoryLabel(m: MemorySpot, hearts: string[], fresh: string) {
   if (!hearts.includes(m.key)) return fresh
   if (m.mem.extra === 'aussicht') return 'Aussicht genießen'
   if (m.mem.extra === 'klingel') return 'Klingeln'
   return m.mem.spiel ? GAME_LABEL[m.mem.spiel] : 'Anschauen'
+}
+
+/** Medaille für ein Spiel merken (nur, wenn sie besser ist als die alte); die erste Goldmedaille bringt einen Stern */
+export function awardMedal(kind: AronGameKind, medal: Medal) {
+  const s = useGift.getState()
+  const rank = MEDALS.indexOf(medal) + 1
+  const had = s.counts['med:' + kind] ?? 0
+  if (rank > had) useGift.setState({ counts: { ...s.counts, ['med:' + kind]: rank } })
+  toast(`${spiel.spiele[kind].name}: ${medal === 'gold' ? 'Gold' : medal === 'silber' ? 'Silber' : 'Bronze'}`, 'medaille:' + medal)
+  bump('spiel')
+  if (medal === 'gold') {
+    bump('gold')
+    window.setTimeout(() => collectHeart('med:' + kind), 900)
+  }
 }
 
 /** Ein kleines Spiel starten; danach sagt Anna etwas dazu */
@@ -786,8 +800,13 @@ function playGame(kind: GameKind, focus: { x: number; z: number; h: number } | n
       kind,
       onDone: (result) => {
         useGift.setState({ game: null })
-        let text = fertig ?? spiel[kind].fertig
-        if (kind === 'bagel') {
+        let text = fertig ?? (isAronGame(kind) ? [spiel.spiele[kind].fertig[0]] : spiel[kind].fertig)
+        if (isAronGame(kind)) {
+          const medal = (MEDALS as string[]).includes(result?.[0] ?? '') ? (result![0] as Medal) : 'bronze'
+          const rank = MEDALS.indexOf(medal)
+          text = fertig ?? [spiel.spiele[kind].fertig[rank]]
+          awardMedal(kind, medal)
+        } else if (kind === 'bagel') {
           const b = spiel.bagel
           const likeThen = !!result && ['Frischkäse', 'Lachs', 'Granatapfel'].every((x) => result.includes(x))
           text = [likeThen ? b.wieDamals : nextOf('bagel', b.fertig)]

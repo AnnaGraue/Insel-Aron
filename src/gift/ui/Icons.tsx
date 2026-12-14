@@ -491,11 +491,26 @@ const DRAW: Record<string, ReactNode> = {
   ),
 }
 
+/** Medaille: Band und runde Scheibe in Bronze, Silber oder Gold */
+const medal = (grade: string) => {
+  const c = grade === 'gold' ? '#ffd23f' : grade === 'silber' ? '#c9ced6' : '#c9743f'
+  const d = grade === 'gold' ? '#d99a00' : grade === 'silber' ? '#8a94a3' : '#8a4a24'
+  return (
+    <>
+      <path d="M17 4l7 14 7-14" fill="none" stroke="#d9534a" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="24" cy="30" r="13" fill={c} stroke={d} strokeWidth="2" />
+      <circle cx="24" cy="30" r="7" fill="none" stroke={d} strokeWidth="1.5" opacity="0.6" />
+      <path d="M16 24l3-4" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity=".7" />
+    </>
+  )
+}
+
 export function Icon({ id, size = 40, dim = false }: { id: string; size?: number; dim?: boolean }) {
   const isFish = id.startsWith('fisch:')
+  const isMedal = id.startsWith('medaille:')
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden style={dim && !isFish ? { filter: 'grayscale(1)', opacity: 0.35 } : undefined}>
-      {isFish ? fish(id.slice(6), dim) : (DRAW[id] ?? DRAW[id === 'plan:kakao' ? 'kakao' : 'geschenk'])}
+      {isFish ? fish(id.slice(6), dim) : isMedal ? medal(id.slice(9)) : (DRAW[id] ?? DRAW[id === 'plan:kakao' ? 'kakao' : 'geschenk'])}
     </svg>
   )
 }

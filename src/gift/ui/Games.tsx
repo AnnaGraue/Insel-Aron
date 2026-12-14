@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { chime, pop, sparkle } from '../../audio/sound'
 import { pour, thud } from '../sounds'
-import { spiel, type GameKind } from '../story'
+import { isAronGame, spiel, type OldGameKind } from '../story'
+import { ARON_GAMES } from './GamesAron'
 import { useGift } from '../store'
 
 /**
@@ -10,9 +11,9 @@ import { useGift } from '../store'
  * Spieltexte; alles, was Anna dazu sagt, steht in `spiel.json`.
  */
 
-const finish = (result?: string[]) => useGift.getState().game?.onDone(result)
+export const finish = (result?: string[]) => useGift.getState().game?.onDone(result)
 
-function Shell({ title, hint, children, done, doneLabel = 'Weiter', onDone }: { title: string; hint: string; children: ReactNode; done: boolean; doneLabel?: string; onDone: () => void }) {
+export function Shell({ title, hint, children, done, doneLabel = 'Weiter', onDone }: { title: string; hint: string; children: ReactNode; done: boolean; doneLabel?: string; onDone: () => void }) {
   return (
     <div className="sheet-layer game-layer">
       <div className="sheet game">
@@ -430,11 +431,11 @@ function Dance() {
   )
 }
 
-const GAMES: Record<GameKind, () => ReactNode> = { gitarre: Guitar, bagel: Bagel, kakao: Cacao, mahlen: Mill, tanzen: Dance }
+const OLD_GAMES: Record<OldGameKind, () => ReactNode> = { gitarre: Guitar, bagel: Bagel, kakao: Cacao, mahlen: Mill, tanzen: Dance }
 
 export function GamePop() {
   const game = useGift((s) => s.game)
   if (!game) return null
-  const View = GAMES[game.kind]
+  const View = isAronGame(game.kind) ? ARON_GAMES[game.kind] : OLD_GAMES[game.kind]
   return <View />
 }

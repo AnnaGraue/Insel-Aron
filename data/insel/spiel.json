@@ -38,7 +38,20 @@
       "nasenring": true
     }
   },
-  "levels": ["Inselneuling", "Entdecker", "Wasserratte", "Abenteurer", "Kapitän", "Rennfahrer", "Sportskanone", "Profi", "Champion", "Superheld", "Legende", "Inselkönig"],
+  "levels": [
+    "Inselneuling",
+    "Entdecker",
+    "Wasserratte",
+    "Abenteurer",
+    "Kapitän",
+    "Rennfahrer",
+    "Sportskanone",
+    "Profi",
+    "Champion",
+    "Superheld",
+    "Legende",
+    "Inselkönig"
+  ],
   "levelTexte": [
     "Willkommen auf deiner Insel!",
     "Du kennst dich schon aus.",
@@ -56,11 +69,36 @@
   "herzen": {
     "titel": "So sammelst du Sterne",
     "wege": [
-      { "icon": "polaroid", "text": "Ein Foto finden", "plus": 1 },
-      { "icon": "tuer", "text": "Einen Ort aufwecken", "plus": 3 },
-      { "icon": "herz", "text": "Einen versteckten Stern finden", "plus": 1 },
-      { "icon": "stempel", "text": "Einen Sticker holen", "plus": 1 },
-      { "icon": "geschenk", "text": "Jemandem helfen", "plus": 1 }
+      {
+        "icon": "polaroid",
+        "text": "Ein Foto finden",
+        "plus": 1
+      },
+      {
+        "icon": "tuer",
+        "text": "Einen Ort aufwecken",
+        "plus": 3
+      },
+      {
+        "icon": "medaille:gold",
+        "text": "Gold in einem Spiel holen",
+        "plus": 1
+      },
+      {
+        "icon": "herz",
+        "text": "Einen versteckten Stern finden",
+        "plus": 1
+      },
+      {
+        "icon": "stempel",
+        "text": "Einen Sticker holen",
+        "plus": 1
+      },
+      {
+        "icon": "geschenk",
+        "text": "Jemandem helfen",
+        "plus": 1
+      }
     ]
   },
   "post": {
@@ -72,9 +110,23 @@
     "fuer": "Für Aron"
   },
   "intro": [
-    { "wer": "anna", "text": "Aron! Da bist du ja!", "gefuehl": "freude", "bild": "beide" },
-    { "wer": "anna", "text": "Das ist deine Insel. Ich hab sie gebaut.", "gefuehl": "lachen" },
-    { "wer": "anna", "text": "Mit allem, was du 2026 erlebt hast!", "gefuehl": "herz", "bild": "weit" }
+    {
+      "wer": "anna",
+      "text": "Aron! Da bist du ja!",
+      "gefuehl": "freude",
+      "bild": "beide"
+    },
+    {
+      "wer": "anna",
+      "text": "Das ist deine Insel. Ich hab sie gebaut.",
+      "gefuehl": "lachen"
+    },
+    {
+      "wer": "anna",
+      "text": "Mit allem, was du 2026 erlebt hast!",
+      "gefuehl": "herz",
+      "bild": "weit"
+    }
   ],
   "rundgang": {
     "ziel": "Anna zeigt dir die Insel",
@@ -82,22 +134,67 @@
     "schritt": "Lauf Anna nach bis zum Haus",
     "gleich": "Komm, da vorne!",
     "seiten": [
-      { "wer": "anna", "text": "Das ist dein Haus. Mama und Papa sind auch da.", "bild": "beide" },
-      { "wer": "anna", "text": "Und das da? Dein Motorrad!", "gefuehl": "lachen", "bild": "weit" },
-      { "wer": "anna", "text": "Tipp drauf und fahr los. Überall hin!", "gefuehl": "freude" },
-      { "wer": "anna", "text": "Sterne sammeln macht dich stärker.", "gefuehl": "herz" },
-      { "wer": "anna", "text": "Ich schick dir Postkarten. Immer ein neues Abenteuer!", "bild": "sie" },
-      { "wer": "anna", "text": "Hier ist die erste. Los geht's!", "gefuehl": "freude", "bild": "beide" }
+      {
+        "wer": "anna",
+        "text": "Das ist dein Haus. Mama und Papa sind auch da.",
+        "bild": "beide"
+      },
+      {
+        "wer": "anna",
+        "text": "Und das da? Dein Motorrad!",
+        "gefuehl": "lachen",
+        "bild": "weit"
+      },
+      {
+        "wer": "anna",
+        "text": "Tipp drauf und fahr los. Überall hin!",
+        "gefuehl": "freude"
+      },
+      {
+        "wer": "anna",
+        "text": "Sterne sammeln macht dich stärker.",
+        "gefuehl": "herz"
+      },
+      {
+        "wer": "anna",
+        "text": "Ich schick dir Postkarten. Immer ein neues Abenteuer!",
+        "bild": "sie"
+      },
+      {
+        "wer": "anna",
+        "text": "Hier ist die erste. Los geht's!",
+        "gefuehl": "freude",
+        "bild": "beide"
+      }
     ]
   },
-  "unterwegs": ["Komm mit!", "Hier lang, Aron!", "Gleich da!"],
+  "unterwegs": [
+    "Komm mit!",
+    "Hier lang, Aron!",
+    "Gleich da!"
+  ],
   "pause": {
-    "start": ["Geschafft! Du bist der Beste.", "Jetzt darfst du machen, was du willst."],
-    "angebot": ["Ich hab eine neue Postkarte. Willst du?", "Lust auf das nächste Abenteuer?", "Post für dich!"],
-    "ruf": ["Aron! Ich hab was für dich.", "Hey Aron! Komm mal her!", "Da bist du ja!"],
+    "start": [
+      "Geschafft! Du bist der Beste.",
+      "Jetzt darfst du machen, was du willst."
+    ],
+    "angebot": [
+      "Ich hab eine neue Postkarte. Willst du?",
+      "Lust auf das nächste Abenteuer?",
+      "Post für dich!"
+    ],
+    "ruf": [
+      "Aron! Ich hab was für dich.",
+      "Hey Aron! Komm mal her!",
+      "Da bist du ja!"
+    ],
     "ja": "Her damit!",
     "spaeter": "Gleich",
-    "spaeterAntwort": ["Okay. Ich bin hier.", "Alles klar.", "Lass dir Zeit."],
+    "spaeterAntwort": [
+      "Okay. Ich bin hier.",
+      "Alles klar.",
+      "Lass dir Zeit."
+    ],
     "uebergabe": "Hier, deine Postkarte.",
     "klopfen": "Anna wartet draußen",
     "kachel": "Nächstes Abenteuer"
@@ -116,16 +213,31 @@
   ],
   "ortGesperrt": "Hier fehlt noch was. Frag Anna!",
   "suche": {
-    "draussen": ["Such die goldenen Fotos!", "Da funkelt was. Siehst du?"],
+    "draussen": [
+      "Such die goldenen Fotos!",
+      "Da funkelt was. Siehst du?"
+    ],
     "drinnen": "Eins fehlt noch. Schau im Haus!",
     "geschafft": "Geschafft! {ort} gehört jetzt dir.",
     "zuhause": "Eins wartet zu Hause. Geh rein!"
   },
-  "zuhause": { "tuer": "Dein Zuhause", "foto": "Weißt du noch?" },
+  "zuhause": {
+    "tuer": "Dein Zuhause",
+    "foto": "Weißt du noch?"
+  },
   "geschenke": [
-    { "werkzeug": "giesskanne", "text": "Hier, eine Gießkanne! Manche Blumen haben Durst." },
-    { "werkzeug": "angel", "text": "Eine Angel! Am Steg sind Fische." },
-    { "werkzeug": "schaufel", "text": "Eine Schaufel! Für deinen Garten." }
+    {
+      "werkzeug": "giesskanne",
+      "text": "Hier, eine Gießkanne! Manche Blumen haben Durst."
+    },
+    {
+      "werkzeug": "angel",
+      "text": "Eine Angel! Am Steg sind Fische."
+    },
+    {
+      "werkzeug": "schaufel",
+      "text": "Eine Schaufel! Für deinen Garten."
+    }
   ],
   "danke": {
     "apfel": "Ein Apfel! Knack!",
@@ -152,7 +264,12 @@
     "Nachricht vom Meer: Du bist super.",
     "Wer das findet, kriegt ein Eis von Anna."
   ],
-  "bagel": { "fertig": ["Lecker!"], "wieDamals": "Lecker!" },
+  "bagel": {
+    "fertig": [
+      "Lecker!"
+    ],
+    "wieDamals": "Lecker!"
+  },
   "personen": [
     {
       "id": "mattis",
@@ -161,30 +278,97 @@
       "ort": "miniballer",
       "platz": "mattis",
       "rolle": "Dein Kumpel",
-      "look": { "haut": "#f3c9a5", "haare": "#6b4a35", "frisur": "wuschel", "oberteil": "#fff6e6", "hose": "#3f5a9e", "schuhe": "#3a3a3a", "groesse": 0.8, "brille": true, "augen": "#6b4a2f", "brauen": "#5a3d2c", "breite": 0.92 },
-      "steckbrief": { "zuhause": "bei Aron", "erkennst": "Brille, weißes Shirt", "liebt": "Fußball und Tore" },
-      "hallo": ["Hey Aron!", "Na, Torjäger?", "Spielen wir?"],
-      "geht": ["Super!", "Mir geht's top.", "Ich hab Bock auf Fußball."],
+      "look": {
+        "haut": "#f3c9a5",
+        "haare": "#6b4a35",
+        "frisur": "wuschel",
+        "oberteil": "#fff6e6",
+        "hose": "#3f5a9e",
+        "schuhe": "#3a3a3a",
+        "groesse": 0.8,
+        "brille": true,
+        "augen": "#6b4a2f",
+        "brauen": "#5a3d2c",
+        "breite": 0.92
+      },
+      "steckbrief": {
+        "zuhause": "bei Aron",
+        "erkennst": "Brille, weißes Shirt",
+        "liebt": "Fußball und Tore"
+      },
+      "hallo": [
+        "Hey Aron!",
+        "Na, Torjäger?",
+        "Spielen wir?"
+      ],
+      "geht": [
+        "Super!",
+        "Mir geht's top.",
+        "Ich hab Bock auf Fußball."
+      ],
       "gespraeche": [
         [
-          { "wer": "mattis", "text": "Das Fest war mega!", "gefuehl": "lachen" },
-          { "wer": "mattis", "text": "Du hast so viele Tore geschossen!", "gefuehl": "freude" }
+          {
+            "wer": "mattis",
+            "text": "Das Fest war mega!",
+            "gefuehl": "lachen"
+          },
+          {
+            "wer": "mattis",
+            "text": "Du hast so viele Tore geschossen!",
+            "gefuehl": "freude"
+          }
         ],
         [
-          { "wer": "mattis", "text": "Ich übe gerade Tricks.", "gefuehl": "note" },
-          { "wer": "mattis", "text": "Zeigst du mir deinen?", "gefuehl": "frage" }
+          {
+            "wer": "mattis",
+            "text": "Ich übe gerade Tricks.",
+            "gefuehl": "note"
+          },
+          {
+            "wer": "mattis",
+            "text": "Zeigst du mir deinen?",
+            "gefuehl": "frage"
+          }
         ],
         [
-          { "wer": "mattis", "text": "Coole Insel!", "gefuehl": "lachen" },
-          { "wer": "mattis", "text": "Fahren wir mal mit dem Motorrad?", "gefuehl": "freude" }
+          {
+            "wer": "mattis",
+            "text": "Coole Insel!",
+            "gefuehl": "lachen"
+          },
+          {
+            "wer": "mattis",
+            "text": "Fahren wir mal mit dem Motorrad?",
+            "gefuehl": "freude"
+          }
         ]
       ],
       "tun": [
-        { "akt": "strecken", "text": "Ich wärm mich auf." },
-        { "akt": "schauen", "text": "Wo ist der Ball?" },
-        { "akt": "freude", "text": "Tor! Tor! Tor!" }
+        {
+          "akt": "strecken",
+          "text": "Ich wärm mich auf."
+        },
+        {
+          "akt": "schauen",
+          "text": "Wo ist der Ball?"
+        },
+        {
+          "akt": "freude",
+          "text": "Tor! Tor! Tor!"
+        }
       ],
-      "wunsch": { "frage": "Hast du zwei Äpfel für mich?", "ding": "apfel", "anzahl": 2, "ja": "Cool! Schüttel einen Baum.", "danke": ["Danke, Aron!", "Hier, für dich."], "danach": "Mmh, Äpfel!" }
+      "wunsch": {
+        "frage": "Hast du zwei Äpfel für mich?",
+        "ding": "apfel",
+        "anzahl": 2,
+        "ja": "Cool! Schüttel einen Baum.",
+        "danke": [
+          "Danke, Aron!",
+          "Hier, für dich."
+        ],
+        "danach": "Mmh, Äpfel!"
+      }
     },
     {
       "id": "annika",
@@ -193,30 +377,97 @@
       "ort": "miniballer",
       "platz": "annika",
       "rolle": "Deine Freundin",
-      "look": { "haut": "#fad7bd", "haare": "#e8cf8a", "frisur": "schulterlang", "oberteil": "#8aa3cf", "hose": "#4f6fb0", "schuhe": "#f4f1ea", "groesse": 0.78, "brille": true, "augen": "#7d9484", "brauen": "#b3925f", "breite": 0.88 },
-      "steckbrief": { "zuhause": "bei Aron", "erkennst": "blaue Brille, blonde Haare", "liebt": "Gummibärchen und Sofa" },
-      "hallo": ["Hi Aron!", "Hallo!", "Da bist du ja!"],
-      "geht": ["Gut!", "Super, danke.", "Ich bin happy."],
+      "look": {
+        "haut": "#fad7bd",
+        "haare": "#e8cf8a",
+        "frisur": "schulterlang",
+        "oberteil": "#8aa3cf",
+        "hose": "#4f6fb0",
+        "schuhe": "#f4f1ea",
+        "groesse": 0.78,
+        "brille": true,
+        "augen": "#7d9484",
+        "brauen": "#b3925f",
+        "breite": 0.88
+      },
+      "steckbrief": {
+        "zuhause": "bei Aron",
+        "erkennst": "blaue Brille, blonde Haare",
+        "liebt": "Gummibärchen und Sofa"
+      },
+      "hallo": [
+        "Hi Aron!",
+        "Hallo!",
+        "Da bist du ja!"
+      ],
+      "geht": [
+        "Gut!",
+        "Super, danke.",
+        "Ich bin happy."
+      ],
       "gespraeche": [
         [
-          { "wer": "annika", "text": "Weißt du noch, auf dem Sofa?", "gefuehl": "lachen" },
-          { "wer": "annika", "text": "Mit Gummibärchen!", "gefuehl": "freude" }
+          {
+            "wer": "annika",
+            "text": "Weißt du noch, auf dem Sofa?",
+            "gefuehl": "lachen"
+          },
+          {
+            "wer": "annika",
+            "text": "Mit Gummibärchen!",
+            "gefuehl": "freude"
+          }
         ],
         [
-          { "wer": "annika", "text": "Deine Insel ist schön.", "gefuehl": "herz" },
-          { "wer": "annika", "text": "Zeigst du mir alles?", "gefuehl": "frage" }
+          {
+            "wer": "annika",
+            "text": "Deine Insel ist schön.",
+            "gefuehl": "herz"
+          },
+          {
+            "wer": "annika",
+            "text": "Zeigst du mir alles?",
+            "gefuehl": "frage"
+          }
         ],
         [
-          { "wer": "annika", "text": "Ich such Muscheln.", "gefuehl": "note" },
-          { "wer": "annika", "text": "Am Strand gibt es viele!", "gefuehl": "lachen" }
+          {
+            "wer": "annika",
+            "text": "Ich such Muscheln.",
+            "gefuehl": "note"
+          },
+          {
+            "wer": "annika",
+            "text": "Am Strand gibt es viele!",
+            "gefuehl": "lachen"
+          }
         ]
       ],
       "tun": [
-        { "akt": "schauen", "text": "Ich schau aufs Meer." },
-        { "akt": "schnuppern", "text": "Die Blume riecht gut." },
-        { "akt": "sitzen", "text": "Kurz Pause." }
+        {
+          "akt": "schauen",
+          "text": "Ich schau aufs Meer."
+        },
+        {
+          "akt": "schnuppern",
+          "text": "Die Blume riecht gut."
+        },
+        {
+          "akt": "sitzen",
+          "text": "Kurz Pause."
+        }
       ],
-      "wunsch": { "frage": "Findest du zwei Muscheln für mich?", "ding": "muschel", "anzahl": 2, "ja": "Toll! Die liegen am Strand.", "danke": ["Oh, die sind schön!", "Danke! Hier, für dich."], "danach": "Die Muscheln sind in meiner Tasche." }
+      "wunsch": {
+        "frage": "Findest du zwei Muscheln für mich?",
+        "ding": "muschel",
+        "anzahl": 2,
+        "ja": "Toll! Die liegen am Strand.",
+        "danke": [
+          "Oh, die sind schön!",
+          "Danke! Hier, für dich."
+        ],
+        "danach": "Die Muscheln sind in meiner Tasche."
+      }
     },
     {
       "id": "papa",
@@ -225,30 +476,98 @@
       "ort": "camping",
       "platz": "papa",
       "rolle": "Dein Papa",
-      "look": { "haut": "#f0c4a0", "haare": "#d8c6b0", "frisur": "kurz", "oberteil": "#2f2c2a", "hose": "#3a3a3a", "schuhe": "#2a2a2a", "groesse": 1.08, "brille": true, "muetze": "#f4f1ea", "augen": "#4b6a8a", "brauen": "#8a7a68", "breite": 1.06 },
-      "steckbrief": { "zuhause": "bei dir", "erkennst": "Cap, Brille, schwarzes Shirt", "liebt": "Autos und Grillen" },
-      "hallo": ["Na, mein Großer!", "Aron!", "Alles klar bei dir?"],
-      "geht": ["Bestens.", "Gut. Und dir?", "Ich könnte grillen."],
+      "look": {
+        "haut": "#f0c4a0",
+        "haare": "#d8c6b0",
+        "frisur": "kurz",
+        "oberteil": "#2f2c2a",
+        "hose": "#3a3a3a",
+        "schuhe": "#2a2a2a",
+        "groesse": 1.08,
+        "brille": true,
+        "muetze": "#f4f1ea",
+        "augen": "#4b6a8a",
+        "brauen": "#8a7a68",
+        "breite": 1.06
+      },
+      "steckbrief": {
+        "zuhause": "bei dir",
+        "erkennst": "Cap, Brille, schwarzes Shirt",
+        "liebt": "Autos und Grillen"
+      },
+      "hallo": [
+        "Na, mein Großer!",
+        "Aron!",
+        "Alles klar bei dir?"
+      ],
+      "geht": [
+        "Bestens.",
+        "Gut. Und dir?",
+        "Ich könnte grillen."
+      ],
       "gespraeche": [
         [
-          { "wer": "papa", "text": "Weißt du noch, die Seilbahn?", "gefuehl": "lachen" },
-          { "wer": "papa", "text": "Ganz schön hoch!", "gefuehl": "freude" }
+          {
+            "wer": "papa",
+            "text": "Weißt du noch, die Seilbahn?",
+            "gefuehl": "lachen"
+          },
+          {
+            "wer": "papa",
+            "text": "Ganz schön hoch!",
+            "gefuehl": "freude"
+          }
         ],
         [
-          { "wer": "papa", "text": "Du hast ganz allein gegrillt.", "gefuehl": "herz" },
-          { "wer": "papa", "text": "Wie ein Profi!", "gefuehl": "lachen" }
+          {
+            "wer": "papa",
+            "text": "Du hast ganz allein gegrillt.",
+            "gefuehl": "herz"
+          },
+          {
+            "wer": "papa",
+            "text": "Wie ein Profi!",
+            "gefuehl": "lachen"
+          }
         ],
         [
-          { "wer": "papa", "text": "Die Concorde war riesig, oder?", "gefuehl": "frage" },
-          { "wer": "papa", "text": "Schneller als der Schall!", "gefuehl": "freude" }
+          {
+            "wer": "papa",
+            "text": "Die Concorde war riesig, oder?",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "papa",
+            "text": "Schneller als der Schall!",
+            "gefuehl": "freude"
+          }
         ]
       ],
       "tun": [
-        { "akt": "schauen", "text": "Ich schau nach dem Wetter." },
-        { "akt": "sitzen", "text": "Kurz hinsetzen." },
-        { "akt": "strecken", "text": "Ah, das tut gut." }
+        {
+          "akt": "schauen",
+          "text": "Ich schau nach dem Wetter."
+        },
+        {
+          "akt": "sitzen",
+          "text": "Kurz hinsetzen."
+        },
+        {
+          "akt": "strecken",
+          "text": "Ah, das tut gut."
+        }
       ],
-      "wunsch": { "frage": "Bringst du mir einen Fisch? Zum Grillen!", "ding": "fisch", "anzahl": 1, "ja": "Super. Die Angel ist am Steg.", "danke": ["Der kommt auf den Grill!", "Danke, Aron. Hier, für dich."], "danach": "Der Fisch war lecker." }
+      "wunsch": {
+        "frage": "Bringst du mir einen Fisch? Zum Grillen!",
+        "ding": "fisch",
+        "anzahl": 1,
+        "ja": "Super. Die Angel ist am Steg.",
+        "danke": [
+          "Der kommt auf den Grill!",
+          "Danke, Aron. Hier, für dich."
+        ],
+        "danach": "Der Fisch war lecker."
+      }
     },
     {
       "id": "mama",
@@ -257,30 +576,98 @@
       "ort": "camping",
       "platz": "mama",
       "rolle": "Deine Mama",
-      "look": { "haut": "#f6d2b6", "haare": "#e3c98a", "frisur": "schulterlang", "oberteil": "#2b3550", "hose": "#5d7396", "schuhe": "#f4f1ea", "groesse": 0.98, "brille": true, "muetze": "#9a9a9a", "augen": "#4b6a8a", "brauen": "#b3925f", "breite": 0.95 },
-      "steckbrief": { "zuhause": "bei dir", "erkennst": "Mütze, Brille", "liebt": "Camping und dich" },
-      "hallo": ["Hallo, mein Schatz!", "Aron!", "Na, du?"],
-      "geht": ["Mir geht's gut.", "Prima!", "Ich freu mich, dich zu sehen."],
+      "look": {
+        "haut": "#f6d2b6",
+        "haare": "#e3c98a",
+        "frisur": "schulterlang",
+        "oberteil": "#2b3550",
+        "hose": "#5d7396",
+        "schuhe": "#f4f1ea",
+        "groesse": 0.98,
+        "brille": true,
+        "muetze": "#9a9a9a",
+        "augen": "#4b6a8a",
+        "brauen": "#b3925f",
+        "breite": 0.95
+      },
+      "steckbrief": {
+        "zuhause": "bei dir",
+        "erkennst": "Mütze, Brille",
+        "liebt": "Camping und dich"
+      },
+      "hallo": [
+        "Hallo, mein Schatz!",
+        "Aron!",
+        "Na, du?"
+      ],
+      "geht": [
+        "Mir geht's gut.",
+        "Prima!",
+        "Ich freu mich, dich zu sehen."
+      ],
       "gespraeche": [
         [
-          { "wer": "mama", "text": "Weißt du noch, die Pfützen?", "gefuehl": "lachen" },
-          { "wer": "mama", "text": "Du warst klatschnass!", "gefuehl": "freude" }
+          {
+            "wer": "mama",
+            "text": "Weißt du noch, die Pfützen?",
+            "gefuehl": "lachen"
+          },
+          {
+            "wer": "mama",
+            "text": "Du warst klatschnass!",
+            "gefuehl": "freude"
+          }
         ],
         [
-          { "wer": "mama", "text": "Du bist so groß geworden.", "gefuehl": "herz" },
-          { "wer": "mama", "text": "Und so mutig!", "gefuehl": "herz" }
+          {
+            "wer": "mama",
+            "text": "Du bist so groß geworden.",
+            "gefuehl": "herz"
+          },
+          {
+            "wer": "mama",
+            "text": "Und so mutig!",
+            "gefuehl": "herz"
+          }
         ],
         [
-          { "wer": "mama", "text": "Ich pack schon mal das Zelt.", "gefuehl": "note" },
-          { "wer": "mama", "text": "Wo fahren wir nächstes Jahr hin?", "gefuehl": "frage" }
+          {
+            "wer": "mama",
+            "text": "Ich pack schon mal das Zelt.",
+            "gefuehl": "note"
+          },
+          {
+            "wer": "mama",
+            "text": "Wo fahren wir nächstes Jahr hin?",
+            "gefuehl": "frage"
+          }
         ]
       ],
       "tun": [
-        { "akt": "schauen", "text": "Ich schau mir die Insel an." },
-        { "akt": "schnuppern", "text": "Riecht nach Sommer." },
-        { "akt": "sitzen", "text": "Kurz die Sonne genießen." }
+        {
+          "akt": "schauen",
+          "text": "Ich schau mir die Insel an."
+        },
+        {
+          "akt": "schnuppern",
+          "text": "Riecht nach Sommer."
+        },
+        {
+          "akt": "sitzen",
+          "text": "Kurz die Sonne genießen."
+        }
       ],
-      "wunsch": { "frage": "Pflückst du mir eine Blume?", "ding": "blume", "anzahl": 1, "ja": "Danke! Im Garten wachsen welche.", "danke": ["Wie schön! Danke.", "Hier, für dich, mein Schatz."], "danach": "Die Blume steht auf dem Tisch." }
+      "wunsch": {
+        "frage": "Pflückst du mir eine Blume?",
+        "ding": "blume",
+        "anzahl": 1,
+        "ja": "Danke! Im Garten wachsen welche.",
+        "danke": [
+          "Wie schön! Danke.",
+          "Hier, für dich, mein Schatz."
+        ],
+        "danach": "Die Blume steht auf dem Tisch."
+      }
     },
     {
       "id": "oma",
@@ -289,30 +676,98 @@
       "ort": "kanu",
       "platz": "oma",
       "rolle": "Deine Oma",
-      "look": { "haut": "#f3cdb0", "haare": "#c9c2b8", "frisur": "kurz", "oberteil": "#2f2c2a", "hose": "#5d7396", "schuhe": "#f4f1ea", "groesse": 0.96, "brille": true, "tasche": "#d9453f", "augen": "#6b4a2f", "brauen": "#8a7a68", "breite": 0.98 },
-      "steckbrief": { "zuhause": "nicht weit weg", "erkennst": "Brille, rote Tasche", "liebt": "Kuchen und ihren Enkel" },
-      "hallo": ["Aron, mein Schatz!", "Hallo, mein Junge!", "Da ist ja mein Großer!"],
-      "geht": ["Ach, gut.", "Wunderbar, Kind.", "Jetzt, wo du da bist: super."],
+      "look": {
+        "haut": "#f3cdb0",
+        "haare": "#c9c2b8",
+        "frisur": "kurz",
+        "oberteil": "#2f2c2a",
+        "hose": "#5d7396",
+        "schuhe": "#f4f1ea",
+        "groesse": 0.96,
+        "brille": true,
+        "tasche": "#d9453f",
+        "augen": "#6b4a2f",
+        "brauen": "#8a7a68",
+        "breite": 0.98
+      },
+      "steckbrief": {
+        "zuhause": "nicht weit weg",
+        "erkennst": "Brille, rote Tasche",
+        "liebt": "Kuchen und ihren Enkel"
+      },
+      "hallo": [
+        "Aron, mein Schatz!",
+        "Hallo, mein Junge!",
+        "Da ist ja mein Großer!"
+      ],
+      "geht": [
+        "Ach, gut.",
+        "Wunderbar, Kind.",
+        "Jetzt, wo du da bist: super."
+      ],
       "gespraeche": [
         [
-          { "wer": "oma", "text": "Beim Kanu-Rennen hab ich so geklatscht!", "gefuehl": "lachen" },
-          { "wer": "oma", "text": "Platz 1! Mein Enkel!", "gefuehl": "herz" }
+          {
+            "wer": "oma",
+            "text": "Beim Kanu-Rennen hab ich so geklatscht!",
+            "gefuehl": "lachen"
+          },
+          {
+            "wer": "oma",
+            "text": "Platz 1! Mein Enkel!",
+            "gefuehl": "herz"
+          }
         ],
         [
-          { "wer": "oma", "text": "Hast du schon was gegessen?", "gefuehl": "frage" },
-          { "wer": "oma", "text": "Ich hab Kuchen dabei.", "gefuehl": "lachen" }
+          {
+            "wer": "oma",
+            "text": "Hast du schon was gegessen?",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "oma",
+            "text": "Ich hab Kuchen dabei.",
+            "gefuehl": "lachen"
+          }
         ],
         [
-          { "wer": "oma", "text": "Opa sucht dich.", "gefuehl": "note" },
-          { "wer": "oma", "text": "Er will dir was zeigen.", "gefuehl": "lachen" }
+          {
+            "wer": "oma",
+            "text": "Opa sucht dich.",
+            "gefuehl": "note"
+          },
+          {
+            "wer": "oma",
+            "text": "Er will dir was zeigen.",
+            "gefuehl": "lachen"
+          }
         ]
       ],
       "tun": [
-        { "akt": "sitzen", "text": "Ich sitz hier in der Sonne." },
-        { "akt": "schauen", "text": "Ich schau dir gern zu." },
-        { "akt": "klatschen", "text": "Bravo, Aron!" }
+        {
+          "akt": "sitzen",
+          "text": "Ich sitz hier in der Sonne."
+        },
+        {
+          "akt": "schauen",
+          "text": "Ich schau dir gern zu."
+        },
+        {
+          "akt": "klatschen",
+          "text": "Bravo, Aron!"
+        }
       ],
-      "wunsch": { "frage": "Bringst du mir drei Äpfel? Für Apfelkuchen!", "ding": "apfel", "anzahl": 3, "ja": "Fein. Die Bäume sind voll.", "danke": ["Oh, danke, mein Schatz!", "Hier, ein Stück Kuchen für dich."], "danach": "Der Kuchen ist im Ofen." }
+      "wunsch": {
+        "frage": "Bringst du mir drei Äpfel? Für Apfelkuchen!",
+        "ding": "apfel",
+        "anzahl": 3,
+        "ja": "Fein. Die Bäume sind voll.",
+        "danke": [
+          "Oh, danke, mein Schatz!",
+          "Hier, ein Stück Kuchen für dich."
+        ],
+        "danach": "Der Kuchen ist im Ofen."
+      }
     },
     {
       "id": "opa",
@@ -321,41 +776,163 @@
       "ort": "kanu",
       "platz": "opa",
       "rolle": "Dein Opa",
-      "look": { "haut": "#f0c4a0", "haare": "#d8d2c8", "frisur": "kurz", "oberteil": "#fff6e6", "hose": "#3f4a5e", "schuhe": "#2a2a2a", "groesse": 1.06, "augen": "#4b6a8a", "brauen": "#8a7a68", "breite": 1.04 },
-      "steckbrief": { "zuhause": "bei Oma", "erkennst": "weißes Shirt, weiße Haare", "liebt": "Boote und Geschichten" },
-      "hallo": ["Na, Kapitän!", "Aron! Komm her.", "Servus, Großer!"],
-      "geht": ["Alles bestens.", "Gut, gut.", "Die Knie, na ja. Sonst super."],
+      "look": {
+        "haut": "#f0c4a0",
+        "haare": "#d8d2c8",
+        "frisur": "kurz",
+        "oberteil": "#fff6e6",
+        "hose": "#3f4a5e",
+        "schuhe": "#2a2a2a",
+        "groesse": 1.06,
+        "augen": "#4b6a8a",
+        "brauen": "#8a7a68",
+        "breite": 1.04
+      },
+      "steckbrief": {
+        "zuhause": "bei Oma",
+        "erkennst": "weißes Shirt, weiße Haare",
+        "liebt": "Boote und Geschichten"
+      },
+      "hallo": [
+        "Na, Kapitän!",
+        "Aron! Komm her.",
+        "Servus, Großer!"
+      ],
+      "geht": [
+        "Alles bestens.",
+        "Gut, gut.",
+        "Die Knie, na ja. Sonst super."
+      ],
       "gespraeche": [
         [
-          { "wer": "opa", "text": "Zwei Goldmedaillen!", "gefuehl": "freude" },
-          { "wer": "opa", "text": "Das hab ich dir gleich angesehen.", "gefuehl": "lachen" }
+          {
+            "wer": "opa",
+            "text": "Zwei Goldmedaillen!",
+            "gefuehl": "freude"
+          },
+          {
+            "wer": "opa",
+            "text": "Das hab ich dir gleich angesehen.",
+            "gefuehl": "lachen"
+          }
         ],
         [
-          { "wer": "opa", "text": "Früher bin ich auch gepaddelt.", "gefuehl": "note" },
-          { "wer": "opa", "text": "Aber nicht so schnell wie du!", "gefuehl": "lachen" }
+          {
+            "wer": "opa",
+            "text": "Früher bin ich auch gepaddelt.",
+            "gefuehl": "note"
+          },
+          {
+            "wer": "opa",
+            "text": "Aber nicht so schnell wie du!",
+            "gefuehl": "lachen"
+          }
         ],
         [
-          { "wer": "opa", "text": "Schau mal, die Boote da.", "gefuehl": "frage" },
-          { "wer": "opa", "text": "Welches magst du am liebsten?", "gefuehl": "lachen" }
+          {
+            "wer": "opa",
+            "text": "Schau mal, die Boote da.",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "opa",
+            "text": "Welches magst du am liebsten?",
+            "gefuehl": "lachen"
+          }
         ]
       ],
       "tun": [
-        { "akt": "schauen", "text": "Ich schau den Booten zu." },
-        { "akt": "sitzen", "text": "Kurz ausruhen." },
-        { "akt": "strecken", "text": "Die alten Knochen." }
+        {
+          "akt": "schauen",
+          "text": "Ich schau den Booten zu."
+        },
+        {
+          "akt": "sitzen",
+          "text": "Kurz ausruhen."
+        },
+        {
+          "akt": "strecken",
+          "text": "Die alten Knochen."
+        }
       ],
-      "wunsch": { "frage": "Fängst du mir einen Fisch?", "ding": "fisch", "anzahl": 1, "ja": "Prima. Am Steg beißen sie.", "danke": ["Ein Prachtkerl!", "Danke, Aron. Das hier ist für dich."], "danach": "Den hab ich Oma gezeigt." }
+      "wunsch": {
+        "frage": "Fängst du mir einen Fisch?",
+        "ding": "fisch",
+        "anzahl": 1,
+        "ja": "Prima. Am Steg beißen sie.",
+        "danke": [
+          "Ein Prachtkerl!",
+          "Danke, Aron. Das hier ist für dich."
+        ],
+        "danach": "Den hab ich Oma gezeigt."
+      }
     }
   ],
-  "vorfreude": { "winken": "Winken", "orte": [] },
-  "strassenmusik": { "tun": "Musik machen", "taler": 8, "start": [{ "wer": "anna", "text": "Ich spiel, du singst!", "sie": "gitarre", "bild": "sie", "gefuehl": "note" }], "fertig": ["Hörst du die Münzen?"], "voll": ["Für heute reicht's. Morgen wieder!"] },
+  "vorfreude": {
+    "winken": "Winken",
+    "orte": []
+  },
+  "strassenmusik": {
+    "tun": "Musik machen",
+    "taler": 8,
+    "start": [
+      {
+        "wer": "anna",
+        "text": "Ich spiel, du singst!",
+        "sie": "gitarre",
+        "bild": "sie",
+        "gefuehl": "note"
+      }
+    ],
+    "fertig": [
+      "Hörst du die Münzen?"
+    ],
+    "voll": [
+      "Für heute reicht's. Morgen wieder!"
+    ]
+  },
   "wohnung": {
     "dinge": [
-      { "id": "couch", "tun": "Aufs Sofa springen", "saetze": ["Boing! Das Sofa hält was aus.", "Hier passt die ganze Familie drauf."] },
-      { "id": "balkon", "tun": "Rausgucken", "saetze": ["Von hier siehst du die ganze Insel.", "Da unten steht dein Motorrad."] },
-      { "id": "bett", "tun": "Aufs Bett fallen", "saetze": ["Platsch! Das neue Bett ist riesig.", "Fünf Minuten liegen. Oder zehn."] },
-      { "id": "klamotten", "tun": "Schrank aufmachen", "saetze": ["Caps, Trikots, Schwimmsachen.", "Alles für Abenteuer."] },
-      { "id": "ente", "tun": "Ente drücken", "saetze": ["Quiek!", "Quiek quiek!"] }
+      {
+        "id": "couch",
+        "tun": "Aufs Sofa springen",
+        "saetze": [
+          "Boing! Das Sofa hält was aus.",
+          "Hier passt die ganze Familie drauf."
+        ]
+      },
+      {
+        "id": "balkon",
+        "tun": "Rausgucken",
+        "saetze": [
+          "Von hier siehst du die ganze Insel.",
+          "Da unten steht dein Motorrad."
+        ]
+      },
+      {
+        "id": "bett",
+        "tun": "Aufs Bett fallen",
+        "saetze": [
+          "Platsch! Das neue Bett ist riesig.",
+          "Fünf Minuten liegen. Oder zehn."
+        ]
+      },
+      {
+        "id": "klamotten",
+        "tun": "Schrank aufmachen",
+        "saetze": [
+          "Caps, Trikots, Schwimmsachen.",
+          "Alles für Abenteuer."
+        ]
+      },
+      {
+        "id": "ente",
+        "tun": "Ente drücken",
+        "saetze": [
+          "Quiek!",
+          "Quiek quiek!"
+        ]
+      }
     ]
   },
   "kasse": {
@@ -364,46 +941,242 @@
     "einleitung": "Mit Münzen baust du Sachen für die Insel.",
     "leer": "Noch leer. Sammle Müll und Fundstücke!",
     "erfuellen": "Bauen!",
-    "kiste": { "name": "Tauschkiste", "text": "Leg rein, was du gesammelt hast. Du kriegst Münzen.", "leer": "Deine Tasche ist leer. Am Strand liegt immer was.", "tipp": "Manches brauchen auch deine Freunde." },
-    "gutschein": { "kicker": "Gutschein für dich", "text": "Gilt in echt. Zeig ihn Anna!", "von": "Deine Anna" },
+    "kiste": {
+      "name": "Tauschkiste",
+      "text": "Leg rein, was du gesammelt hast. Du kriegst Münzen.",
+      "leer": "Deine Tasche ist leer. Am Strand liegt immer was.",
+      "tipp": "Manches brauchen auch deine Freunde."
+    },
+    "gutschein": {
+      "kicker": "Gutschein für dich",
+      "text": "Gilt in echt. Zeig ihn Anna!",
+      "von": "Deine Anna"
+    },
     "plaene": [
-      { "id": "hupe", "name": "Hupe fürs Motorrad", "preis": 10, "wunsch": "Tröööt!", "erfuellt": "Jetzt hört dich jeder!", "tun": "Hupen", "saetze": ["Tröööt!", "Alle Hasen rennen weg."] },
-      { "id": "tor", "name": "Fußballtor", "preis": 20, "wunsch": "Ein Tor vor dem Haus.", "erfuellt": "Tor! Jetzt kannst du üben.", "tun": "Ball schießen", "saetze": ["Tooor!", "Knapp daneben. Nochmal!"] },
-      { "id": "lack", "name": "Roter Lack", "preis": 30, "wunsch": "Dein Motorrad in Rot.", "erfuellt": "Rot wie ein Rennwagen!", "tun": "Lack bewundern", "saetze": ["Glänzt!", "Das schnellste Motorrad der Insel."] },
-      { "id": "trampolin", "name": "Trampolin", "preis": 40, "wunsch": "Hüpfen im Garten.", "erfuellt": "Boing, boing, boing!", "tun": "Hüpfen", "saetze": ["Hoch! Höher!", "Salto!"] },
-      { "id": "turbo", "name": "Turbo", "preis": 60, "wunsch": "Noch schneller fahren.", "erfuellt": "Vollgas, Aron!", "tun": "Turbo zünden", "saetze": ["Wusch!", "Festhalten!"] },
-      { "id": "goldlack", "name": "Goldlack", "preis": 80, "wunsch": "Ein goldenes Motorrad.", "erfuellt": "Gold! Wie deine Medaillen.", "tun": "Lack bewundern", "saetze": ["Es funkelt!", "Alle schauen her."] },
-      { "id": "baumhaus", "name": "Baumhaus", "preis": 100, "wunsch": "Ein Haus in der Eiche.", "erfuellt": "Dein eigenes Baumhaus!", "tun": "Raufklettern", "saetze": ["Von hier siehst du alles.", "Geheimversteck!"], "gutschein": "Ein Tag im Kletterpark mit Anna" },
-      { "id": "pool", "name": "Pool", "preis": 120, "wunsch": "Ein Pool hinterm Haus.", "erfuellt": "Arschbombe!", "tun": "Reinspringen", "saetze": ["Platsch!", "Arschbombe!"], "gutschein": "Ein Tag im Schwimmbad mit Anna" },
-      { "id": "rennbahn", "name": "Rennstrecke", "preis": 150, "wunsch": "Eine Rennbahn fürs Motorrad.", "erfuellt": "Start frei!", "tun": "Rennen fahren", "saetze": ["Drei, zwei, eins, los!", "Neuer Rekord?"], "gutschein": "Einmal Kart fahren mit Anna" }
+      {
+        "id": "hupe",
+        "name": "Hupe fürs Motorrad",
+        "preis": 10,
+        "wunsch": "Tröööt!",
+        "erfuellt": "Jetzt hört dich jeder!",
+        "tun": "Hupen",
+        "saetze": [
+          "Tröööt!",
+          "Alle Hasen rennen weg."
+        ]
+      },
+      {
+        "id": "tor",
+        "name": "Fußballtor",
+        "preis": 20,
+        "wunsch": "Ein Tor vor dem Haus.",
+        "erfuellt": "Tor! Jetzt kannst du üben.",
+        "tun": "Ball schießen",
+        "saetze": [
+          "Tooor!",
+          "Knapp daneben. Nochmal!"
+        ]
+      },
+      {
+        "id": "lack",
+        "name": "Roter Lack",
+        "preis": 30,
+        "wunsch": "Dein Motorrad in Rot.",
+        "erfuellt": "Rot wie ein Rennwagen!",
+        "tun": "Lack bewundern",
+        "saetze": [
+          "Glänzt!",
+          "Das schnellste Motorrad der Insel."
+        ]
+      },
+      {
+        "id": "trampolin",
+        "name": "Trampolin",
+        "preis": 40,
+        "wunsch": "Hüpfen im Garten.",
+        "erfuellt": "Boing, boing, boing!",
+        "tun": "Hüpfen",
+        "saetze": [
+          "Hoch! Höher!",
+          "Salto!"
+        ]
+      },
+      {
+        "id": "turbo",
+        "name": "Turbo",
+        "preis": 60,
+        "wunsch": "Noch schneller fahren.",
+        "erfuellt": "Vollgas, Aron!",
+        "tun": "Turbo zünden",
+        "saetze": [
+          "Wusch!",
+          "Festhalten!"
+        ]
+      },
+      {
+        "id": "goldlack",
+        "name": "Goldlack",
+        "preis": 80,
+        "wunsch": "Ein goldenes Motorrad.",
+        "erfuellt": "Gold! Wie deine Medaillen.",
+        "tun": "Lack bewundern",
+        "saetze": [
+          "Es funkelt!",
+          "Alle schauen her."
+        ]
+      },
+      {
+        "id": "baumhaus",
+        "name": "Baumhaus",
+        "preis": 100,
+        "wunsch": "Ein Haus in der Eiche.",
+        "erfuellt": "Dein eigenes Baumhaus!",
+        "tun": "Raufklettern",
+        "saetze": [
+          "Von hier siehst du alles.",
+          "Geheimversteck!"
+        ],
+        "gutschein": "Ein Tag im Kletterpark mit Anna"
+      },
+      {
+        "id": "pool",
+        "name": "Pool",
+        "preis": 120,
+        "wunsch": "Ein Pool hinterm Haus.",
+        "erfuellt": "Arschbombe!",
+        "tun": "Reinspringen",
+        "saetze": [
+          "Platsch!",
+          "Arschbombe!"
+        ],
+        "gutschein": "Ein Tag im Schwimmbad mit Anna"
+      },
+      {
+        "id": "rennbahn",
+        "name": "Rennstrecke",
+        "preis": 150,
+        "wunsch": "Eine Rennbahn fürs Motorrad.",
+        "erfuellt": "Start frei!",
+        "tun": "Rennen fahren",
+        "saetze": [
+          "Drei, zwei, eins, los!",
+          "Neuer Rekord?"
+        ],
+        "gutschein": "Einmal Kart fahren mit Anna"
+      }
     ]
   },
-  "garten2": { "frage": "Was soll hier wachsen?", "blume": "Blumen", "gemuese": "Gemüse", "unkraut": "Unkraut rupfen", "hier": "Hier pflanzen" },
+  "garten2": {
+    "frage": "Was soll hier wachsen?",
+    "blume": "Blumen",
+    "gemuese": "Gemüse",
+    "unkraut": "Unkraut rupfen",
+    "hier": "Hier pflanzen"
+  },
   "freunde": {
-    "fragen": { "geht": "Wie geht's?", "tun": "Was machst du?", "erzaehl": "Erzähl was", "wunsch": "Brauchst du was?", "aufgabe": "Was noch?", "tschuess": "Tschüss!" },
+    "fragen": {
+      "geht": "Wie geht's?",
+      "tun": "Was machst du?",
+      "erzaehl": "Erzähl was",
+      "wunsch": "Brauchst du was?",
+      "aufgabe": "Was noch?",
+      "tschuess": "Tschüss!"
+    },
     "bringen": "Hier, für dich:",
     "fehlt": "Wunsch:",
     "nein": "Jetzt nicht",
     "ja": "Mach ich!",
     "neinAntwort": "Okay. Vielleicht später.",
     "fehltAntwort": "Lass dir Zeit.",
-    "tschuessAntwort": ["Tschüss, Aron!", "Bis später!", "Mach's gut!"],
-    "vorstellen": ["Das ist {name}.", "Kennst du {name} schon?"],
-    "gestoert": ["Moment, ich rede gerade.", "Gleich!"],
-    "steckbrief": { "kicker": "Neu auf der Insel", "zuhause": "Zuhause", "erkennst": "Du erkennst", "liebt": "Liebt", "wunsch": "Wünscht sich", "erfuellt": "Wunsch erfüllt" },
-    "geschenk": { "titel": "Ein Dankeschön", "text": "Ein Stern für dich" },
-    "aufgabe": { "gemerkt": "Gemerkt: Aufgabe für", "zurueck": "Alles geschafft! Zurück zu", "kicker": "Aufgabe geschafft", "text": "Noch ein Stern für dich" }
+    "tschuessAntwort": [
+      "Tschüss, Aron!",
+      "Bis später!",
+      "Mach's gut!"
+    ],
+    "vorstellen": [
+      "Das ist {name}.",
+      "Kennst du {name} schon?"
+    ],
+    "gestoert": [
+      "Moment, ich rede gerade.",
+      "Gleich!"
+    ],
+    "steckbrief": {
+      "kicker": "Neu auf der Insel",
+      "zuhause": "Zuhause",
+      "erkennst": "Du erkennst",
+      "liebt": "Liebt",
+      "wunsch": "Wünscht sich",
+      "erfuellt": "Wunsch erfüllt"
+    },
+    "geschenk": {
+      "titel": "Ein Dankeschön",
+      "text": "Ein Stern für dich"
+    },
+    "aufgabe": {
+      "gemerkt": "Gemerkt: Aufgabe für",
+      "zurueck": "Alles geschafft! Zurück zu",
+      "kicker": "Aufgabe geschafft",
+      "text": "Noch ein Stern für dich"
+    }
   },
   "pflanzen": [],
-  "gitarre": { "fertig": ["Du spielst ja besser als ich!"] },
-  "kakao": { "wuensche": ["Mut", "Spaß", "Kraft"], "fertig": ["Lecker!"] },
-  "tanzen": { "fertig": ["Du tanzt wie ein Profi!", "Noch mal!"] },
-  "mahlen": { "fertig": ["Fertig!"] },
-  "garten": { "gepflanzt": "Der wächst jetzt.", "alle": "Du kennst alle!", "koi": ["Schau, die Fische!", "Der Orange ist mein Liebling."] },
-  "see": { "klingel": ["Ring ring! Wer zuerst am See ist!", "Klingel, klingel!"] },
+  "gitarre": {
+    "fertig": [
+      "Du spielst ja besser als ich!"
+    ]
+  },
+  "kakao": {
+    "wuensche": [
+      "Mut",
+      "Spaß",
+      "Kraft"
+    ],
+    "fertig": [
+      "Lecker!"
+    ]
+  },
+  "tanzen": {
+    "fertig": [
+      "Du tanzt wie ein Profi!",
+      "Noch mal!"
+    ]
+  },
+  "mahlen": {
+    "fertig": [
+      "Fertig!"
+    ]
+  },
+  "garten": {
+    "gepflanzt": "Der wächst jetzt.",
+    "alle": "Du kennst alle!",
+    "koi": [
+      "Schau, die Fische!",
+      "Der Orange ist mein Liebling."
+    ]
+  },
+  "see": {
+    "klingel": [
+      "Ring ring! Wer zuerst am See ist!",
+      "Klingel, klingel!"
+    ]
+  },
   "aussicht": [
-    { "wer": "erzaehler", "text": "Ihr sitzt ganz oben und schaut runter.", "bild": "aussicht", "sie": "sitzen", "er": "sitzen" },
-    { "wer": "anna", "text": "Schau, deine ganze Insel!", "gefuehl": "herz", "bild": "aussicht", "sie": "sitzen", "er": "sitzen" }
+    {
+      "wer": "erzaehler",
+      "text": "Ihr sitzt ganz oben und schaut runter.",
+      "bild": "aussicht",
+      "sie": "sitzen",
+      "er": "sitzen"
+    },
+    {
+      "wer": "anna",
+      "text": "Schau, deine ganze Insel!",
+      "gefuehl": "herz",
+      "bild": "aussicht",
+      "sie": "sitzen",
+      "er": "sitzen"
+    }
   ],
   "schatz": {
     "zu": "Eine Schatztruhe! Zu. Irgendwo am Strand ist ein X.",
@@ -415,44 +1188,204 @@
   },
   "zusammen": {
     "reden": "Reden",
-    "kuss": ["High five!", "Klatsch! Das saß.", "Nochmal!"],
-    "umarmen": ["Haha, Kitzelattacke!", "Hör auf! Haha!", "Jetzt bist du dran!"],
-    "hand": ["Wettrennen! Los!", "Ich bin schneller!"],
-    "handEnde": ["Puh, du bist schnell.", "Ich geb auf!"],
-    "kopfstand": ["Wow! Wie machst du das?", "Angeber! Nochmal!", "Warte, das kann ich auch!"],
-    "tanzen": ["Tanz, Aron, tanz!", "Du wirst immer besser.", "Noch eine Runde?"],
-    "sitzen": [
-      { "wer": "erzaehler", "text": "Ihr setzt euch hin und schaut.", "bild": "aussicht", "sie": "sitzen", "er": "sitzen" },
-      { "wer": "anna", "text": "Schön hier, oder?", "gefuehl": "herz", "bild": "aussicht", "sie": "sitzen", "er": "sitzen" }
+    "kuss": [
+      "High five!",
+      "Klatsch! Das saß.",
+      "Nochmal!"
     ],
-    "selfie": ["Käse!", "Grimasse!", "Noch eins!"],
+    "umarmen": [
+      "Haha, Kitzelattacke!",
+      "Hör auf! Haha!",
+      "Jetzt bist du dran!"
+    ],
+    "hand": [
+      "Wettrennen! Los!",
+      "Ich bin schneller!"
+    ],
+    "handEnde": [
+      "Puh, du bist schnell.",
+      "Ich geb auf!"
+    ],
+    "kopfstand": [
+      "Wow! Wie machst du das?",
+      "Angeber! Nochmal!",
+      "Warte, das kann ich auch!"
+    ],
+    "tanzen": [
+      "Tanz, Aron, tanz!",
+      "Du wirst immer besser.",
+      "Noch eine Runde?"
+    ],
+    "sitzen": [
+      {
+        "wer": "erzaehler",
+        "text": "Ihr setzt euch hin und schaut.",
+        "bild": "aussicht",
+        "sie": "sitzen",
+        "er": "sitzen"
+      },
+      {
+        "wer": "anna",
+        "text": "Schön hier, oder?",
+        "gefuehl": "herz",
+        "bild": "aussicht",
+        "sie": "sitzen",
+        "er": "sitzen"
+      }
+    ],
+    "selfie": [
+      "Käse!",
+      "Grimasse!",
+      "Noch eins!"
+    ],
     "neu": "Neu mit {name}: {aktion}"
   },
   "gespraeche": [
-    { "ab": "miniballer", "zeilen": [{ "wer": "anna", "text": "Weißt du noch, das Fest?", "gefuehl": "lachen" }, { "wer": "anna", "text": "Mattis und Annika waren da!", "gefuehl": "freude" }] },
-    { "ab": "neckar", "zeilen": [{ "wer": "anna", "text": "Du mit dem Motorboot. Krass!", "gefuehl": "lachen" }, { "wer": "anna", "text": "Und dann noch Silber beim Schwimmen!", "gefuehl": "herz" }] },
-    { "ab": "kollersee", "zeilen": [{ "wer": "anna", "text": "SUP mit dir war das Beste.", "gefuehl": "herz" }, { "wer": "anna", "text": "Nächstes Jahr wieder?", "gefuehl": "frage", "antworten": [{ "text": "Ja!", "reaktion": "Abgemacht!", "gefuehl": "freude" }, { "text": "Vielleicht", "reaktion": "Ich frag dich nochmal.", "gefuehl": "lachen" }] }] },
-    { "ab": "kanu", "zeilen": [{ "wer": "anna", "text": "Zwei Goldmedaillen!", "gefuehl": "freude" }, { "wer": "anna", "text": "Ich bin so stolz auf dich.", "gefuehl": "herz" }] },
-    { "ab": "museum", "zeilen": [{ "wer": "anna", "text": "Was war am besten dieses Jahr?", "gefuehl": "frage", "antworten": [{ "text": "Die Concorde", "reaktion": "So schnell wie du!", "gefuehl": "lachen" }, { "text": "Das Kanu", "reaktion": "Platz 1, klar.", "gefuehl": "freude" }, { "text": "Alles", "reaktion": "Ich auch.", "gefuehl": "herz" }] }] }
+    {
+      "ab": "miniballer",
+      "zeilen": [
+        {
+          "wer": "anna",
+          "text": "Weißt du noch, das Fest?",
+          "gefuehl": "lachen"
+        },
+        {
+          "wer": "anna",
+          "text": "Mattis und Annika waren da!",
+          "gefuehl": "freude"
+        }
+      ]
+    },
+    {
+      "ab": "neckar",
+      "zeilen": [
+        {
+          "wer": "anna",
+          "text": "Du mit dem Motorboot. Krass!",
+          "gefuehl": "lachen"
+        },
+        {
+          "wer": "anna",
+          "text": "Und dann noch Silber beim Schwimmen!",
+          "gefuehl": "herz"
+        }
+      ]
+    },
+    {
+      "ab": "kollersee",
+      "zeilen": [
+        {
+          "wer": "anna",
+          "text": "SUP mit dir war das Beste.",
+          "gefuehl": "herz"
+        },
+        {
+          "wer": "anna",
+          "text": "Nächstes Jahr wieder?",
+          "gefuehl": "frage",
+          "antworten": [
+            {
+              "text": "Ja!",
+              "reaktion": "Abgemacht!",
+              "gefuehl": "freude"
+            },
+            {
+              "text": "Vielleicht",
+              "reaktion": "Ich frag dich nochmal.",
+              "gefuehl": "lachen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ab": "kanu",
+      "zeilen": [
+        {
+          "wer": "anna",
+          "text": "Zwei Goldmedaillen!",
+          "gefuehl": "freude"
+        },
+        {
+          "wer": "anna",
+          "text": "Ich bin so stolz auf dich.",
+          "gefuehl": "herz"
+        }
+      ]
+    },
+    {
+      "ab": "museum",
+      "zeilen": [
+        {
+          "wer": "anna",
+          "text": "Was war am besten dieses Jahr?",
+          "gefuehl": "frage",
+          "antworten": [
+            {
+              "text": "Die Concorde",
+              "reaktion": "So schnell wie du!",
+              "gefuehl": "lachen"
+            },
+            {
+              "text": "Das Kanu",
+              "reaktion": "Platz 1, klar.",
+              "gefuehl": "freude"
+            },
+            {
+              "text": "Alles",
+              "reaktion": "Ich auch.",
+              "gefuehl": "herz"
+            }
+          ]
+        }
+      ]
+    }
   ],
   "liebespost": {
     "da": "Post für dich! Schau in den Briefkasten.",
     "holen": "Post holen",
-    "leer": ["Heute keine Post.", "Leer. Morgen vielleicht!"],
+    "leer": [
+      "Heute keine Post.",
+      "Leer. Morgen vielleicht!"
+    ],
     "knopf": "Behalten",
     "stempel": "Inselpost",
     "ort": "Für Aron",
     "gruss": "Deine Anna",
     "herz": "Post von Anna: +1 Stern",
     "briefe": [
-      { "anrede": "Hey Aron!", "text": "Du bist der coolste Bruder der Welt. Ehrlich." },
-      { "anrede": "Hi Bruderherz!", "text": "Rätsel: Was hat vier Beine und kann nicht laufen? Ein Tisch!" },
-      { "anrede": "Hey Kapitän!", "text": "Ich denk an dich. Fahr schön vorsichtig mit dem Motorrad." },
-      { "anrede": "Aron!", "text": "Gutschein: Einmal Pommes mit Anna. Zeig mir die Karte!" },
-      { "anrede": "Hi Aron!", "text": "Witz: Was ist orange und läuft den Berg hoch? Eine Wanderine!" },
-      { "anrede": "Hey du!", "text": "Du hast schon so viele Sterne. Weiter so!" },
-      { "anrede": "Aron!", "text": "Gutschein: Ein Abend Spiele spielen mit Anna. Du suchst aus." },
-      { "anrede": "Hi Bruderherz!", "text": "Hab ich dir schon gesagt, dass ich dich lieb hab? Jetzt ja." }
+      {
+        "anrede": "Hey Aron!",
+        "text": "Du bist der coolste Bruder der Welt. Ehrlich."
+      },
+      {
+        "anrede": "Hi Bruderherz!",
+        "text": "Rätsel: Was hat vier Beine und kann nicht laufen? Ein Tisch!"
+      },
+      {
+        "anrede": "Hey Kapitän!",
+        "text": "Ich denk an dich. Fahr schön vorsichtig mit dem Motorrad."
+      },
+      {
+        "anrede": "Aron!",
+        "text": "Gutschein: Einmal Pommes mit Anna. Zeig mir die Karte!"
+      },
+      {
+        "anrede": "Hi Aron!",
+        "text": "Witz: Was ist orange und läuft den Berg hoch? Eine Wanderine!"
+      },
+      {
+        "anrede": "Hey du!",
+        "text": "Du hast schon so viele Sterne. Weiter so!"
+      },
+      {
+        "anrede": "Aron!",
+        "text": "Gutschein: Ein Abend Spiele spielen mit Anna. Du suchst aus."
+      },
+      {
+        "anrede": "Hi Bruderherz!",
+        "text": "Hab ich dir schon gesagt, dass ich dich lieb hab? Jetzt ja."
+      }
     ]
   },
   "truhen": {
@@ -464,12 +1397,30 @@
     "taler": 5,
     "talerLeer": 12,
     "gutscheine": [
-      { "id": "eis", "titel": "Eis essen mit Anna" },
-      { "id": "kino", "titel": "Kino. Du suchst den Film aus" },
-      { "id": "schwimmbad", "titel": "Schwimmbad mit Anna" },
-      { "id": "radtour", "titel": "Fahrradtour mit Anna" },
-      { "id": "pizza", "titel": "Pizza backen mit Anna" },
-      { "id": "spiele", "titel": "Spieleabend. Du suchst aus" }
+      {
+        "id": "eis",
+        "titel": "Eis essen mit Anna"
+      },
+      {
+        "id": "kino",
+        "titel": "Kino. Du suchst den Film aus"
+      },
+      {
+        "id": "schwimmbad",
+        "titel": "Schwimmbad mit Anna"
+      },
+      {
+        "id": "radtour",
+        "titel": "Fahrradtour mit Anna"
+      },
+      {
+        "id": "pizza",
+        "titel": "Pizza backen mit Anna"
+      },
+      {
+        "id": "spiele",
+        "titel": "Spieleabend. Du suchst aus"
+      }
     ]
   },
   "sternschnuppe": {
@@ -482,38 +1433,260 @@
     "danach": "Dein Wunsch fliegt zu den Sternen!",
     "sammlung": "Deine Wünsche",
     "szene": [
-      { "wer": "anna", "text": "Hast du die gesehen? Komm, setz dich!", "gefuehl": "freude", "bild": "beide" },
-      { "wer": "erzaehler", "text": "Ihr schaut in den Himmel.", "bild": "aussicht", "sie": "sitzen", "er": "sitzen" },
-      { "wer": "anna", "text": "Da, noch eine! Schnell, wünsch dir was!", "gefuehl": "herz", "bild": "aussicht", "sie": "sitzen", "er": "sitzen" }
+      {
+        "wer": "anna",
+        "text": "Hast du die gesehen? Komm, setz dich!",
+        "gefuehl": "freude",
+        "bild": "beide"
+      },
+      {
+        "wer": "erzaehler",
+        "text": "Ihr schaut in den Himmel.",
+        "bild": "aussicht",
+        "sie": "sitzen",
+        "er": "sitzen"
+      },
+      {
+        "wer": "anna",
+        "text": "Da, noch eine! Schnell, wünsch dir was!",
+        "gefuehl": "herz",
+        "bild": "aussicht",
+        "sie": "sitzen",
+        "er": "sitzen"
+      }
     ]
   },
-  "tiere": { "katze": ["Die Katze schnurrt.", "Sie stupst deine Hand.", "Sie blinzelt dich an."], "streicheln": "Streicheln" },
+  "tiere": {
+    "katze": [
+      "Die Katze schnurrt.",
+      "Sie stupst deine Hand.",
+      "Sie blinzelt dich an."
+    ],
+    "streicheln": "Streicheln"
+  },
   "tageswunsch": {
     "titel": "Annas Wunsch",
     "frage": "Weißt du, worauf ich Lust hab?",
     "erfuellt": "Wunsch erfüllt",
     "taler": 6,
     "wuensche": [
-      { "id": "high5", "art": "duo", "was": "kuss", "kurz": "High five", "wunsch": "Auf ein High five!", "danke": "Klatsch! Yeah!" },
-      { "id": "kitzeln", "art": "duo", "was": "umarmen", "ab": 1, "kurz": "Kitzelattacke", "wunsch": "Auf eine Kitzelattacke!", "danke": "Haha, hör auf!" },
-      { "id": "rennen", "art": "hand", "kurz": "Ein Wettrennen", "wunsch": "Auf ein Wettrennen mit dir.", "danke": "Du bist zu schnell!" },
-      { "id": "blume", "art": "gib", "was": "blume", "werkzeug": "schaufel", "kurz": "Eine Blume", "wunsch": "Auf eine Blume von dir.", "danke": "Wie schön! Danke." },
-      { "id": "apfel", "art": "gib", "was": "apfel", "kurz": "Einen Apfel", "wunsch": "Auf einen Apfel.", "danke": "Knack! Lecker." },
-      { "id": "fisch", "art": "gib", "was": "fisch", "werkzeug": "angel", "kurz": "Einen Fisch", "wunsch": "Auf einen Fisch von dir.", "danke": "Du bist der beste Angler!" },
-      { "id": "tanzen", "art": "duo", "was": "tanzen", "ab": 2, "kurz": "Tanzen", "wunsch": "Auf einen Tanz mit dir!", "danke": "Du hast Rhythmus!" },
-      { "id": "sitzen", "art": "duo", "was": "sitzen", "ab": 1, "kurz": "Kurz sitzen", "wunsch": "Kurz hinsetzen. Mit dir.", "danke": "Schön war's." },
-      { "id": "selfie", "art": "duo", "was": "selfie", "ab": 3, "kurz": "Ein Selfie", "wunsch": "Auf ein Selfie mit dir!", "danke": "Das kommt an die Wand." },
-      { "id": "kopfstand", "art": "duo", "was": "kopfstand", "kurz": "Einen Kopfstand", "wunsch": "Zeig mir einen Kopfstand!", "danke": "Wow! Wie geht das?" },
-      { "id": "mit", "art": "mit", "kurz": "Mitmachen", "wunsch": "Mach mal mit bei mir!", "danke": "Zusammen macht's mehr Spaß." }
+      {
+        "id": "high5",
+        "art": "duo",
+        "was": "kuss",
+        "kurz": "High five",
+        "wunsch": "Auf ein High five!",
+        "danke": "Klatsch! Yeah!"
+      },
+      {
+        "id": "kitzeln",
+        "art": "duo",
+        "was": "umarmen",
+        "ab": 1,
+        "kurz": "Kitzelattacke",
+        "wunsch": "Auf eine Kitzelattacke!",
+        "danke": "Haha, hör auf!"
+      },
+      {
+        "id": "rennen",
+        "art": "hand",
+        "kurz": "Ein Wettrennen",
+        "wunsch": "Auf ein Wettrennen mit dir.",
+        "danke": "Du bist zu schnell!"
+      },
+      {
+        "id": "blume",
+        "art": "gib",
+        "was": "blume",
+        "werkzeug": "schaufel",
+        "kurz": "Eine Blume",
+        "wunsch": "Auf eine Blume von dir.",
+        "danke": "Wie schön! Danke."
+      },
+      {
+        "id": "apfel",
+        "art": "gib",
+        "was": "apfel",
+        "kurz": "Einen Apfel",
+        "wunsch": "Auf einen Apfel.",
+        "danke": "Knack! Lecker."
+      },
+      {
+        "id": "fisch",
+        "art": "gib",
+        "was": "fisch",
+        "werkzeug": "angel",
+        "kurz": "Einen Fisch",
+        "wunsch": "Auf einen Fisch von dir.",
+        "danke": "Du bist der beste Angler!"
+      },
+      {
+        "id": "tanzen",
+        "art": "duo",
+        "was": "tanzen",
+        "ab": 2,
+        "kurz": "Tanzen",
+        "wunsch": "Auf einen Tanz mit dir!",
+        "danke": "Du hast Rhythmus!"
+      },
+      {
+        "id": "sitzen",
+        "art": "duo",
+        "was": "sitzen",
+        "ab": 1,
+        "kurz": "Kurz sitzen",
+        "wunsch": "Kurz hinsetzen. Mit dir.",
+        "danke": "Schön war's."
+      },
+      {
+        "id": "selfie",
+        "art": "duo",
+        "was": "selfie",
+        "ab": 3,
+        "kurz": "Ein Selfie",
+        "wunsch": "Auf ein Selfie mit dir!",
+        "danke": "Das kommt an die Wand."
+      },
+      {
+        "id": "kopfstand",
+        "art": "duo",
+        "was": "kopfstand",
+        "kurz": "Einen Kopfstand",
+        "wunsch": "Zeig mir einen Kopfstand!",
+        "danke": "Wow! Wie geht das?"
+      },
+      {
+        "id": "mit",
+        "art": "mit",
+        "kurz": "Mitmachen",
+        "wunsch": "Mach mal mit bei mir!",
+        "danke": "Zusammen macht's mehr Spaß."
+      }
     ]
   },
   "annaTut": {
-    "gitarre": { "knopf": "Zuhören", "danach": ["Das Lied ist für dich.", "Singst du mit?"] },
-    "tanzen": { "knopf": "Mittanzen", "danach": ["Du tanzt mit! Cool!", "Noch ein Lied?"] },
-    "yoga": { "knopf": "Mitmachen", "danach": ["Einatmen, ausatmen.", "Du wackelst! Haha."] },
-    "strecken": { "knopf": "Mitmachen", "danach": ["Ah, tut gut.", "Einmal lang machen."] },
-    "trinken": { "knopf": "Mittrinken", "danach": ["Willst du einen Schluck?", "Kakao! Lecker."] },
-    "sitzen": { "knopf": "Dazusetzen", "danach": ["Schön hier.", "Kurz Pause."] },
-    "schauen": { "knopf": "Dazustellen", "danach": ["Siehst du das Boot?", "Schau, ein Vogel!"] }
+    "gitarre": {
+      "knopf": "Zuhören",
+      "danach": [
+        "Das Lied ist für dich.",
+        "Singst du mit?"
+      ]
+    },
+    "tanzen": {
+      "knopf": "Mittanzen",
+      "danach": [
+        "Du tanzt mit! Cool!",
+        "Noch ein Lied?"
+      ]
+    },
+    "yoga": {
+      "knopf": "Mitmachen",
+      "danach": [
+        "Einatmen, ausatmen.",
+        "Du wackelst! Haha."
+      ]
+    },
+    "strecken": {
+      "knopf": "Mitmachen",
+      "danach": [
+        "Ah, tut gut.",
+        "Einmal lang machen."
+      ]
+    },
+    "trinken": {
+      "knopf": "Mittrinken",
+      "danach": [
+        "Willst du einen Schluck?",
+        "Kakao! Lecker."
+      ]
+    },
+    "sitzen": {
+      "knopf": "Dazusetzen",
+      "danach": [
+        "Schön hier.",
+        "Kurz Pause."
+      ]
+    },
+    "schauen": {
+      "knopf": "Dazustellen",
+      "danach": [
+        "Siehst du das Boot?",
+        "Schau, ein Vogel!"
+      ]
+    }
+  },
+  "spiele": {
+    "torwurf": {
+      "name": "Torschuss",
+      "tun": "Tore schießen",
+      "fertig": [
+        "Gut gekämpft! Nochmal?",
+        "Fast alle drin! Stark.",
+        "Alle Tore! Du bist ein Profi!"
+      ]
+    },
+    "slalom": {
+      "name": "Bootsslalom",
+      "tun": "Boot fahren",
+      "fertig": [
+        "Nasse Fahrt! Nochmal?",
+        "Fast ohne Boje. Super!",
+        "Perfekt gefahren, Kapitän!"
+      ]
+    },
+    "sup": {
+      "name": "SUP-Balance",
+      "tun": "SUP fahren",
+      "fertig": [
+        "Platsch! Haha. Nochmal?",
+        "Nur kurz gewackelt. Toll!",
+        "Kein Platscher! Wow!"
+      ]
+    },
+    "tacho": {
+      "name": "1000 Kilometer",
+      "tun": "Treten",
+      "fertig": [
+        "Guter Anfang! Nochmal?",
+        "Fast 1000! Deine Beine!",
+        "1000 Kilometer! Stahlbeine!"
+      ]
+    },
+    "grillen": {
+      "name": "Grillmeister",
+      "tun": "Grillen",
+      "fertig": [
+        "Ein bisschen schwarz. Nochmal?",
+        "Fast alle gut! Lecker.",
+        "Alle perfekt! Grillmeister!"
+      ]
+    },
+    "kanu": {
+      "name": "Kanu-Rennen",
+      "tun": "Paddeln",
+      "fertig": [
+        "Gut gepaddelt! Nochmal?",
+        "Knapp! Fast gewonnen.",
+        "Platz 1! Wie in echt!"
+      ]
+    },
+    "fahrschule": {
+      "name": "Fahrschule",
+      "tun": "Fahren",
+      "fertig": [
+        "Ups, Ampel! Nochmal?",
+        "Fast alles richtig!",
+        "Alles richtig! Führerschein!"
+      ]
+    },
+    "cockpit": {
+      "name": "Cockpit",
+      "tun": "Starten",
+      "fertig": [
+        "Puh, viele Knöpfe. Nochmal?",
+        "Fast alles richtig!",
+        "Alle Schalter richtig! Abflug!"
+      ]
+    }
   }
 }

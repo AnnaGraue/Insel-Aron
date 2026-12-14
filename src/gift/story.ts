@@ -76,7 +76,14 @@ export interface Photo {
   notiz: string
 }
 
-export type GameKind = 'gitarre' | 'bagel' | 'kakao' | 'mahlen' | 'tanzen'
+export type OldGameKind = 'gitarre' | 'bagel' | 'kakao' | 'mahlen' | 'tanzen'
+/** Arons Spiele mit Bronze, Silber und Gold */
+export type AronGameKind = 'torwurf' | 'slalom' | 'sup' | 'tacho' | 'grillen' | 'kanu' | 'fahrschule' | 'cockpit'
+export const ARON_GAME_KINDS: AronGameKind[] = ['torwurf', 'slalom', 'sup', 'tacho', 'grillen', 'kanu', 'fahrschule', 'cockpit']
+export const isAronGame = (k: string): k is AronGameKind => (ARON_GAME_KINDS as string[]).includes(k)
+export type Medal = 'bronze' | 'silber' | 'gold'
+export const MEDALS: Medal[] = ['bronze', 'silber', 'gold']
+export type GameKind = OldGameKind | AronGameKind
 
 /** Jemand, der auf der Insel auftaucht und herumläuft, sobald er freigeschaltet ist */
 export interface Person {
@@ -259,6 +266,8 @@ export const spiel = spielJson as unknown as {
   kakao: { wuensche: string[]; fertig: string[] }
   tanzen: { fertig: string[] }
   mahlen: { fertig: string[] }
+  /** Arons Spiele: Name, was man tun muss, und was Anna je Medaille sagt (Bronze, Silber, Gold) */
+  spiele: Record<AronGameKind, { name: string; tun: string; fertig: [string, string, string] }>
   garten: { gepflanzt: string; alle: string; koi: string[] }
   see: { klingel: string[] }
   /** oben auf dem Berg: beide sitzen und schauen */
