@@ -20,6 +20,8 @@ import { Studio } from './Studio'
 import { sites } from './world'
 
 setSoundGate(() => useGift.getState().settings.sound)
+// Zum Prüfen im Browser: mit „#dev“ in der Adresse kommt man an Spielstand und Figur heran
+if (location.hash.includes('dev')) (window as unknown as { insel: unknown }).insel = { runtime, useGift, sites }
 keepAudioAwake()
 /** das Viertel, in dem er gerade steht (nur freigeschaltete): es färbt die Musik */
 function placeNow(done: string[]) {

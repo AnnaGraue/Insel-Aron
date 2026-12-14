@@ -3,7 +3,7 @@ import { blip, pop } from '../../audio/sound'
 import { nameOf } from '../story'
 import { useGift } from '../store'
 
-const PITCH: Record<string, number> = { anna: 1.22, clemens: 0.82, erzaehler: 0 }
+const PITCH: Record<string, number> = { anna: 1.22, aron: 1.08, erzaehler: 0 }
 /** jede Person hat ihre eigene Stimmlage */
 function pitchOf(wer: string) {
   if (wer in PITCH) return PITCH[wer]
