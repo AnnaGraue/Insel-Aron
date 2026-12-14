@@ -370,5 +370,15 @@ Gebaut und im Browser geprüft (Handy-Format 390 × 844):
   (Hupe, Tor, Lack, Trampolin, Turbo, Goldlack, Baumhaus, Pool, Rennbahn).
 - Finale: Nach der achten Station kommen alle Freunde auf den Platz vor dem Haus, Feuerwerk,
   Anna ernennt Aron zum „Insel-Champion 2026“ (Sticker, 50 Münzen).
+- Familienhaus mit drei Stockwerken: unten Wohnküche mit Balkon (Mama auf der Couch), Flur mit Treppe,
+  Garage (Papa an der Werkbank), Bad; erster Stock Schlafzimmer der Eltern; zweiter Stock Arons Zimmer
+  (Bett, Bausteine, Pokalregal, Basketball). Die Erinnerung „Das neue Bett“ liegt jetzt in seinem Zimmer.
+- Papas Werkstatt: jeden Tag liegen sechs Teile auf der Insel (Schrauben, Zahnräder, Bretter, Federn, Räder).
+  Projekte: Lichterketten ums Haus (6 Teile), Roller Leonardo in Neongrün (10), Schneeschiebemaschine
+  mit Schaufel zum Draufsetzen (14). Sticker „Bastler“ und „Baumeister“, Tagesaufgaben „Teile finden“.
+- Boote: Der Steg reicht jetzt bis ins tiefe Wasser; dort liegen Schlauchboot und Segelboot. Aron fährt
+  aufs Meer und den Fluss hinauf (der Fluss mündet jetzt ins Meer), steigt am Ufer aus oder kehrt zum
+  Steg zurück. Drei Bojen mit Wasserspielen: Wellenreiten, Regatta, Enten-Rettung (je mit Medaillen).
+  Sticker „Kapitän“ und „Seebär“, Tagesaufgaben „Boot fahren“.
 
 Noch offen: Testlauf auf Arons Handy, Feinschliff der Texte nach dem ersten Spielen.
