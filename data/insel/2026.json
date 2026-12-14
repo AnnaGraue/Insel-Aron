@@ -1,0 +1,490 @@
+{
+  "hinweis": "Arons Jahr 2026 als Stationen in zeitlicher Reihenfolge. Regel: ein kurzer Satz pro Sprechblase. 'zuhause: true' = liegt im Haus, 'innen: true' = im Haus des Ortes, 'spiel' = Minispiel. Je Satz: 'bild' = Kamera (sie, er, beide, ort, weit, aussicht), 'sie'/'er' = was Anna bzw. Aron dabei tut, 'antworten' = Auswahl für Aron.",
+  "jahr": 2026,
+  "kapitel": [
+    {
+      "id": "miniballer",
+      "datum": "2026-04",
+      "titel": "Miniballer-Fest",
+      "ort": "Sportplatz",
+      "haus": "miniballer",
+      "jahreszeit": "fruehling",
+      "brief": "Erste Station: das Fußballfest! Mattis und Annika sind auch da. Komm zum Sportplatz!",
+      "geschichte": [
+        { "wer": "anna", "text": "Das Miniballer-Fest in Plochingen!", "gefuehl": "freude", "bild": "beide" },
+        { "wer": "anna", "text": "Du hast gespielt wie ein Profi.", "gefuehl": "lachen" },
+        { "wer": "anna", "text": "Hier funkeln {n} Fotos. Such sie!", "bild": "weit" }
+      ],
+      "fotos": [],
+      "erinnerungen": [
+        {
+          "id": "miniballer-tor",
+          "titel": "Dein Tor",
+          "platz": "tor",
+          "text": [
+            { "wer": "erzaehler", "text": "Ein Fußballtor. Das Netz wackelt noch.", "bild": "ort" },
+            { "wer": "anna", "text": "Tooor! Das war deins!", "gefuehl": "freude", "sie": "klatschen" },
+            { "wer": "anna", "text": "Wie viele hast du geschossen?", "gefuehl": "frage", "antworten": [
+              { "text": "Ganz viele!", "reaktion": "Dachte ich mir!", "gefuehl": "lachen" },
+              { "text": "Weiß nicht mehr", "reaktion": "Zu viele zum Zählen.", "gefuehl": "lachen" }
+            ] }
+          ],
+          "fotos": [{ "datei": "01-miniballer-1.jpg", "notiz": "Auf dem Platz" }]
+        },
+        {
+          "id": "miniballer-freunde",
+          "titel": "Mattis und Annika",
+          "platz": "freunde",
+          "text": [
+            { "wer": "erzaehler", "text": "Zwei Rucksäcke auf der Bank. Besuch!", "bild": "ort" },
+            { "wer": "anna", "text": "Mattis und Annika waren da!", "gefuehl": "freude" },
+            { "wer": "anna", "text": "Und dann: Sofa, Gummibärchen, Chaos.", "gefuehl": "lachen", "bild": "beide" }
+          ],
+          "fotos": [{ "datei": "01-miniballer-2.jpg", "notiz": "Auf dem Sofa" }]
+        },
+        {
+          "id": "miniballer-pokal",
+          "titel": "Der Pokal",
+          "platz": "pokal",
+          "innen": true,
+          "text": [
+            { "wer": "erzaehler", "text": "Ein glänzender Pokal im Regal.", "bild": "ort" },
+            { "wer": "anna", "text": "Dein erster Pokal dieses Jahr.", "gefuehl": "herz" },
+            { "wer": "anna", "text": "Es kommen noch mehr. Versprochen.", "gefuehl": "lachen" }
+          ],
+          "fotos": []
+        }
+      ]
+    },
+    {
+      "id": "neckar",
+      "datum": "2026-05",
+      "titel": "Auf dem Neckar",
+      "ort": "Neckarufer",
+      "haus": "neckar",
+      "jahreszeit": "fruehling",
+      "brief": "Ahoi, Kapitän! Das Boot wartet am Fluss. Und dein Schwimmabzeichen auch.",
+      "geschichte": [
+        { "wer": "anna", "text": "Der Neckar! Hier warst du Kapitän.", "gefuehl": "freude", "bild": "beide" },
+        { "wer": "anna", "text": "Mit dem Motorboot. Ganz allein am Steuer!", "gefuehl": "lachen" },
+        { "wer": "anna", "text": "{n} Fotos warten hier. Los!", "bild": "weit" }
+      ],
+      "fotos": [],
+      "erinnerungen": [
+        {
+          "id": "neckar-boot",
+          "titel": "Das Boot",
+          "platz": "boot",
+          "text": [
+            { "wer": "erzaehler", "text": "Ein Schlauchboot mit Motor. Es schaukelt.", "bild": "ort" },
+            { "wer": "anna", "text": "Du hast gesteuert. Mit Schwimmweste!", "gefuehl": "freude", "sie": "zeigen" },
+            { "wer": "anna", "text": "War es schnell?", "gefuehl": "frage", "antworten": [
+              { "text": "Mega schnell!", "reaktion": "Wusch!", "gefuehl": "lachen" },
+              { "text": "Ging so", "reaktion": "Nächstes Mal Vollgas.", "gefuehl": "lachen" }
+            ] }
+          ],
+          "fotos": [
+            { "datei": "02-neckar-boot-1.jpg", "notiz": "Am Steuer" },
+            { "datei": "02-neckar-boot-2.jpg", "notiz": "Auf dem Neckar" },
+            { "datei": "02-neckar-boot-3.jpg", "notiz": "Kapitän Aron" }
+          ]
+        },
+        {
+          "id": "neckar-schwimmen",
+          "titel": "Silber!",
+          "platz": "urkunde",
+          "text": [
+            { "wer": "erzaehler", "text": "Eine Urkunde am Steg. Silber glänzt.", "bild": "ort" },
+            { "wer": "anna", "text": "Dein Silber-Abzeichen!", "gefuehl": "freude" },
+            { "wer": "anna", "text": "Tauchen, springen, weit schwimmen. Alles geschafft.", "gefuehl": "herz", "bild": "beide" }
+          ],
+          "fotos": [
+            { "datei": "02-schwimmen-urkunde-1.jpg", "notiz": "Die Urkunde" },
+            { "datei": "02-schwimmen-urkunde-2.jpg", "notiz": "Silber!" }
+          ]
+        },
+        {
+          "id": "neckar-weste",
+          "titel": "Die Schwimmweste",
+          "platz": "weste",
+          "innen": true,
+          "text": [
+            { "wer": "erzaehler", "text": "Eine Schwimmweste hängt am Haken.", "bild": "ort" },
+            { "wer": "anna", "text": "Sicherheit zuerst. Dann Gas geben.", "gefuehl": "lachen" }
+          ],
+          "fotos": []
+        }
+      ]
+    },
+    {
+      "id": "kollersee",
+      "datum": "2026-06",
+      "titel": "SUP am Kollersee",
+      "ort": "Kollersee",
+      "haus": "see",
+      "jahreszeit": "sommer",
+      "brief": "Juni, Sonne, See! Wir zwei auf dem SUP. Komm zum Kollersee!",
+      "geschichte": [
+        { "wer": "anna", "text": "Der Kollersee! Du und ich auf dem Brett.", "gefuehl": "herz", "bild": "beide" },
+        { "wer": "anna", "text": "Du bist nicht einmal reingefallen.", "gefuehl": "lachen" },
+        { "wer": "anna", "text": "Fast.", "gefuehl": "lachen" },
+        { "wer": "anna", "text": "{n} Fotos. Such sie!", "bild": "weit" }
+      ],
+      "fotos": [],
+      "erinnerungen": [
+        {
+          "id": "see-sup",
+          "titel": "Auf dem SUP",
+          "platz": "sup",
+          "text": [
+            { "wer": "erzaehler", "text": "Ein SUP-Brett am Ufer. Das Paddel liegt daneben.", "bild": "ort" },
+            { "wer": "anna", "text": "Du vorne, ich hinten. Und los!", "gefuehl": "freude", "sie": "zeigen" },
+            { "wer": "anna", "text": "Wer hat besser gepaddelt?", "gefuehl": "frage", "antworten": [
+              { "text": "Ich!", "reaktion": "Stimmt. Leider.", "gefuehl": "lachen" },
+              { "text": "Du!", "reaktion": "Lügner! Du natürlich.", "gefuehl": "lachen" }
+            ] }
+          ],
+          "fotos": [{ "datei": "03-sup-1.jpg", "notiz": "Wir auf dem SUP" }]
+        },
+        {
+          "id": "see-steg",
+          "titel": "Der Badesteg",
+          "platz": "steg",
+          "extra": "aussicht",
+          "text": [
+            { "wer": "erzaehler", "text": "Ein Steg. Das Wasser glitzert.", "bild": "ort" },
+            { "wer": "anna", "text": "Hier sind wir reingesprungen.", "gefuehl": "lachen" },
+            { "wer": "anna", "text": "Kalt! Aber egal.", "gefuehl": "freude", "bild": "beide" }
+          ],
+          "fotos": []
+        },
+        {
+          "id": "see-eis",
+          "titel": "Eis danach",
+          "platz": "eis",
+          "innen": true,
+          "text": [
+            { "wer": "erzaehler", "text": "Eine Eiskarte im Bootshaus.", "bild": "ort" },
+            { "wer": "anna", "text": "Nach dem See: Eis. Immer.", "gefuehl": "herz" },
+            { "wer": "anna", "text": "Welche Sorte?", "gefuehl": "frage", "antworten": [
+              { "text": "Schoko", "reaktion": "Klassiker.", "gefuehl": "lachen" },
+              { "text": "Erdbeer", "reaktion": "Gute Wahl.", "gefuehl": "lachen" },
+              { "text": "Alle", "reaktion": "Das ist mein Bruder!", "gefuehl": "freude" }
+            ] }
+          ],
+          "fotos": []
+        }
+      ]
+    },
+    {
+      "id": "rad",
+      "datum": "2026-07",
+      "titel": "1000 Kilometer",
+      "ort": "Radweg",
+      "haus": "rad",
+      "jahreszeit": "sommer",
+      "brief": "1000 Kilometer mit dem Fahrrad! Und ein neues Bett. Beides gibt es jetzt auf der Insel.",
+      "geschichte": [
+        { "wer": "anna", "text": "Tausend Kilometer. Mit dem Rad!", "gefuehl": "freude", "bild": "beide" },
+        { "wer": "anna", "text": "Das ist bis ans Meer und zurück.", "gefuehl": "lachen" },
+        { "wer": "anna", "text": "Und zu Hause gibt es was Neues.", "gefuehl": "note" },
+        { "wer": "anna", "text": "{n} Fotos. Los geht's!", "bild": "weit" }
+      ],
+      "fotos": [],
+      "erinnerungen": [
+        {
+          "id": "rad-tacho",
+          "titel": "Der Tacho",
+          "platz": "tacho",
+          "text": [
+            { "wer": "erzaehler", "text": "Ein Fahrrad lehnt am Schild. Der Tacho zeigt 1000.", "bild": "ort" },
+            { "wer": "anna", "text": "1000 Kilometer! Im Juli war's so weit.", "gefuehl": "freude", "sie": "klatschen" },
+            { "wer": "anna", "text": "Deine Beine sind aus Stahl.", "gefuehl": "lachen", "bild": "beide" }
+          ],
+          "fotos": [{ "datei": "04-fahrrad-1000km-1.jpg", "notiz": "1000 km!" }]
+        },
+        {
+          "id": "rad-geruest",
+          "titel": "Tschüss, Klettergerüst",
+          "platz": "geruest",
+          "text": [
+            { "wer": "erzaehler", "text": "Hier stand mal ein Klettergerüst.", "bild": "ort" },
+            { "wer": "anna", "text": "Du bist zu groß dafür geworden.", "gefuehl": "lachen" },
+            { "wer": "anna", "text": "Tschüss, Klettergerüst!", "gefuehl": "herz" }
+          ],
+          "fotos": [
+            { "datei": "04-klettergeruest-1.jpg", "notiz": "Das alte Gerüst" },
+            { "datei": "04-klettergeruest-2.jpg", "notiz": "Abbau" }
+          ]
+        },
+        {
+          "id": "rad-bett",
+          "titel": "Das neue Bett",
+          "platz": "sofa",
+          "zuhause": true,
+          "text": [
+            { "wer": "erzaehler", "text": "Ein neues, großes Bett.", "bild": "ort" },
+            { "wer": "anna", "text": "Erst Probeliegen im Laden.", "gefuehl": "lachen" },
+            { "wer": "anna", "text": "Dann: dein neues Bett. Riesig!", "gefuehl": "freude" }
+          ],
+          "fotos": [
+            { "datei": "04-bett-probeliegen-1.jpg", "notiz": "Probeliegen" },
+            { "datei": "04-bett-neu-1.jpg", "notiz": "Das neue Bett" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sanmarino",
+      "datum": "2026-08",
+      "titel": "San Marino",
+      "ort": "Campingplatz",
+      "haus": "camping",
+      "jahreszeit": "sommer",
+      "brief": "Urlaub! Zelt, Grill, Seilbahn. Mama und Papa warten auf dem Campingplatz.",
+      "geschichte": [
+        { "wer": "anna", "text": "San Marino! Mit Mama und Papa.", "gefuehl": "freude", "bild": "beide" },
+        { "wer": "anna", "text": "Im Zelt, am Strand, auf dem Berg.", "gefuehl": "lachen" },
+        { "wer": "anna", "text": "{n} Fotos. Such sie!", "bild": "weit" }
+      ],
+      "fotos": [],
+      "erinnerungen": [
+        {
+          "id": "camping-anreise",
+          "titel": "Die Anreise",
+          "platz": "bus",
+          "text": [
+            { "wer": "erzaehler", "text": "Ein Auto mit Dachbox. Startklar.", "bild": "ort" },
+            { "wer": "anna", "text": "Am Lenkrad: du. Fast.", "gefuehl": "lachen", "sie": "zeigen" },
+            { "wer": "anna", "text": "Lange Fahrt. Aber es hat sich gelohnt.", "gefuehl": "freude" }
+          ],
+          "fotos": [{ "datei": "05-anreise-lenkrad-1.jpg", "notiz": "Am Lenkrad" }]
+        },
+        {
+          "id": "camping-zelt",
+          "titel": "Das Zelt",
+          "platz": "zelt",
+          "text": [
+            { "wer": "erzaehler", "text": "Ein Zelt. Davor eine riesige Pfütze.", "bild": "ort" },
+            { "wer": "anna", "text": "Es hat geregnet. Du hast gelacht.", "gefuehl": "lachen" },
+            { "wer": "anna", "text": "Und dann kam das Gewitter am Strand!", "gefuehl": "ruf", "bild": "beide" }
+          ],
+          "fotos": [
+            { "datei": "05-camping-pfuetze-1.jpg", "notiz": "Die Pfütze" },
+            { "datei": "05-strand-gewitter-1.jpg", "notiz": "Gewitter am Strand" }
+          ]
+        },
+        {
+          "id": "camping-grill",
+          "titel": "Grillmeister",
+          "platz": "grill",
+          "text": [
+            { "wer": "erzaehler", "text": "Ein Grill. Es riecht nach Würstchen.", "bild": "ort" },
+            { "wer": "anna", "text": "Du hast ganz allein gegrillt!", "gefuehl": "freude" },
+            { "wer": "anna", "text": "Was war am besten?", "gefuehl": "frage", "antworten": [
+              { "text": "Würstchen", "reaktion": "Klar!", "gefuehl": "lachen" },
+              { "text": "Das Feuer", "reaktion": "Dachte ich mir.", "gefuehl": "lachen" }
+            ] }
+          ],
+          "fotos": [{ "datei": "05-grillen-1.jpg", "notiz": "Am Grill" }]
+        },
+        {
+          "id": "camping-seilbahn",
+          "titel": "Die Seilbahn",
+          "platz": "gondel",
+          "extra": "aussicht",
+          "text": [
+            { "wer": "erzaehler", "text": "Eine Gondel schwebt den Berg hoch.", "bild": "ort" },
+            { "wer": "anna", "text": "Deine erste Seilbahn!", "gefuehl": "freude" },
+            { "wer": "anna", "text": "Ganz oben: du und Papa. Und die Aussicht.", "gefuehl": "herz", "bild": "weit" }
+          ],
+          "fotos": [
+            { "datei": "05-seilbahn-1.jpg", "notiz": "In der Gondel" },
+            { "datei": "05-seilbahn-2.jpg", "notiz": "Hoch hinaus" },
+            { "datei": "05-aussicht-papa-1.jpg", "notiz": "Mit Papa oben" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kanu",
+      "datum": "2026-09",
+      "titel": "Kanu-Rennen",
+      "ort": "Kanu-Strecke",
+      "haus": "kanu",
+      "jahreszeit": "herbst",
+      "brief": "September. Das Kanu-Rennen! Du weißt, wie es ausging. Oma und Opa sind auch da.",
+      "geschichte": [
+        { "wer": "anna", "text": "Das Kanu-Rennen!", "gefuehl": "freude", "bild": "beide" },
+        { "wer": "anna", "text": "Einer und Zweier. Zweimal Gold!", "gefuehl": "ruf" },
+        { "wer": "anna", "text": "Alle haben geklatscht. Oma am lautesten.", "gefuehl": "lachen" },
+        { "wer": "anna", "text": "{n} Fotos. Los, Champion!", "bild": "weit" }
+      ],
+      "fotos": [],
+      "erinnerungen": [
+        {
+          "id": "kanu-start",
+          "titel": "Am Start",
+          "platz": "start",
+          "text": [
+            { "wer": "erzaehler", "text": "Bojen im Wasser. Die Strecke ist frei.", "bild": "ort" },
+            { "wer": "anna", "text": "Drei, zwei, eins. Los!", "gefuehl": "ruf", "sie": "klatschen" },
+            { "wer": "anna", "text": "Du warst vorne. Von Anfang an.", "gefuehl": "freude" }
+          ],
+          "fotos": [{ "datei": "06-kanu-rennen-1.jpg", "notiz": "Im Rennen" }]
+        },
+        {
+          "id": "kanu-zweier",
+          "titel": "Der Zweier",
+          "platz": "zweier",
+          "text": [
+            { "wer": "erzaehler", "text": "Zwei Paddel. Ein Boot.", "bild": "ort" },
+            { "wer": "anna", "text": "Mit deinem Partner im Zweier.", "gefuehl": "freude" },
+            { "wer": "anna", "text": "Im gleichen Takt. Perfekt.", "gefuehl": "herz" }
+          ],
+          "fotos": [{ "datei": "06-kanu-partner-1.jpg", "notiz": "Dein Partner" }]
+        },
+        {
+          "id": "kanu-podest",
+          "titel": "Platz 1",
+          "platz": "podest",
+          "text": [
+            { "wer": "erzaehler", "text": "Ein Siegerpodest. Oben ist Platz 1.", "bild": "ort" },
+            { "wer": "anna", "text": "Gold. Und noch mal Gold.", "gefuehl": "freude", "sie": "klatschen" },
+            { "wer": "anna", "text": "Ich war so stolz. Bin ich noch.", "gefuehl": "herz", "bild": "beide" }
+          ],
+          "fotos": [
+            { "datei": "06-kanu-podest-1.jpg", "notiz": "Ganz oben" },
+            { "datei": "06-kanu-familie-1.jpg", "notiz": "Mit allen" },
+            { "datei": "06-kanu-anna-papa-1.jpg", "notiz": "Mit Anna und Papa" }
+          ]
+        },
+        {
+          "id": "kanu-medaillen",
+          "titel": "Die Medaillen",
+          "platz": "medaillen",
+          "innen": true,
+          "text": [
+            { "wer": "erzaehler", "text": "Zwei Goldmedaillen an der Wand.", "bild": "ort" },
+            { "wer": "anna", "text": "Die kommen in deinen Pokalschrank.", "gefuehl": "lachen" }
+          ],
+          "fotos": []
+        }
+      ]
+    },
+    {
+      "id": "legoland",
+      "datum": "2026-10",
+      "titel": "Führerschein",
+      "ort": "Fahrschule",
+      "haus": "bausteine",
+      "jahreszeit": "herbst",
+      "brief": "Du hast einen Führerschein! Echt jetzt. Die Fahrschule aus Klötzchen wartet.",
+      "geschichte": [
+        { "wer": "anna", "text": "Legoland! Und du in der Fahrschule.", "gefuehl": "freude", "bild": "beide" },
+        { "wer": "anna", "text": "Ampeln, Kurven, Stoppschild. Alles richtig.", "gefuehl": "lachen" },
+        { "wer": "anna", "text": "{n} Fotos. Fahr vorsichtig!", "bild": "weit" }
+      ],
+      "fotos": [],
+      "erinnerungen": [
+        {
+          "id": "lego-auto",
+          "titel": "Das Auto",
+          "platz": "auto",
+          "text": [
+            { "wer": "erzaehler", "text": "Ein kleines Auto aus Klötzchen.", "bild": "ort" },
+            { "wer": "anna", "text": "Dein Auto. Du am Steuer.", "gefuehl": "freude", "sie": "zeigen" },
+            { "wer": "anna", "text": "Hast du gehupt?", "gefuehl": "frage", "antworten": [
+              { "text": "Klar!", "reaktion": "Tröt!", "gefuehl": "lachen" },
+              { "text": "Nö", "reaktion": "Nächstes Mal.", "gefuehl": "lachen" }
+            ] }
+          ],
+          "fotos": [
+            { "datei": "07-fahrschule-1.jpg", "notiz": "In der Fahrschule" },
+            { "datei": "07-fahrschule-2.jpg", "notiz": "Am Steuer" }
+          ]
+        },
+        {
+          "id": "lego-ampel",
+          "titel": "Die Ampel",
+          "platz": "ampel",
+          "text": [
+            { "wer": "erzaehler", "text": "Eine Ampel. Sie springt auf Grün.", "bild": "ort" },
+            { "wer": "anna", "text": "Rot: stehen. Grün: fahren.", "gefuehl": "note" },
+            { "wer": "anna", "text": "Du hast alles richtig gemacht.", "gefuehl": "freude" }
+          ],
+          "fotos": [{ "datei": "07-fahrschule-3.jpg", "notiz": "Bestanden!" }]
+        },
+        {
+          "id": "lego-schein",
+          "titel": "Der Führerschein",
+          "platz": "schein",
+          "innen": true,
+          "text": [
+            { "wer": "erzaehler", "text": "Ein Führerschein im Rahmen.", "bild": "ort" },
+            { "wer": "anna", "text": "Gilt der fürs Motorrad?", "gefuehl": "frage", "antworten": [
+              { "text": "Natürlich!", "reaktion": "Dann fahr los!", "gefuehl": "lachen" },
+              { "text": "Nur fürs Auto", "reaktion": "Auf der Insel gilt er für alles.", "gefuehl": "lachen" }
+            ] }
+          ],
+          "fotos": []
+        }
+      ]
+    },
+    {
+      "id": "museum",
+      "datum": "2026-10",
+      "titel": "Technik-Museum",
+      "ort": "Museum",
+      "haus": "museum",
+      "jahreszeit": "herbst",
+      "brief": "Letzte Station: Flugzeuge, Autos, Motoren, ein U-Boot! Komm zum Museum.",
+      "geschichte": [
+        { "wer": "anna", "text": "Das Technik-Museum in Sinsheim!", "gefuehl": "freude", "bild": "beide" },
+        { "wer": "anna", "text": "Die Concorde steht auf dem Dach.", "gefuehl": "ruf" },
+        { "wer": "anna", "text": "{n} Fotos. Letzte Runde!", "bild": "weit" }
+      ],
+      "fotos": [],
+      "erinnerungen": [
+        {
+          "id": "museum-concorde",
+          "titel": "Die Concorde",
+          "platz": "concorde",
+          "text": [
+            { "wer": "erzaehler", "text": "Ein riesiges Flugzeug mit spitzer Nase.", "bild": "ort" },
+            { "wer": "anna", "text": "Die Concorde! Schneller als der Schall.", "gefuehl": "freude", "sie": "zeigen" },
+            { "wer": "anna", "text": "Du warst sogar im Cockpit.", "gefuehl": "lachen", "bild": "beide" }
+          ],
+          "fotos": [
+            { "datei": "08-concorde-1.jpg", "notiz": "Die Concorde" },
+            { "datei": "08-concorde-cockpit-1.jpg", "notiz": "Im Cockpit" }
+          ]
+        },
+        {
+          "id": "museum-uboot",
+          "titel": "Das U-Boot",
+          "platz": "uboot",
+          "text": [
+            { "wer": "erzaehler", "text": "Ein U-Boot. Ganz aus Stahl.", "bild": "ort" },
+            { "wer": "anna", "text": "Da passen wir alle rein.", "gefuehl": "lachen" },
+            { "wer": "anna", "text": "Eng, dunkel, cool.", "gefuehl": "freude" }
+          ],
+          "fotos": [{ "datei": "08-uboot-familie-1.jpg", "notiz": "Vor dem U-Boot" }]
+        },
+        {
+          "id": "museum-motor",
+          "titel": "Die Motoren",
+          "platz": "motor",
+          "innen": true,
+          "text": [
+            { "wer": "erzaehler", "text": "Ein Motor auf dem Tisch. Alle Teile offen.", "bild": "ort" },
+            { "wer": "anna", "text": "So einer steckt in deinem Motorrad.", "gefuehl": "note" },
+            { "wer": "anna", "text": "Das war dein Jahr, Aron.", "gefuehl": "herz", "bild": "beide" },
+            { "wer": "anna", "text": "Und die Insel bleibt. Für immer.", "gefuehl": "herz" }
+          ],
+          "fotos": []
+        }
+      ]
+    }
+  ]
+}
