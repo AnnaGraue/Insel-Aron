@@ -910,6 +910,22 @@
         ]
       },
       {
+        "id": "ente",
+        "tun": "Ente drücken",
+        "saetze": [
+          "Quiek!",
+          "Quiek quiek!"
+        ]
+      },
+      {
+        "id": "klamotten",
+        "tun": "Schrank aufmachen",
+        "saetze": [
+          "Mamas und Papas Sachen. Und ein Geheimfach!",
+          "Nur Socken. Schade."
+        ]
+      },
+      {
         "id": "bett",
         "tun": "Aufs Bett fallen",
         "saetze": [
@@ -918,19 +934,27 @@
         ]
       },
       {
-        "id": "klamotten",
-        "tun": "Schrank aufmachen",
+        "id": "lego",
+        "tun": "Bausteine bauen",
         "saetze": [
-          "Caps, Trikots, Schwimmsachen.",
-          "Alles für Abenteuer."
+          "Ein Rennauto! Fast fertig.",
+          "Klick, klick. Ein Turm."
         ]
       },
       {
-        "id": "ente",
-        "tun": "Ente drücken",
+        "id": "pokale",
+        "tun": "Pokale angucken",
         "saetze": [
-          "Quiek!",
-          "Quiek quiek!"
+          "Alle deine Pokale. Stark!",
+          "Da ist noch Platz für mehr."
+        ]
+      },
+      {
+        "id": "ball",
+        "tun": "Ball werfen",
+        "saetze": [
+          "Swish! Korb!",
+          "Der Ball hüpft unters Bett."
         ]
       }
     ]
@@ -1752,5 +1776,67 @@
     "leer": "Morgen gibt es neue Aufgaben.",
     "pokale": "Pokalschrank",
     "ohne": "Noch keine Medaille. Spiel es mal!"
+  },
+  "bastel": {
+    "name": "Papas Werkstatt",
+    "tun": "Mit Papa basteln",
+    "teil": {
+      "name": "Teil",
+      "tun": "Teil einsammeln",
+      "danke": [
+        "Ein Teil! Ab in die Tasche.",
+        "Das kann Papa brauchen.",
+        "Noch ein Teil!"
+      ]
+    },
+    "intro": [
+      {
+        "wer": "papa",
+        "text": "Na, mein Großer! Lust zu basteln?",
+        "gefuehl": "lachen"
+      },
+      {
+        "wer": "papa",
+        "text": "Ich brauche Teile. Die liegen überall auf der Insel.",
+        "gefuehl": "frage"
+      },
+      {
+        "wer": "papa",
+        "text": "Bring sie mir. Dann bauen wir was Cooles!",
+        "gefuehl": "freude"
+      }
+    ],
+    "fehlt": "Noch {n} Teile. Such weiter!",
+    "los": "Alle Teile da. Bauen wir!",
+    "projekte": [
+      {
+        "id": "lichter",
+        "name": "Lichterketten ums Haus",
+        "teile": 6,
+        "text": "Bunte Lichter rund ums Haus.",
+        "fertig": "Schau mal, wie das leuchtet!",
+        "tun": "Lichter angucken",
+        "saetze": [
+          "Blink, blink!",
+          "Das sieht man vom Steg aus."
+        ]
+      },
+      {
+        "id": "roller",
+        "name": "Roller Leonardo",
+        "teile": 10,
+        "text": "Ein Roller in Neongrün. Er heißt Leonardo.",
+        "fertig": "Leonardo ist fertig. Fahr vorsichtig!",
+        "tun": "Aufsteigen"
+      },
+      {
+        "id": "schnee",
+        "name": "Schneeschiebemaschine",
+        "teile": 14,
+        "text": "Mit Schaufel vorn. Zum Draufsetzen!",
+        "fertig": "Die Schneeschiebemaschine. Alles frei!",
+        "tun": "Aufsteigen"
+      }
+    ]
   }
 }

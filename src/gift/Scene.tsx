@@ -21,6 +21,7 @@ import { Landmarks, Sea } from './Landmarks'
 import { Life } from './Life'
 import { Ground } from './Ground'
 import { Rooms } from './Rooms'
+import { Family } from './Family'
 import { Hut } from './Hut'
 import { Lights } from './Lights'
 import { musicState } from './music'
@@ -107,6 +108,7 @@ export function Scene() {
       <Anna />
       <Residents />
       <Rooms />
+      <Family />
       <Player />
       <CameraRig />
       <Controls />

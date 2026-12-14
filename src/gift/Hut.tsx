@@ -289,6 +289,10 @@ export interface HutSpec {
   front: number[];
   /** Fenster vorn im Obergeschoss (x); leer = einstöckig */
   upper: number[];
+  /** Fenster vorn im zweiten Stock (x): dann hat das Haus drei Stockwerke */
+  upper2?: number[];
+  /** Garage als Anbau rechts (nur das Zuhause) */
+  garage?: boolean;
   winW: number;
   winH: number;
   shutters: boolean;
@@ -326,7 +330,7 @@ const BASE: HutSpec = {
 
 /** Die Hausformen: Zuhause, einfaches Häuschen und je eine für die Städte */
 export const HUTS: Record<string, HutSpec> = {
-  home: { ...BASE, w: 5, d: 4.4, y0: 0.4, wallH: 3, roofH: 2, over: 0.42, doorX: 0, doorH: 1.95, doorW: 1.15, front: [-1.65, 1.65], winW: 0.95, winH: 1.05, smoke: true },
+  home: { ...BASE, w: 5, d: 4.4, y0: 0.4, wallH: 7.6, roofH: 2, over: 0.42, doorX: 0, doorH: 1.95, doorW: 1.15, front: [-1.65, 1.65], upper: [-1.5, 1.5], upper2: [-1.5, 1.5], winW: 0.95, winH: 1.05, smoke: true, balcony: "mitte", garage: true },
   cottage: BASE,
   // Zürcher Altstadthaus: hoch und schmal, steiles Dach, grüne Läden, Café-Markise
   stadthaus: { ...BASE, w: 4.3, d: 3.6, wallH: 4.5, roofH: 2.5, over: 0.3, doorX: 0.85, doorH: 1.85, front: [-0.95], upper: [-1, 1], wallTex: "putz", winW: 0.85, winH: 1.05, awning: "markise" },
@@ -359,8 +363,11 @@ export function Hut({ kind, wall, roof, accent }: HutProps) {
   const { w, d, y0, roofH, over, doorX, doorH } = sp;
   const y1 = y0 + sp.wallH;
   const two = sp.upper.length > 0;
+  const three = !!sp.upper2 && sp.upper2.length > 0;
   const winY = y0 + (two ? 1.4 : sp.wallH * 0.56);
-  const upY = y0 + sp.wallH * 0.72;
+  const upY = y0 + sp.wallH * (three ? 0.8 : 0.72);
+  // drei Stockwerke: die mittlere Fensterreihe, davor der Balkon
+  const midY = y0 + sp.wallH * 0.47;
   const shell = useMemo<Shell>(
     () => ({ len: w, dep: d, y0, y1, roofH, over }),
     [w, d, y0, y1, roofH, over],
@@ -408,7 +415,7 @@ export function Hut({ kind, wall, roof, accent }: HutProps) {
   const chimTop = y1 + roofH + 0.55;
   const awW = sp.doorW + 0.75;
   const balW = sp.balcony === "breit" ? w + 0.3 : 1.9;
-  const balY = upY - sp.winH / 2 - 0.42;
+  const balY = (three ? midY : upY) - sp.winH / 2 - 0.42;
   return (
     <group>
       <StaticMerge bake>
@@ -491,11 +498,17 @@ export function Hut({ kind, wall, roof, accent }: HutProps) {
             </mesh>
           ))}
           {/* Gesims zwischen den Stockwerken */}
-          {two && !sp.timber && (
+          {two && !sp.timber && !three && (
             <mesh material={white} position={[0, y0 + sp.wallH * 0.5, hz + 0.02]}>
               <boxGeometry args={[w - 0.1, 0.12, 0.1]} />
             </mesh>
           )}
+          {three &&
+            [0.31, 0.64].map((f) => (
+              <mesh key={f} material={white} position={[0, y0 + sp.wallH * f, hz + 0.02]}>
+                <boxGeometry args={[w - 0.1, 0.12, 0.1]} />
+              </mesh>
+            ))}
           {/* rundes Fensterchen im Giebel */}
           {roofH > 1.2 &&
             [-1, 1].map((sx) => (
@@ -633,6 +646,36 @@ export function Hut({ kind, wall, roof, accent }: HutProps) {
             />
           </group>
         ))}
+        {(sp.upper2 ?? []).map((x) => (
+          <group key={"m" + x} position={[x, midY, d / 2 + 0.02]}>
+            <Window accent={accent} w={sp.winW} h={sp.winH} shutters={sp.shutters} box={false} />
+          </group>
+        ))}
+        {/* Garage als Anbau rechts: Flachdach, Rolltor, kleines Fenster */}
+        {sp.garage && (
+          <group position={[w / 2 + 1.75, y0, 0]}>
+            <mesh material={toon("#f1e4c8")} position={[0, 1.35, 0]} castShadow receiveShadow>
+              <boxGeometry args={[3.4, 2.7, d - 0.4]} />
+            </mesh>
+            <mesh material={toon("#8a7f74")} position={[0, 2.78, 0]} castShadow>
+              <boxGeometry args={[3.7, 0.18, d - 0.1]} />
+            </mesh>
+            <mesh material={toon("#9aa0a8")} position={[0, 1.15, (d - 0.4) / 2 + 0.03]}>
+              <boxGeometry args={[2.5, 2.2, 0.06]} />
+            </mesh>
+            {Array.from({ length: 6 }, (_, i) => (
+              <mesh key={i} material={toon("#7d838c")} position={[0, 0.25 + i * 0.36, (d - 0.4) / 2 + 0.07]}>
+                <boxGeometry args={[2.5, 0.04, 0.02]} />
+              </mesh>
+            ))}
+            <mesh material={toon("#3b8fe3")} position={[1.2, 1.9, (d - 0.4) / 2 + 0.03]}>
+              <boxGeometry args={[0.5, 0.45, 0.04]} />
+            </mesh>
+            <mesh material={toon("#cbb992")} position={[0, -0.12, (d - 0.4) / 2 + 0.6]} receiveShadow>
+              <boxGeometry args={[2.9, 0.2, 1.1]} />
+            </mesh>
+          </group>
+        )}
         {/* Balkon */}
         {sp.balcony && (
           <group position={[0, balY, d / 2 + 0.42]}>

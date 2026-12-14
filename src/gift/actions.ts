@@ -16,7 +16,7 @@ import { CAT, petCat } from './animals'
 import { CHEST_SPOTS, MAILBOX, openGiftChest, openMailbox } from './post'
 import { currentWish, wishHit, wishTold } from './wishes'
 import { SPOTS, isleSpot, walkerAt, type PlaceId } from './vorfreude'
-import { BRIDGE, DOOR, DOOR_STAND, ISLETS, OAK, STONE_RING, GARDEN, HOME_EXIT, HOME_SPAWN, TREASURE, beds, blocked, dist, holeSpots, memorySpots, fromSite, pieces, plantSpots, plots, resolvePosition, roomOfMemory, roomSpot, siteById, sites, spotByKey, trees, worldState, type Bed, type MemorySpot, type PlantSpot, type Site, type Tree, type Vec, PLAZA_SPOT } from './world'
+import { HOME_ROOM_OF, isHomeRoom, BRIDGE, DOOR, DOOR_STAND, ISLETS, OAK, STONE_RING, GARDEN, HOME_EXIT, HOME_SPAWN, TREASURE, beds, blocked, dist, holeSpots, memorySpots, fromSite, pieces, plantSpots, plots, resolvePosition, roomOfMemory, roomSpot, siteById, sites, spotByKey, trees, worldState, type Bed, type MemorySpot, type PlantSpot, type Site, type Tree, type Vec, PLAZA_SPOT } from './world'
 
 /**
  * Alles, was im Spiel „passiert“: ansprechen, anschauen, Haus betreten,
@@ -48,18 +48,34 @@ export function frameSlot(i: number) {
 }
 
 /** Dinge in der Wohnung zum Anfassen (Raumkoordinaten); die Sätze dazu stehen in spiel.json */
-const HOME_THINGS: Record<string, { x: number; z: number; h: number; r: number; stand: [number, number] }> = {
-  couch: { x: -1.7, z: -2.45, h: 1.0, r: 0.8, stand: [-2.3, -1.65] },
-  balkon: { x: -5.1, z: -1.5, h: 1.0, r: 0.8, stand: [-5.1, -0.5] },
-  bett: { x: 5.55, z: -1.7, h: 0.9, r: 1.2, stand: [5.55, -0.15] },
-  klamotten: { x: 9.35, z: -2.9, h: 1.9, r: 1.1, stand: [9.35, -1.9] },
-  ente: { x: 12.4, z: -2.8, h: 0.9, r: 0.9, stand: [12.3, -1.8] },
+const HOME_THINGS: Record<string, { room: string; x: number; z: number; h: number; r: number; stand: [number, number] }> = {
+  couch: { room: 'home', x: -1.7, z: -2.45, h: 1.0, r: 0.8, stand: [-2.3, -1.65] },
+  balkon: { room: 'home', x: -5.1, z: -1.5, h: 1.0, r: 0.8, stand: [-5.1, -0.5] },
+  ente: { room: 'home', x: 12.4, z: -2.8, h: 0.9, r: 0.9, stand: [12.3, -1.8] },
+  klamotten: { room: 'og1', x: 2.95, z: -1.4, h: 1.9, r: 1.0, stand: [2.0, -1.4] },
+  bett: { room: 'og2', x: -1.3, z: -1.6, h: 0.9, r: 1.1, stand: [-1.3, 0.3] },
+  lego: { room: 'og2', x: 1.9, z: -2.8, h: 1.0, r: 0.9, stand: [1.9, -1.4] },
+  pokale: { room: 'og2', x: 3.1, z: -1.4, h: 1.6, r: 0.7, stand: [2.2, -0.9] },
+  ball: { room: 'og2', x: -2.6, z: 1.9, h: 0.5, r: 0.5, stand: [-1.9, 1.9] },
 }
+/** Treppen: wo man steht, wohin es geht, und wo man oben bzw. unten ankommt (Raumkoordinaten) */
+const STAIRS: { room: string; to: string; x: number; z: number; stand: [number, number]; label: string; arrive: [number, number] }[] = [
+  { room: 'home', to: 'og1', x: 5.55, z: -0.5, stand: [5.55, 1.7], label: 'Nach oben', arrive: [-2.3, 1.6] },
+  { room: 'og1', to: 'home', x: -2.3, z: 2.4, stand: [-2.3, 1.1], label: 'Nach unten', arrive: [5.55, 1.9] },
+  { room: 'og1', to: 'og2', x: 2.3, z: 1.6, stand: [2.3, 3.0], label: 'Nach oben', arrive: [2.3, 0.3] },
+  { room: 'og2', to: 'og1', x: 2.3, z: 1.6, stand: [2.3, 0.3], label: 'Nach unten', arrive: [2.3, 3.0] },
+]
 
 export function interactables(): Interactable[] {
   const s = useGift.getState()
   if (s.scene === 'home') {
-    const list: Interactable[] = [{ id: 'exit', label: 'Rausgehen', x: HOME_EXIT.x, z: HOME_EXIT.z, h: 0.4, r: 0.9, stand: HOME_EXIT }]
+    const list: Interactable[] = s.room === 'og1' || s.room === 'og2' ? [] : [{ id: 'exit', label: 'Rausgehen', x: HOME_EXIT.x, z: HOME_EXIT.z, h: 0.4, r: 0.9, stand: HOME_EXIT }]
+    // Treppen zwischen den Stockwerken, die Familie und Papas Werkbank
+    for (const st of STAIRS) if (st.room === s.room) list.push({ id: 'treppe:' + st.to, label: st.label, x: HOME.x + st.x, z: HOME.z + st.z, h: 1.2, r: 0.9, stand: { x: HOME.x + st.stand[0], z: HOME.z + st.stand[1] } })
+    for (const [id, n] of Object.entries(runtime.npcs)) {
+      if (n.shown && n.room === s.room) list.push({ id: 'npc:' + id, label: (s.counts['rede:' + id] ?? 0) === 0 ? 'Hallo sagen' : 'Reden', x: n.x, z: n.z, h: 2.1, r: 0.55, stand: towards(n, runtime.player, 1.55) })
+    }
+    if (s.room === 'home') list.push({ id: 'basteln', label: spiel.bastel.tun, x: HOME.x + 8.3, z: HOME.z - 1.7, h: 1.3, r: 0.8, stand: { x: HOME.x + 9.3, z: HOME.z - 0.6 } })
     // ein Platz pro Spalte: von dort blättert man durch die ganze Bilderwand (auch über Möbel hinweg)
     roomFrames(s.room, s.done, s.hearts).forEach((fr, i) => {
       if (i >= 3) return
@@ -79,11 +95,11 @@ export function interactables(): Interactable[] {
         const sp = PLAN_SPOTS[id]
         if (sp?.home) list.push({ id: 'plan:' + id, label: planById.get(id)!.tun, x: sp.x, z: sp.z, h: sp.h, r: sp.r, stand: sp.stand })
       }
-      // Kleinigkeiten in den Zimmern
-      for (const d of spiel.wohnung.dinge) {
-        const t = HOME_THINGS[d.id]
-        if (t) list.push({ id: 'ding:' + d.id, label: d.tun, x: HOME.x + t.x, z: HOME.z + t.z, h: t.h, r: t.r, stand: { x: HOME.x + t.stand[0], z: HOME.z + t.stand[1] } })
-      }
+    }
+    // Kleinigkeiten in den Zimmern (je Stockwerk)
+    for (const d of spiel.wohnung.dinge) {
+      const t = HOME_THINGS[d.id]
+      if (t && t.room === s.room) list.push({ id: 'ding:' + d.id, label: d.tun, x: HOME.x + t.x, z: HOME.z + t.z, h: t.h, r: t.r, stand: { x: HOME.x + t.stand[0], z: HOME.z + t.stand[1] } })
     }
     return list
   }
@@ -120,7 +136,7 @@ export function interactables(): Interactable[] {
   }
   // die anderen Leute auf der Insel
   for (const [id, n] of Object.entries(runtime.npcs)) {
-    if (n.shown) list.push({ id: 'npc:' + id, label: (s.counts['rede:' + id] ?? 0) === 0 ? 'Hallo sagen' : 'Reden', x: n.x, z: n.z, h: 2.1, r: 0.55, stand: towards(n, p, 1.55) })
+    if (n.shown && !n.room) list.push({ id: 'npc:' + id, label: (s.counts['rede:' + id] ?? 0) === 0 ? 'Hallo sagen' : 'Reden', x: n.x, z: n.z, h: 2.1, r: 0.55, stand: towards(n, p, 1.55) })
   }
   // botanischer Garten: Pflanzen anschauen, Bäume pflanzen und gießen
   for (const pl of plantSpots) {
@@ -259,6 +275,8 @@ export function interact(id: string) {
     return usePlan(id.slice(5), (text) => say([{ wer: 'erzaehler', text }], sp ? { x: sp.x, z: sp.z, h: sp.h } : null))
   }
   if (id.startsWith('ding:')) return touchThing(id.slice(5))
+  if (id.startsWith('treppe:')) return goFloor(id.slice(7))
+  if (id === 'basteln') return openWorkshop()
   if (id === 'musik') return busk()
   if (id.startsWith('vor:')) return lookAhead(id.split(':')[1] as PlaceId, id.split(':')[2])
   if (id.startsWith('wink:')) return waveTo(id.slice(5))
@@ -1659,6 +1677,31 @@ function enterRoom(room: string) {
   })
 }
 
+/** Treppe: in ein anderes Stockwerk des Zuhauses */
+function goFloor(to: string) {
+  const from = useGift.getState().room
+  const st = STAIRS.find((x) => x.room === from && x.to === to)
+  if (!st) return
+  swapScene(() => {
+    worldState.room = to
+    runtime.player.set(HOME.x + st.arrive[0], 0, HOME.z + st.arrive[1])
+    runtime.playerYaw = to === 'home' || st.arrive[1] > 1 ? Math.PI : 0
+    useGift.setState({ room: to })
+  })
+  bump('treppe')
+}
+
+/** Papas Werkbank: die Bastelliste aufmachen */
+function openWorkshop() {
+  const s = useGift.getState()
+  if (!s.notes.includes('bastel')) {
+    useGift.setState({ notes: [...s.notes, 'bastel'] })
+    const at = runtime.npcs.papa
+    return film(toPages(spiel.bastel.intro), at ? { x: at.x, z: at.z, h: 2 } : { x: HOME.x + 8.3, z: HOME.z - 1.7, h: 1.3 }, { anna: false }, () => useGift.setState({ bastelOpen: true }))
+  }
+  useGift.setState({ bastelOpen: true })
+}
+
 function leaveRoom() {
   swapScene(() => {
     worldState.interior = false
@@ -1696,7 +1739,7 @@ export function missionText(s = useGift.getState()): string {
     if (s.stage === 'suche' && search && leftHere(search, s).length) return leftHere(search, s).length > 1 ? 'Hier drin warten Erinnerungen' : 'Hier drin wartet eine Erinnerung'
     if (s.stage === 'weg') return `Geh hinaus: ${spiel.anna.name} wartet draußen`
     if (s.stage === 'brief' && s.call) return spiel.pause.klopfen
-    return s.room === 'home' ? 'Unser Zuhause' : (chapterById.get(s.room)?.ort ?? '')
+    return isHomeRoom(s.room) ? 'Unser Zuhause' : (chapterById.get(s.room)?.ort ?? '')
   }
   if (s.stage === 'suche' && search) return `${search.ort}: ${foundIn(search, s.hearts)} von ${memoriesOf(search).length} Erinnerungen`
   if (s.stage === 'intro') return s.tour ? spiel.rundgang.ziel : `${spiel.anna.name} wartet am Steg auf dich`
@@ -1707,7 +1750,7 @@ export function missionText(s = useGift.getState()): string {
 
 /** Erinnerungen der laufenden Suche, die in dem Raum liegen, in dem er gerade steht */
 function leftHere(search: Chapter, s = useGift.getState()) {
-  return memoriesOf(search).filter((m) => !s.hearts.includes(memKey(m.id)) && (m.zuhause ? s.room === 'home' : !!m.innen && s.room === search.id))
+  return memoriesOf(search).filter((m) => !s.hearts.includes(memKey(m.id)) && (m.zuhause ? s.room === (HOME_ROOM_OF[m.platz] ?? 'home') : !!m.innen && s.room === search.id))
 }
 
 /** kurzer Hinweis unter dem Ziel: was genau ist als Nächstes zu tun? */

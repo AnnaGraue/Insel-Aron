@@ -140,7 +140,12 @@ export const memorySpots: MemorySpot[] = sites.flatMap((site) =>
 )
 export const spotByKey = new Map(memorySpots.map((m) => [m.key, m]))
 /** In welchem Raum liegt diese Erinnerung? ('home' = Wohnung) */
-export const roomOfMemory = (m: MemorySpot) => (m.home ? 'home' : m.site.id)
+/** Stockwerke des Zuhauses: unten die Wohnküche mit Garage, oben die Schlafzimmer */
+export const HOME_ROOMS = ['home', 'og1', 'og2'] as const
+export const isHomeRoom = (room: string) => (HOME_ROOMS as readonly string[]).includes(room)
+/** in welchem Stockwerk ein Platz der Wohnung liegt */
+export const HOME_ROOM_OF: Record<string, string> = { bett: 'og2' }
+export const roomOfMemory = (m: MemorySpot) => (m.home ? (HOME_ROOM_OF[m.mem.platz] ?? 'home') : m.site.id)
 
 /** Pflanzen zum Anschauen und Stellen zum Bäumepflanzen (botanischer Garten) */
 export interface PlantSpot extends Vec {
@@ -614,6 +619,8 @@ for (let i = 0; i < 16; i++) {
 
 export const islandColliders: Collider[] = [
   { x: 0, z: 0, r: 3.5, h: 5.8 },
+  // die Garage rechts am Haus
+  { x: 4.3, z: 0, r: 2.15, h: 3.1 },
   ...sites.map((s) => ({ x: s.x, z: s.z, r: s.radius, h: s.height, site: s.id })),
   ...natureColliders,
   ...pieces.flatMap((pc): Collider[] => {
@@ -675,20 +682,17 @@ const HOME_BLOCKS: [number, number, number][] = [
   [-6.0, -1.75, 0.4],
   [-4.2, -1.75, 0.4],
   [-6.2, 0.95, 0.5],
-  // Schlafzimmer: Bett, Nachttische, Schrank
-  [5.0, -2.4, 1.05],
-  [6.1, -2.4, 1.05],
-  [5.0, -1.35, 0.95],
-  [6.1, -1.35, 0.95],
-  [7.2, -0.9, 0.6],
-  [7.2, -0.2, 0.5],
-  // Annas Zimmer: Kleiderstange, Spiegel, Stuhl mit Klamotten, Wäschekorb
-  [8.5, -2.9, 0.6],
-  [9.35, -2.9, 0.6],
-  [10.2, -2.9, 0.6],
-  [10.45, -1.35, 0.4],
-  [10.3, 0.35, 0.5],
-  [8.15, -1.7, 0.35],
+  // Flur: die Treppe nach oben, Schuhregal
+  [5.55, -1.0, 1.0],
+  [5.55, -2.2, 1.0],
+  [4.1, -3.0, 0.5],
+  // Garage: Werkbank links, Regal rechts, Reifen
+  [8.3, -2.3, 0.65],
+  [8.3, -1.1, 0.65],
+  [10.7, -2.6, 0.5],
+  [10.7, -1.4, 0.5],
+  [10.7, -0.2, 0.5],
+  [10.4, 2.0, 0.55],
   // Bad: Wanne, Waschbecken, Klo
   [11.8, -2.75, 0.75],
   [12.9, -2.75, 0.75],
@@ -708,6 +712,7 @@ export const homeColliders: Collider[] = HOME_BLOCKS.map(([x, z, r]) => ({ x: HO
 export const homeExtra: Collider[] = []
 /** Plätze in der Wohnung, an denen Erinnerungen liegen: Name → [x, z, Höhe] */
 export const HOME_SPOTS: Record<string, [number, number, number]> = {
+  bett: [-1.3, -1.6, 1.25],
   tisch: [-2.05, 0.9, 1.3],
   essen: [-0.95, 0.9, 1.2],
   kueche: [2.8, -1.4, 1.7],
@@ -717,6 +722,28 @@ export const HOME_SPOTS: Record<string, [number, number, number]> = {
 }
 /** Möbel in den anderen Häusern (je Einrichtung; relativ zur Raum-Mitte) */
 const ROOM_BLOCKS: Record<string, [number, number, number][]> = {
+  // 1. Stock: Mamas und Papas Schlafzimmer mit Schrank, Sessel und Treppe
+  og1: [
+    [-1.3, -2.3, 1.0],
+    [-0.2, -2.3, 1.0],
+    [-2.6, -2.9, 0.5],
+    [2.6, -1.9, 0.7],
+    [2.6, -0.9, 0.6],
+    [-2.3, 1.0, 0.6],
+    [2.3, 0.9, 0.9],
+    [2.3, 2.0, 0.9],
+  ],
+  // 2. Stock: Arons Zimmer mit Bett, Schreibtisch, Regal und Treppenloch
+  og2: [
+    [-1.3, -1.9, 1.0],
+    [-1.3, -0.9, 0.9],
+    [-2.6, -2.9, 0.5],
+    [1.9, -2.7, 0.9],
+    [2.8, -1.4, 0.5],
+    [2.3, 1.0, 0.9],
+    [2.3, 2.0, 0.9],
+    [-2.6, 1.9, 0.45],
+  ],
   cafe: [
     [-1.9, -2.5, 1.0],
     [-0.4, -2.5, 1.0],

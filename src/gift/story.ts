@@ -232,6 +232,16 @@ export const spiel = spielJson as unknown as {
   strassenmusik: { tun: string; taler: number; start: Line[]; fertig: string[]; voll: string[] }
   /** Kleinigkeiten in der Wohnung: was er dort tun kann und was dann erzählt wird */
   wohnung: { dinge: { id: string; tun: string; saetze: string[] }[] }
+  /** Papas Werkstatt in der Garage: Teile sammeln, Projekte bauen */
+  bastel: {
+    name: string
+    tun: string
+    teil: { name: string; tun: string; danke: string[] }
+    intro: Line[]
+    fehlt: string
+    los: string
+    projekte: { id: string; name: string; teile: number; text: string; fertig: string; tun: string; saetze?: string[] }[]
+  }
   /** Reisekasse, Tauschkiste und das Brett „Pläne für uns“ */
   kasse: {
     name: string

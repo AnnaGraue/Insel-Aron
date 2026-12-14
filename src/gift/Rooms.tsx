@@ -6,7 +6,7 @@ import { PALETTE } from '../config'
 import { flat, toon } from '../materials/toon'
 import { frameSlot, roomFrames } from './actions'
 import { FLAT, HOME } from './config'
-import { fuse } from './geo'
+import { fuse, place, tint } from './geo'
 import { B, C, DARKWOOD, IRON, K, S, WOOD, glowMaterial, lights, type Kit } from './Quarters'
 import { runtime } from './runtime'
 import { heartGeometry } from './shapes'
@@ -143,12 +143,13 @@ function flatShell(k: Kit) {
   const len = FLAT.gap + 3.6
   for (const x of [3.45, 7.65, 11.05]) k.solid.push(B(0.3, 5.8, len, SIDE, [x, 2.9, FLAT.gap - len / 2]), B(0.38, 5.8, 0.12, TRIM, [x, 2.9, FLAT.gap]))
   k.solid.push(B(0.3, 5.8, 7.2, SIDE, [FLAT.x1, 2.9, 0]))
-  // ---- Schlafzimmer: helle Dielen, blaue Wand
-  k.solid.push(B(3.9, 0.3, 7.2, '#e8d2ac', [5.55, -0.15, 0]), B(3.9, 5.8, 0.3, '#dfeaf3', [5.55, 2.9, -3.45]), B(3.9, 0.3, 0.06, TRIM, [5.55, 0.16, -3.28]))
+  // ---- Flur mit Treppe: helle Dielen, warme Wand
+  k.solid.push(B(3.9, 0.3, 7.2, '#e8d2ac', [5.55, -0.15, 0]), B(3.9, 5.8, 0.3, '#fff1d6', [5.55, 2.9, -3.45]), B(3.9, 0.3, 0.06, TRIM, [5.55, 0.16, -3.28]))
   for (const x of [4.6, 5.55, 6.5]) k.solid.push(B(0.05, 0.02, 6.8, '#d9bf94', [x, 0.005, 0]))
-  // ---- Annas Zimmer: rosa Wand
-  k.solid.push(B(3.1, 0.3, 7.2, '#edd3b8', [9.35, -0.15, 0]), B(3.1, 5.8, 0.3, '#ffe3e8', [9.35, 2.9, -3.45]), B(3.1, 0.3, 0.06, TRIM, [9.35, 0.16, -3.28]))
-  for (const x of [8.7, 9.35, 10.0]) k.solid.push(B(0.05, 0.02, 6.8, '#dfc1a2', [x, 0.005, 0]))
+  // ---- Garage: grauer Betonboden, helle Wand, Rolltor hinten
+  k.solid.push(B(3.1, 0.3, 7.2, '#b9bcc2', [9.35, -0.15, 0]), B(3.1, 5.8, 0.3, '#e3e6ea', [9.35, 2.9, -3.45]), B(3.1, 0.3, 0.06, '#8d9299', [9.35, 0.16, -3.28]))
+  k.solid.push(B(2.7, 2.5, 0.06, '#9aa0a8', [9.35, 1.55, -3.27]))
+  for (let i = 0; i < 7; i++) k.solid.push(B(2.7, 0.04, 0.03, '#7d838c', [9.35, 0.45 + i * 0.36, -3.235]))
   // ---- Bad: Kacheln am Boden und halbhoch an der Wand
   k.solid.push(B(2.3, 0.3, 7.2, '#f4f7f6', [12.35, -0.15, 0]), B(2.3, 5.8, 0.3, '#eef8f5', [12.35, 2.9, -3.45]), B(2.3, 1.7, 0.06, '#9fd6c9', [12.35, 0.85, -3.28]), B(2.3, 0.08, 0.1, TRIM, [12.35, 1.74, -3.26]))
   for (let i = 0; i < 3; i++) for (let j = 0; j < 9; j++) if ((i + j) % 2) k.solid.push(B(0.74, 0.02, 0.74, '#bfe6dc', [11.6 + i * 0.76, 0.005, -3.0 + j * 0.76]))
@@ -195,53 +196,52 @@ function flatRooms(k: Kit) {
   chair(k, -4.2, -1.75, -0.5, '#3b8fe3')
   plant(k, -6.2, 0.95, 1.1)
   k.solid.push(C(0.2, 0.15, 0.3, '#e08a5b', [-3.95, 0.15, 1.15], 8), S(0.26, '#6fbf5a', [-3.95, 0.5, 1.15]), S(0.07, '#ff4f6d', [-3.85, 0.72, 1.2], 1, 0), S(0.06, '#ffd23f', [-4.05, 0.68, 1.1], 1, 0))
-  // ---- Schlafzimmer: großes Bett, Nachttische mit Lämpchen, Fenster, Schrank
-  k.solid.push(B(2.4, 0.36, 2.7, WOOD, [5.55, 0.2, -1.95]), B(2.3, 0.26, 2.6, '#fff8e4', [5.55, 0.5, -1.95]), B(2.5, 1.3, 0.16, DARKWOOD, [5.55, 0.75, -3.22]))
-  k.solid.push(B(2.34, 0.16, 1.75, '#7fb7d9', [5.55, 0.66, -1.55]), B(2.34, 0.17, 0.3, '#fff8e4', [5.55, 0.67, -2.5]))
-  for (const x of [5.0, 6.1]) k.solid.push(B(0.85, 0.2, 0.5, '#ffffff', [x, 0.72, -2.9], [0.18, 0, 0]))
-  k.solid.push(B(0.6, 0.12, 0.6, PALETTE.koralle, [6.15, 0.76, -0.95], [0, 0.4, 0]), S(0.14, '#ffd23f', [4.9, 0.83, -1.6], [1.2, 0.5, 1.2]))
-  for (const x of [4.0, 7.1]) {
-    k.solid.push(B(0.5, 0.55, 0.45, WOOD, [x, 0.28, -3.0]), C(0.03, 0.04, 0.22, IRON, [x, 0.66, -3.0], 6))
-    k.glow.push(K(0.15, 0.2, '#ffd98a', [x, 0.86, -3.0], 10))
-  }
-  // Fenster mit Vorhängen über dem Bett
-  k.solid.push(B(1.9, 1.5, 0.08, '#fffaf0', [5.55, 3.2, -3.27]), B(0.3, 1.9, 0.07, '#f2c1a0', [4.45, 3.1, -3.2]), B(0.3, 1.9, 0.07, '#f2c1a0', [6.65, 3.1, -3.2]), B(2.7, 0.06, 0.1, DARKWOOD, [5.55, 4.1, -3.2]))
-  k.glow.push(B(1.7, 1.3, 0.04, '#cfe8ff', [5.55, 3.2, -3.235]))
-  k.solid.push(B(0.05, 1.3, 0.05, '#fffaf0', [5.55, 3.2, -3.2]), B(1.7, 0.05, 0.05, '#fffaf0', [5.55, 3.2, -3.2]))
-  // Kleiderschrank an der rechten Wand, runder Teppich
-  k.solid.push(B(0.6, 2.5, 1.4, '#f1e6cf', [7.2, 1.25, -0.9]), B(0.03, 2.3, 0.03, DARKWOOD, [6.89, 1.25, -0.9]), S(0.04, IRON, [6.88, 1.3, -1.05], 1, 0), S(0.04, IRON, [6.88, 1.3, -0.75], 1, 0))
-  k.solid.push(C(1.25, 1.25, 0.03, '#f4d9b0', [5.4, 0.02, 0.6], 24), C(0.95, 0.95, 0.035, '#7fb7d9', [5.4, 0.022, 0.6], 24))
-  // ---- Annas Zimmer: Kleiderstange voller bunter Sachen, Hutablage, Schuhe
-  for (const x of [8.2, 10.5]) k.solid.push(C(0.035, 0.035, 2.0, IRON, [x, 1.0, -2.95], 6), B(0.5, 0.05, 0.4, IRON, [x, 0.03, -2.95]))
-  k.solid.push(C(0.03, 0.03, 2.4, IRON, [9.35, 1.98, -2.95], 6, [0, 0, Math.PI / 2]))
-  ;['#ff4f6d', '#ffd23f', '#3b8fe3', '#ffffff', '#b79cff', '#ff8a3d', '#1f8f8a', '#ff9db0', '#2f2c2a', '#8fd16a', '#e8564a'].forEach((c, i) => {
-    const x = 8.38 + i * 0.195
-    const long = [1.25, 0.8, 0.95, 0.75, 1.4, 0.85, 1.1, 0.7, 1.3, 0.8, 1.0][i]
-    k.solid.push(B(0.12, long, 0.5, c, [x, 1.86 - long / 2, -2.95], [0, 0, (i % 3) * 0.02 - 0.02]), B(0.02, 0.12, 0.02, IRON, [x, 1.93, -2.95]))
+  // ---- Flur: Treppe nach oben (geht hinten durch die Decke), Garderobe, Schuhregal, Spiegel
+  stairs(k, 5.55, 0.9, 1)
+  k.solid.push(B(1.4, 0.06, 0.08, WOOD, [4.1, 1.75, -3.22]))
+  ;['#d9534a', '#3b8fe3', '#ffd23f'].forEach((c, i) => {
+    const x = 3.65 + i * 0.45
+    k.solid.push(S(0.04, IRON, [x, 1.72, -3.18], 1, 0), B(0.34, 0.75, 0.16, c, [x, 1.3, -3.14], [0, 0, (i - 1) * 0.06]))
   })
-  k.solid.push(B(2.5, 0.06, 0.45, WOOD, [9.35, 2.5, -3.1]))
+  k.solid.push(B(1.1, 0.5, 0.42, WOOD, [4.1, 0.25, -3.0]), B(1.1, 0.04, 0.42, WOOD, [4.1, 0.27, -3.0]))
+  ;['#2f2c2a', '#e8564a', '#ffffff', '#3b8fe3'].forEach((c, i) => k.solid.push(B(0.14, 0.11, 0.3, c, [3.7 + (i % 2) * 0.5, 0.06 + Math.floor(i / 2) * 0.27, -3.0], [0, 0.1, 0])))
+  k.solid.push(B(0.06, 1.6, 0.9, DARKWOOD, [7.42, 1.6, -0.3]))
+  k.glow.push(B(0.03, 1.44, 0.76, '#dff1ff', [7.39, 1.6, -0.3]))
+  k.solid.push(C(0.9, 0.9, 0.03, '#d9534a', [5.4, 0.02, 1.9], 20), C(0.65, 0.65, 0.035, '#fff8e4', [5.4, 0.022, 1.9], 20))
+  // ---- Garage: Werkbank links mit Schraubstock, Lochwand mit Werkzeug, Regal rechts, Reifen, Ölkanne
+  k.solid.push(B(0.9, 0.08, 2.6, '#d9a05b', [8.3, 0.92, -1.7]), B(0.8, 0.84, 2.5, '#6b4a35', [8.3, 0.45, -1.7]))
+  for (const z of [-2.6, -1.7, -0.8]) k.solid.push(B(0.03, 0.05, 0.3, '#e2c078', [8.72, 0.65, z]))
+  k.solid.push(B(0.3, 0.26, 0.4, IRON, [8.3, 1.09, -2.6]), C(0.03, 0.03, 0.5, '#c9ced6', [8.3, 1.12, -2.6], 6, [Math.PI / 2, 0, 0]))
+  k.solid.push(B(0.06, 1.5, 2.6, '#d2b48c', [7.84, 2.1, -1.7]))
+  for (let i = 0; i < 24; i++) k.solid.push(S(0.025, '#8d7055', [7.88, 1.45 + Math.floor(i / 6) * 0.42, -2.85 + (i % 6) * 0.46], 1, 0))
+  // Hammer, Säge, Schraubenschlüssel, Zange an der Lochwand
+  k.solid.push(B(0.05, 0.6, 0.06, WOOD, [7.9, 1.9, -2.7]), B(0.08, 0.14, 0.26, IRON, [7.9, 2.24, -2.7]))
+  k.solid.push(B(0.03, 0.9, 0.14, '#c9ced6', [7.9, 2.0, -2.2], [0, 0, 0.1]), B(0.06, 0.2, 0.1, '#d9534a', [7.9, 1.5, -2.22]))
+  k.solid.push(B(0.03, 0.7, 0.08, '#c9ced6', [7.9, 1.95, -1.6]), B(0.03, 0.16, 0.18, '#c9ced6', [7.9, 2.34, -1.6]))
+  k.solid.push(B(0.03, 0.5, 0.06, '#d9534a', [7.9, 1.9, -1.1], [0, 0, 0.18]), B(0.03, 0.5, 0.06, '#d9534a', [7.9, 1.9, -1.0], [0, 0, -0.18]))
+  k.solid.push(B(0.03, 0.42, 0.28, '#ffd23f', [7.9, 2.0, -0.55]))
+  // Lampe über der Werkbank
+  k.solid.push(C(0.02, 0.02, 0.9, IRON, [8.3, 3.6, -1.7], 6), K(0.26, 0.22, IRON, [8.3, 3.05, -1.7], 10, [Math.PI, 0, 0]))
+  k.glow.push(S(0.13, '#ffe39a', [8.3, 3.0, -1.7]))
+  // Regal rechts mit Kisten und Farbeimern
+  for (const y of [0.4, 1.2, 2.0]) k.solid.push(B(0.6, 0.05, 3.0, WOOD, [10.7, y, -1.4]))
+  for (const x of [10.45, 10.95]) k.solid.push(B(0.05, 2.3, 0.05, IRON, [x, 1.15, -2.85]), B(0.05, 2.3, 0.05, IRON, [x, 1.15, 0.05]))
   ;[
-    ['#ffd23f', 8.5, 0.24],
-    ['#ff9db0', 9.1, 0.3],
-    ['#7fb7d9', 9.75, 0.22],
-  ].forEach(([c, x, h]) => k.solid.push(B(0.5, h as number, 0.36, c as string, [x as number, 2.53 + (h as number) / 2, -3.1])))
-  k.solid.push(C(0.26, 0.26, 0.03, '#f3dca0', [10.3, 2.56, -3.1], 12), S(0.14, '#f3dca0', [10.3, 2.6, -3.1], [1, 0.75, 1]))
-  ;['#e8564a', '#fff8e4', '#2f2c2a', '#ffd23f'].forEach((c, i) => {
-    for (const dx of [0, 0.14]) k.solid.push(B(0.11, 0.1, 0.28, c, [8.5 + i * 0.5 + dx, 0.05, -2.6], [0, 0.1 - i * 0.05, 0]))
-  })
-  // Standspiegel, Stuhl mit einem Berg Klamotten, Wäschekorb, Teppich
-  k.solid.push(B(0.72, 1.9, 0.07, DARKWOOD, [10.45, 1.0, -1.35], [-0.12, -0.7, 0]))
-  k.glow.push(B(0.6, 1.74, 0.03, '#dff1ff', [10.42, 1.0, -1.32], [-0.12, -0.7, 0]))
-  chair(k, 10.3, 0.35, -0.9, '#f1e6cf')
-  ;[
-    ['#3b8fe3', 0.68, 0.2],
-    ['#ff4f6d', 0.8, -0.5],
-    ['#ffd23f', 0.91, 0.9],
-    ['#b79cff', 1.01, 0.3],
-  ].forEach(([c, y, r]) => k.solid.push(B(0.5, 0.11, 0.42, c as string, [10.3, y as number, 0.35], [0.05, r as number, 0.04])))
-  k.solid.push(B(0.12, 0.5, 0.3, '#ff9db0', [10.02, 0.78, 0.5], [0, -0.9, 0.12]))
-  k.solid.push(C(0.3, 0.24, 0.5, '#e9c877', [8.15, 0.25, -1.7], 10), S(0.24, '#ffffff', [8.15, 0.52, -1.7], [1, 0.5, 1]), S(0.14, '#7fd9c4', [8.25, 0.6, -1.62], [1, 0.6, 1]))
-  k.solid.push(C(1.05, 1.05, 0.03, '#ff9db0', [9.3, 0.02, -0.9], 24), C(0.8, 0.8, 0.035, '#fff8e4', [9.3, 0.022, -0.9], 24))
+    ['#e8564a', 10.7, 0.62, -2.5, 0.44],
+    ['#3b8fe3', 10.7, 0.62, -1.7, 0.44],
+    ['#ffd23f', 10.7, 0.62, -0.7, 0.44],
+    ['#c98b4a', 10.7, 1.42, -2.4, 0.4],
+    ['#c98b4a', 10.7, 1.42, -1.5, 0.4],
+    ['#8fd16a', 10.7, 2.22, -2.3, 0.4],
+    ['#b79cff', 10.7, 2.22, -0.9, 0.4],
+  ].forEach(([c, x, y, z, w]) => k.solid.push(B(0.46, w as number, w as number, c as string, [x as number, y as number, z as number])))
+  k.solid.push(C(0.16, 0.16, 0.3, '#c9ced6', [10.7, 1.4, -0.5], 10), C(0.16, 0.16, 0.3, '#c9ced6', [10.7, 2.2, -1.8], 10))
+  // Reifenstapel, Ölkanne, Werkzeugkiste auf dem Boden
+  for (let i = 0; i < 3; i++) k.solid.push(tint(place(new THREE.TorusGeometry(0.34, 0.14, 7, 14), { p: [10.4, 0.15 + i * 0.28, 2.0], r: [Math.PI / 2, 0, 0] }), '#2f2c2a'))
+  k.solid.push(C(0.14, 0.16, 0.4, '#d9534a', [9.9, 0.2, -2.9], 10), C(0.03, 0.03, 0.3, '#d9534a', [10.02, 0.45, -2.8], 6, [0, 0, -0.7]))
+  k.solid.push(B(0.7, 0.3, 0.4, '#d9534a', [8.6, 0.15, 1.0]), B(0.72, 0.06, 0.42, '#b53d33', [8.6, 0.33, 1.0]), B(0.2, 0.04, 0.08, IRON, [8.6, 0.38, 1.0]))
+  // Ölfleck und Fußmatte
+  k.solid.push(C(0.5, 0.5, 0.01, '#9a9ea6', [9.6, 0.004, 0.2], 14, [0, 0.3, 0]))
   // ---- Bad: Wanne mit Ente, Duschvorhang, Waschbecken mit Spiegel, Klo, Handtücher
   k.solid.push(B(2.1, 0.62, 0.9, '#ffffff', [12.35, 0.31, -2.8]), B(1.9, 0.04, 0.7, '#8fd3ee', [12.35, 0.6, -2.8]))
   for (const [x, z, r] of [
@@ -270,7 +270,126 @@ function flatRooms(k: Kit) {
   lights(k, [3.6, 5.3, 3.2], [13.5, 5.3, 3.2], 18, 0.5)
 }
 
+/** Treppe: Stufen von vorn (z) nach hinten hoch, mit Geländer; `dir` = 1 steigt nach hinten an */
+function stairs(k: Kit, x: number, z0: number, dir: number) {
+  for (let i = 0; i < 9; i++) {
+    const z = z0 - i * 0.44 * dir
+    k.solid.push(B(1.5, 0.28, 0.46, WOOD, [x, 0.14 + i * 0.3, z]), B(1.54, 0.04, 0.5, '#e0b47a', [x, 0.3 + i * 0.3, z]))
+  }
+  for (const sx of [-0.72, 0.72]) {
+    for (let i = 0; i < 5; i++) k.solid.push(B(0.05, 1.0, 0.05, DARKWOOD, [x + sx, 0.8 + i * 0.6, z0 - i * 0.88 * dir]))
+    k.solid.push(B(0.07, 0.07, 3.9, DARKWOOD, [x + sx, 1.9, z0 - 1.76 * dir], [Math.atan2(2.4, 3.52) * dir, 0, 0]))
+  }
+}
+
+/** Treppenloch mit Geländer: hier geht es nach unten */
+function stairsDown(k: Kit, x: number, z: number) {
+  k.solid.push(B(1.6, 0.02, 1.9, '#3a2c28', [x, 0.01, z]))
+  for (let i = 0; i < 4; i++) k.solid.push(B(1.5, 0.06, 0.3, '#e0b47a', [x, -0.02 - i * 0.02, z - 0.7 + i * 0.44]))
+  for (const sx of [-0.8, 0.8]) {
+    k.solid.push(B(0.06, 0.06, 1.9, DARKWOOD, [x + sx, 1.0, z]))
+    for (let i = 0; i < 4; i++) k.solid.push(B(0.04, 1.0, 0.04, DARKWOOD, [x + sx, 0.5, z - 0.85 + i * 0.56]))
+  }
+  k.solid.push(B(1.6, 0.06, 0.06, DARKWOOD, [x, 1.0, z - 0.95]))
+  for (let i = 0; i < 4; i++) k.solid.push(B(0.04, 1.0, 0.04, DARKWOOD, [x - 0.6 + i * 0.4, 0.5, z - 0.95]))
+}
+
+/** großes Bett mit Decke und zwei Kissen */
+function bed(k: Kit, x: number, z: number, blanket: string, w = 2.4) {
+  k.solid.push(B(w, 0.36, 2.7, WOOD, [x, 0.2, z]), B(w - 0.1, 0.26, 2.6, '#fff8e4', [x, 0.5, z]), B(w + 0.1, 1.3, 0.16, DARKWOOD, [x, 0.75, z - 1.27]))
+  k.solid.push(B(w - 0.06, 0.16, 1.75, blanket, [x, 0.66, z + 0.4]), B(w - 0.06, 0.17, 0.3, '#fff8e4', [x, 0.67, z - 0.55]))
+  if (w > 1.6) for (const dx of [-0.55, 0.55]) k.solid.push(B(0.85, 0.2, 0.5, '#ffffff', [x + dx, 0.72, z - 0.95], [0.18, 0, 0]))
+  else k.solid.push(B(0.85, 0.2, 0.5, '#ffffff', [x, 0.72, z - 0.95], [0.18, 0, 0]))
+}
+
+/** Fenster mit Vorhängen an der Rückwand */
+function windowBack(k: Kit, x: number, curtain: string) {
+  k.solid.push(B(1.9, 1.5, 0.08, '#fffaf0', [x, 3.2, -3.27]), B(0.3, 1.9, 0.07, curtain, [x - 1.1, 3.1, -3.2]), B(0.3, 1.9, 0.07, curtain, [x + 1.1, 3.1, -3.2]), B(2.7, 0.06, 0.1, DARKWOOD, [x, 4.1, -3.2]))
+  k.glow.push(B(1.7, 1.3, 0.04, '#cfe8ff', [x, 3.2, -3.235]))
+  k.solid.push(B(0.05, 1.3, 0.05, '#fffaf0', [x, 3.2, -3.2]), B(1.7, 0.05, 0.05, '#fffaf0', [x, 3.2, -3.2]))
+}
+
 const THEMES: Record<string, Theme> = {
+  /** 1. Stock: Mamas und Papas Schlafzimmer mit Schrank, Lesesessel und der Treppe weiter nach oben */
+  og1: {
+    floor: '#e8d2ac',
+    floor2: '#d9bf94',
+    pattern: 'dielen',
+    wall: '#dfeaf3',
+    side: '#f4ead6',
+    build: (k) => {
+      bed(k, -0.75, -1.95, '#7fb7d9')
+      for (const x of [-2.6, 1.1]) {
+        k.solid.push(B(0.5, 0.55, 0.45, WOOD, [x, 0.28, -3.0]), C(0.03, 0.04, 0.22, IRON, [x, 0.66, -3.0], 6))
+        k.glow.push(K(0.15, 0.2, '#ffd98a', [x, 0.86, -3.0], 10))
+      }
+      windowBack(k, -0.75, '#f2c1a0')
+      // Kleiderschrank rechts, Lesesessel mit Lampe links vorn, Teppich
+      k.solid.push(B(0.6, 2.5, 1.9, '#f1e6cf', [2.95, 1.25, -1.4]), B(0.03, 2.3, 0.03, DARKWOOD, [2.64, 1.25, -1.4]), S(0.04, IRON, [2.63, 1.3, -1.55], 1, 0), S(0.04, IRON, [2.63, 1.3, -1.25], 1, 0))
+      chair(k, -2.3, 1.0, Math.PI / 2 + 0.3, '#5fb6a8')
+      floorLamp(k, -2.9, 0.2)
+      k.solid.push(B(0.4, 0.05, 0.3, '#d9534a', [-2.2, 0.58, 1.0], [0, 0.3, 0]))
+      k.solid.push(C(1.1, 1.1, 0.03, '#f4d9b0', [0.2, 0.02, 0.9], 24), C(0.8, 0.8, 0.035, '#7fb7d9', [0.2, 0.022, 0.9], 24))
+      // Bild über dem Bett: die Familie am Strand (ein Herz)
+      k.solid.push(B(1.0, 0.75, 0.06, '#ffffff', [1.9, 2.4, -3.26]))
+      k.glow.push(B(0.8, 0.55, 0.03, '#ffe3ea', [1.9, 2.4, -3.22]))
+      // Treppe weiter nach oben (rechts vorn) und das Loch nach unten (links vorn)
+      stairs(k, 2.3, 2.6, 1)
+      stairsDown(k, -2.3, 2.4)
+      lights(k, [-3.2, 5.3, 3.2], [3.2, 5.3, 3.2], 14, 0.5)
+    },
+  },
+  /** 2. Stock: Arons Zimmer mit Bett, Schreibtisch voller Bausteine, Pokalregal, Poster und Basketball */
+  og2: {
+    floor: '#e8d2ac',
+    floor2: '#d9bf94',
+    pattern: 'dielen',
+    wall: '#dff3e6',
+    side: '#f4ead6',
+    build: (k) => {
+      const BLUE = '#3b8fe3'
+      bed(k, -1.3, -1.6, BLUE, 1.7)
+      k.solid.push(B(0.5, 0.55, 0.45, WOOD, [-2.6, 0.28, -3.0]), C(0.03, 0.04, 0.22, IRON, [-2.6, 0.66, -3.0], 6))
+      k.glow.push(K(0.15, 0.2, '#ffd98a', [-2.6, 0.86, -3.0], 10))
+      // Schreibtisch mit Bausteinen und Lampe
+      k.solid.push(B(1.8, 0.06, 0.8, '#d9a05b', [1.9, 0.78, -2.8]))
+      for (const [x, z] of [
+        [1.15, -3.1],
+        [2.65, -3.1],
+        [1.15, -2.5],
+        [2.65, -2.5],
+      ])
+        k.solid.push(B(0.07, 0.76, 0.07, IRON, [x, 0.38, z]))
+      ;[
+        ['#e8564a', 1.4, -2.9, 0.22, 0.14],
+        [BLUE, 1.75, -2.75, 0.14, 0.14],
+        ['#ffd23f', 2.05, -3.0, 0.3, 0.14],
+        ['#8fd16a', 1.55, -2.6, 0.14, 0.22],
+        ['#e8564a', 2.4, -2.7, 0.14, 0.14],
+        ['#ffd23f', 1.75, -2.75, 0.14, 0.14],
+      ].forEach(([c, x, z, w, d], i) => k.solid.push(B(w as number, 0.12, d as number, c as string, [x as number, 0.87 + (i === 5 ? 0.12 : 0), z as number])))
+      k.solid.push(C(0.03, 0.03, 0.5, IRON, [2.6, 1.05, -3.05], 6, [0.5, 0, 0]), K(0.14, 0.16, '#d9534a', [2.5, 1.3, -2.85], 8, [Math.PI, 0, 0]))
+      k.glow.push(S(0.07, '#ffe39a', [2.5, 1.24, -2.85]))
+      chair(k, 1.9, -1.9, 0, '#d9534a')
+      // Pokalregal an der rechten Wand
+      for (const y of [1.3, 2.0]) k.solid.push(B(0.4, 0.05, 1.6, WOOD, [3.1, y, -1.4]))
+      for (let i = 0; i < 6; i++) {
+        const z = -2.0 + (i % 3) * 0.6
+        const y = i < 3 ? 1.33 : 2.03
+        k.solid.push(C(0.12, 0.08, 0.05, '#2f2c2a', [3.1, y + 0.02, z], 8), C(0.03, 0.03, 0.12, '#ffd23f', [3.1, y + 0.1, z], 6), C(0.11, 0.07, 0.16, '#ffd23f', [3.1, y + 0.24, z], 10))
+      }
+      // Poster (Concorde) und 1000-km-Schild an der Rückwand
+      k.solid.push(B(1.5, 1.0, 0.04, '#1f4f8f', [0.6, 3.1, -3.27]), B(1.1, 0.06, 0.03, '#ffffff', [0.6, 3.15, -3.24], [0, 0, 0.12]), K(0.08, 0.3, '#ffffff', [1.1, 3.2, -3.24], 4, [0, 0, -Math.PI / 2 + 0.12]))
+      k.solid.push(B(0.7, 0.4, 0.04, '#ffd23f', [-1.3, 3.0, -3.27]), B(0.5, 0.06, 0.03, '#2f2c2a', [-1.3, 3.0, -3.24]))
+      windowBack(k, 2.0, '#9fd6c9')
+      // Basketball, Teppich, Bausteinkiste
+      k.solid.push(S(0.24, '#ff8a3d', [-2.6, 0.24, 1.9]), tint(place(new THREE.TorusGeometry(0.24, 0.012, 4, 16), { p: [-2.6, 0.24, 1.9], r: [0.4, 0, 0] }), '#2f2c2a'))
+      k.solid.push(C(1.1, 1.1, 0.03, BLUE, [0.2, 0.02, 0.7], 24), C(0.8, 0.8, 0.035, '#fff8e4', [0.2, 0.022, 0.7], 24))
+      k.solid.push(B(0.7, 0.4, 0.5, '#ffd23f', [2.8, 0.2, -0.3]), B(0.1, 0.1, 0.1, '#e8564a', [2.7, 0.45, -0.3]), B(0.1, 0.1, 0.1, BLUE, [2.9, 0.45, -0.4]))
+      stairsDown(k, 2.3, 1.6)
+      lights(k, [-3.2, 5.3, 3.2], [3.2, 5.3, 3.2], 14, 0.5)
+    },
+  },
   /** Café in Zürich: Theke mit Kaffeemaschine und Kuchen, runder Tisch mit dem goldenen Telefon */
   cafe: {
     floor: '#f3e3c4',
@@ -638,7 +757,7 @@ function Keepsake({ k }: { k: string }) {
 
 function RoomInterior({ id }: { id: string }) {
   const site = siteById.get(id)
-  const kind = id === 'home' ? 'wohnung' : (site?.q.room ?? 'zimmer')
+  const kind = id === 'home' ? 'wohnung' : id === 'og1' || id === 'og2' ? id : (site?.q.room ?? 'zimmer')
   const geo = useMemo(() => buildRoom(THEMES[kind] ?? THEMES.zimmer), [kind])
   useEffect(
     () => () => {

@@ -10,6 +10,8 @@ import { isUnlocked, useGift } from './store'
 import { DOOR_STAND, PLAZA_SPOT, dist, fromSite, heightAt, polar, resolvePosition, route, siteById, sites, TAU, type Vec } from './world'
 
 const SPEED = 3.2
+/** wer im Haus wohnt, läuft nicht draußen herum (siehe Family.tsx) */
+export const FAMILY = ['mama', 'papa']
 /** weiter weg als das sind die Figuren ausgeblendet (spart Zeichenaufrufe) */
 const SHOW = 26
 /** womit der Zuhörer im Plausch reagiert */
@@ -227,7 +229,7 @@ function Resident({ person, index, early }: { person: Person; index: number; ear
  */
 export function Residents() {
   // erst einhängen, wenn jemand da ist: spart die Netze, solange noch niemand freigeschaltet ist
-  const here = useGift((s) => spiel.personen.filter((p) => personHere(p, s)).map((p) => p.id).join(','))
+  const here = useGift((s) => spiel.personen.filter((p) => !FAMILY.includes(p.id) && personHere(p, s)).map((p) => p.id).join(','))
   const ids = here ? here.split(',') : []
   // wer beim Laden schon da war
   const early = useRef(ids)

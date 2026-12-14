@@ -501,7 +501,7 @@
         {
           "id": "rad-bett",
           "titel": "Das neue Bett",
-          "platz": "sofa",
+          "platz": "bett",
           "zuhause": true,
           "text": [
             {
