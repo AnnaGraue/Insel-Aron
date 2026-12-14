@@ -245,7 +245,7 @@ export function Anna() {
       resolvePosition(pos, 0.3, isUnlocked)
       s.x = pos.x
       s.z = pos.z
-      s.speed = Math.max(runtime.speed, Math.min(SPEED, gap * 4))
+      s.speed = Math.max(runtime.speed, Math.min(SPEED * 1.4, gap * 4))
       if (s.speed < 0.25) s.speed = 0
       s.yaw = angleDamp(s.yaw, gap > 1.2 ? Math.atan2(want.x - s.x, want.z - s.z) : py, 10, dt)
       // kommt sie nicht mit (Wasser, Zaun), lässt sie los
@@ -309,7 +309,7 @@ export function Anna() {
 
     // was sie gerade tut: aus der Szene (Seite der Sprechblase) oder aus der gemeinsamen Aktion
     if (runtime.annaAct && now > runtime.annaAct.until) runtime.annaAct = null
-    const act = page?.sie ?? runtime.annaAct?.kind ?? (hand ? 'hand' : s.speed < 0.3 ? (doing?.kind ?? null) : null)
+    const act = page?.sie ?? runtime.annaAct?.kind ?? (hand ? null : s.speed < 0.3 ? (doing?.kind ?? null) : null)
     // Gitarre: leise gezupfte Akkorde, nur zu hören, wenn er in der Nähe ist
     if (act === 'gitarre' && doing && playerDist < 13 && !inDialog) {
       s.strum -= dt

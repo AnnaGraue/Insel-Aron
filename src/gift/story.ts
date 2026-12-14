@@ -55,7 +55,7 @@ export interface Answer {
 /** Kameraeinstellung in einer Szene: nah auf sie, nah auf ihn, beide, der Ort, weit, Blick in die Ferne */
 export type Shot = 'sie' | 'er' | 'beide' | 'ort' | 'weit' | 'aussicht'
 /** kleine Handlung einer Figur in einer Szene (siehe Figure.tsx) */
-export type SceneAct = 'gitarre' | 'tanzen' | 'kuss' | 'umarmen' | 'kopfstand' | 'trinken' | 'telefon' | 'zeigen' | 'sitzen' | 'hand' | 'klatschen' | 'schnuppern' | 'freude' | 'yoga' | 'wiegen' | 'strecken' | 'schauen'
+export type SceneAct = 'gitarre' | 'tanzen' | 'kuss' | 'high5' | 'umarmen' | 'kopfstand' | 'trinken' | 'telefon' | 'zeigen' | 'sitzen' | 'hand' | 'klatschen' | 'schnuppern' | 'freude' | 'yoga' | 'wiegen' | 'strecken' | 'schauen'
 
 export interface Line {
   wer: Who
@@ -269,7 +269,7 @@ export const spiel = spielJson as unknown as {
   /** Tagesaufgaben und Pokalschrank: Überschriften */
   aufgaben: { titel: string; geschafft: string; leer: string; pokale: string; ohne: string }
   /** das Motorrad vor dem Haus */
-  motorrad: { aufsteigen: string; absteigen: string; hupen: string; los: string[]; hupe: string[] }
+  motorrad: { zurueck: string; aufsteigen: string; absteigen: string; hupen: string; los: string[]; hupe: string[] }
   /** Müll auf der Wiese: Aufheben bringt eine Münze */
   muell: { tun: string; danke: string[]; muenze: number; voll: string }
   /** Bänke: Hinsetzen und einen kurzen Satz hören */

@@ -3355,17 +3355,25 @@ button.level .emblem {
   font-weight: 600;
   font-size: 17px;
   white-space: nowrap;
-  color: #4a3a10;
-  background: linear-gradient(180deg, #fff6c8, #ffe07a);
+  color: #fff;
+  background: linear-gradient(180deg, #ff6b6b, #e8333f);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.55), 0 0 28px 8px rgba(255, 70, 80, 0.55);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   box-shadow: 0 4px 0 #d9a92a, 0 10px 24px rgba(10, 20, 60, 0.35), 0 0 26px rgba(255, 236, 150, 0.7);
   animation: star-chip 2s ease-in-out infinite;
 }
 .star-chip span {
-  color: #f6a23a;
+  color: #ffe27a;
+}
+.star-chip small {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.95;
 }
 @keyframes star-chip {
-  0%, 100% { transform: translateX(-50%) scale(1); }
-  50% { transform: translateX(-50%) scale(1.05); }
+  0%, 100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.55), 0 0 18px 4px rgba(255, 70, 80, 0.45); }
+  50% { transform: translateX(-50%) scale(1.08); box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.8), 0 0 36px 14px rgba(255, 70, 80, 0.75); }
 }
 .star-layer {
   align-items: flex-start;

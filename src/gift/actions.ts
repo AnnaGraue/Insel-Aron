@@ -218,7 +218,7 @@ export function interactables(): Interactable[] {
 
 /** Was auf dem Knopf steht, wenn er bei Anna steht */
 function annaLabel(s = useGift.getState()) {
-  if (runtime.handInHand) return 'Hand loslassen'
+  if (runtime.handInHand) return 'Rennen beenden'
   if (s.stage === 'intro') return 'Reden'
   if (s.stage === 'brief' && s.call === 'da') return `${spiel.anna.name} hat was für dich`
   const ch = currentChapter(s)
@@ -345,6 +345,8 @@ interface FilmOpts {
   /** beide schauen in diese Richtung in die Ferne */
   view?: number | null
   selfie?: boolean
+  /** hier stellt er sich hin (statt dicht vor die Sache), zum Beispiel vor ein Haus */
+  stand?: Vec
 }
 
 /** Wo sich Anna für eine Szene hinstellt: neben die Sache, ihm zugewandt */
@@ -390,7 +392,13 @@ export function film(pages: Page[], spot: { x: number; z: number; h: number }, o
     const p = runtime.player
     const view = opts.view ?? null
     // er steht gut vor der Sache oder vor dem, mit dem er spricht
-    if (view === null) {
+    if (opts.stand) {
+      const at = { ...opts.stand }
+      resolvePosition(at, 0.45, (id) => useGift.getState().done.includes(id))
+      p.x = at.x
+      p.z = at.z
+      runtime.playerYaw = Math.atan2(spot.x - p.x, spot.z - p.z)
+    } else if (view === null) {
       const d = dist(p, spot)
       const want = opts.anna === false ? 1.7 : 1.55
       if (d < 1.25 || d > want + 0.5) {
@@ -618,11 +626,23 @@ function talkFree() {
   film(annaSays(spiel.tagessaetze[Math.max(0, idx)], 'herz'), annaFocus(), { anna: false })
 }
 
-/** Hand loslassen */
+/** Wettrennen abbrechen oder beenden */
 function letGo(sayIt: boolean) {
   if (!runtime.handInHand) return
   runtime.handInHand = false
-  if (sayIt) say(annaSays(nextOf('handEnde', spiel.zusammen.handEnde), 'herz'), annaFocus())
+  if (sayIt) say(annaSays(nextOf('handEnde', spiel.zusammen.handEnde), 'lachen'), annaFocus())
+}
+
+/** Ziel! Nach 100 Metern ist das Rennen vorbei */
+export function raceEnd() {
+  if (!runtime.handInHand) return
+  runtime.handInHand = false
+  runtime.raceM = 0
+  fanfare()
+  runtime.fx.push({ kind: 'funkeln', x: runtime.player.x, y: 2.2, z: runtime.player.z, n: 12 })
+  startAct('freude', 1400)
+  bump('rennen')
+  window.setTimeout(() => !busy() && say(annaSays(nextOf('handEnde', spiel.zusammen.handEnde), 'lachen'), annaFocus()), 300)
 }
 
 /** Anna kommt heran, dann läuft `run`; `done` gibt die Steuerung wieder frei */
@@ -679,9 +699,10 @@ export function together(id: DuoId) {
   if (id === 'hand') {
     useGift.setState({ duoOpen: false })
     runtime.handInHand = true
+    runtime.raceM = 0
     chime([659.3, 784, 987.8], 0.09, 0.09)
     bump('hand')
-    return toast(nextOf('hand', spiel.zusammen.hand), 'herz')
+    return toast(nextOf('hand', spiel.zusammen.hand), 'hand')
   }
   if (id === 'sitzen') {
     useGift.setState({ duoOpen: false })
@@ -715,16 +736,17 @@ export function together(id: DuoId) {
   }
   if (id === 'kuss')
     return duoStart(id, 1.4, (done) => {
-      both('kuss', 'kuss', 1500)
+      both('high5', 'high5', 1300)
       const at = between()
       window.setTimeout(() => {
-        chime([784, 987.8, 1318.5], 0.1, 0.1)
-        runtime.fx.push({ kind: 'funkeln', x: at.x, y: 2.1, z: at.z, n: 9, color: 0xff6f8f })
-      }, 450)
+        thud(1.4)
+        chime([784, 1046.5], 0.06, 0.1)
+        runtime.fx.push({ kind: 'funkeln', x: at.x, y: 2.1, z: at.z, n: 10, color: 0xffe27a })
+      }, 520)
       window.setTimeout(() => {
         done()
-        afterDuo(nextOf('kuss', spiel.zusammen.kuss), 'rot', 'kuss', 'kuss')
-      }, 1600)
+        afterDuo(nextOf('kuss', spiel.zusammen.kuss), 'lachen', 'kuss', 'kuss')
+      }, 1400)
     })
   if (id === 'umarmen')
     return duoStart(id, 1.16, (done) => {
@@ -776,7 +798,7 @@ function chapterTalk(ch: Chapter, site: Site) {
       choices: ch.frage.antworten.map((a) => ({ text: a.text, reply: toPages([{ wer: 'anna', text: a.reaktion, gefuehl: a.gefuehl }]) })),
     })
   }
-  film(pages, { x: site.x, z: site.z, h: site.height }, { anna: false }, () => unlockChapter(ch, site))
+  film(pages, { x: site.x, z: site.z, h: site.height }, { anna: false, stand: site.stand }, () => unlockChapter(ch, site))
 }
 
 function lookAtSite(site: Site) {

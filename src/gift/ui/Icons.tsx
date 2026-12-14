@@ -266,9 +266,8 @@ const DRAW: Record<string, ReactNode> = {
   ),
   kuss: (
     <>
-      <path d="M5 24c5-7 10-10 14-7 2 1.4 3.5 1.8 5 1.8s3-.4 5-1.8c4-3 9 0 14 7-5 8-11 12-19 12S10 32 5 24Z" fill="#ff4f6d" />
-      <path d="M8 24c6 2 10 2.6 16 2.6s10-.6 16-2.6" fill="none" stroke="#c9304d" strokeWidth="2" strokeLinecap="round" />
-      <path d="M13 21c2-2 4-2.6 5.5-2" stroke="#fff" opacity=".65" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+      <path d="M16 28V13a3 3 0 0 1 6 0v8-14a3 3 0 0 1 6 0v14-10a3 3 0 0 1 6 0v12-5a3 3 0 0 1 6 0v10c0 9-5 14-13 14-7 0-11-4-14-10l-5-8c-1-3 2-5 4-3Z" fill="#f6cfae" stroke="#d9a47c" strokeWidth="1.5" />
+      <path d="M9 9l-3-3M14 6l-1-4M5 15l-4-1" stroke="#f6a23a" strokeWidth="2.4" strokeLinecap="round" />
     </>
   ),
   umarmen: (

@@ -74,6 +74,8 @@ export const runtime = {
   duo: null as { dist: number; since: number; arrived: boolean; onArrive: () => void } | null,
   /** die beiden gehen Hand in Hand */
   handInHand: false,
+  /** gelaufene Meter im Wettrennen */
+  raceM: 0,
   /** freie Zeit seit der letzten Mission (Sekunden, nur während er wirklich spielt) */
   rest: 0,
   /** nach so vielen Sekunden freier Zeit kommt Anna von selbst und winkt */

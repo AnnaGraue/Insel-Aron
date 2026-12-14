@@ -3,7 +3,7 @@ import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { soft, step } from '../audio/sound'
 import { toon } from '../materials/toon'
-import { collectHeart, interact, interactables } from './actions'
+import { collectHeart, interact, interactables, raceEnd } from './actions'
 import { PLAYER } from './config'
 import { Figure, makePose } from './Figure'
 import { cancelLine, line } from './fishing'
@@ -13,7 +13,7 @@ import { runtime } from './runtime'
 import { wishHand } from './wishes'
 import { spiel } from './story'
 import { busy, isUnlocked, useGift } from './store'
-import { heartSpots, heightAt, isDeep, resolvePosition } from './world'
+import { heartSpots, heightAt, isDeep, resolvePosition, isWater } from './world'
 import { dismount, rideSpeed } from './extras'
 
 const PUFFS = 10
@@ -59,7 +59,7 @@ export function Player() {
         }
       }
     }
-    const maxSpeed = runtime.swimming ? PLAYER.swimSpeed : runtime.riding ? rideSpeed() : PLAYER.speed
+    const maxSpeed = runtime.swimming ? PLAYER.swimSpeed : runtime.riding ? rideSpeed() : runtime.handInHand ? PLAYER.speed * 1.3 : PLAYER.speed
 
     // ---------------------------------------------------- Bewegung
     let desiredYaw = runtime.playerYaw
@@ -119,14 +119,24 @@ export function Player() {
       p.x += Math.sin(runtime.playerYaw) * runtime.speed * dt
       p.z += Math.cos(runtime.playerYaw) * runtime.speed * dt
       resolvePosition(p, PLAYER.radius, isUnlocked, game.scene === 'island')
+      // mit dem Motorrad geht es nicht ins Wasser: am Ufer ist Schluss
+      if (runtime.riding && game.scene === 'island' && isWater(p.x, p.z)) {
+        p.x = bx
+        p.z = bz
+        runtime.speed = 0
+      }
       if (runtime.handInHand) {
         // Hand in Hand: Meter zählen (für den Stempel)
-        s.hand += Math.hypot(p.x - bx, p.z - bz)
+        // Wettrennen: Meter zählen, nach 100 Metern ist das Ziel erreicht
+        const m = Math.hypot(p.x - bx, p.z - bz)
+        s.hand += m
+        runtime.raceM += m
         if (s.hand >= 20) {
           s.hand -= 20
           bump('handmeter', 20)
           wishHand(20)
         }
+        if (runtime.raceM >= 100) raceEnd()
       }
       if (runtime.riding) {
         s.rode += Math.hypot(p.x - bx, p.z - bz)
@@ -202,7 +212,7 @@ export function Player() {
     pose.tool = game.scene === 'island' && !runtime.swimming ? game.tool : null
     // in Szenen: was die Seite der Sprechblase für ihn vorsieht; Hand in Hand: Arm zu ihr
     const scene = page?.er ?? null
-    pose.act = runtime.swimming ? 'schwimmen' : runtime.riding ? 'sitzen' : scene ?? runtime.act?.kind ?? (line.phase === 'zug' ? 'ziehen' : line.phase === 'warten' || line.phase === 'biss' || line.phase === 'wurf' ? 'halten' : runtime.handInHand ? 'hand' : null)
+    pose.act = runtime.swimming ? 'schwimmen' : runtime.riding ? 'sitzen' : scene ?? runtime.act?.kind ?? (line.phase === 'zug' ? 'ziehen' : line.phase === 'warten' || line.phase === 'biss' || line.phase === 'wurf' ? 'halten' : null)
     pose.side = -1
     if (runtime.swimming) runtime.handInHand = false
     const a = runtime.anna

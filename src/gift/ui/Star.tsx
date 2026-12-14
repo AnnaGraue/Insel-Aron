@@ -33,7 +33,7 @@ export function StarWish() {
   // der Knopf bleibt nur eine Weile stehen
   useEffect(() => {
     if (!star) return
-    const id = window.setTimeout(() => useGift.getState().star === star && !useGift.getState().starOpen && useGift.setState({ star: 0 }), 16000)
+    const id = window.setTimeout(() => useGift.getState().star === star && !useGift.getState().starOpen && useGift.setState({ star: 0 }), 30000)
     return () => window.clearTimeout(id)
   }, [star])
   const T = spiel.sternschnuppe
@@ -82,6 +82,7 @@ export function StarWish() {
       }}
     >
       <span aria-hidden>★</span> {T.knopf}
+      <small>Tippen!</small>
     </button>
   )
 }

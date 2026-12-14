@@ -1199,12 +1199,12 @@
       "Jetzt bist du dran!"
     ],
     "hand": [
-      "Wettrennen! Los!",
-      "Ich bin schneller!"
+      "Wettrennen! 100 Meter. Los!",
+      "Auf die Plätze, fertig, los!"
     ],
     "handEnde": [
-      "Puh, du bist schnell.",
-      "Ich geb auf!"
+      "Ziel! Puh, du bist schnell.",
+      "Du hast gewonnen. Nochmal?"
     ],
     "kopfstand": [
       "Wow! Wie machst du das?",
@@ -1703,6 +1703,7 @@
     "aufsteigen": "Aufsteigen",
     "absteigen": "Absteigen",
     "hupen": "Hupen",
+    "zurueck": "Das Motorrad steht wieder vorm Haus.",
     "los": [
       "Brumm brumm!",
       "Vollgas, Aron!",

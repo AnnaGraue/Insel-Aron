@@ -398,6 +398,7 @@ export function Figure({ look, pose, onStep, lite = false }: { look: Look; pose:
       rock = 0
     }
     if (act === 'kuss') lean += 0.2
+    if (act === 'high5') lean += 0.08
     if (act === 'umarmen') lean += 0.13
     if (act === 'schnuppern') lean += 0.4
     if (act === 'gitarre') lean += 0.05
@@ -475,6 +476,18 @@ export function Figure({ look, pose, onStep, lite = false }: { look: Look; pose:
       lx = rx = -0.55
       lz = 0.25
       rz = -0.25
+    } else if (act === 'high5') {
+      // ein Arm hoch zum Abklatschen, der andere bleibt unten
+      const up = -2.3 + Math.min(0, Math.sin(at * 9) * 0.25)
+      if (pose.side > 0) {
+        rx = up
+        rz = 0.35
+        lx = 0.2
+      } else {
+        lx = up
+        lz = -0.35
+        rx = 0.2
+      }
     } else if (act === 'umarmen') {
       lx = rx = -1.3 + Math.sin(at * 2.2) * 0.04
       lz = 0.62
@@ -650,7 +663,7 @@ export function Figure({ look, pose, onStep, lite = false }: { look: Look; pose:
       mouth = 'laecheln'
     } else if (act === 'umarmen') {
       eyes = 'froh'
-    } else if (act === 'tanzen' || act === 'kopfstand' || act === 'klatschen') {
+    } else if (act === 'tanzen' || act === 'kopfstand' || act === 'klatschen' || act === 'high5') {
       eyes = 'froh'
       mouth = 'grinsen'
     } else if (act === 'gitarre' && (!pose.emote || pose.emote === 'wunsch')) {

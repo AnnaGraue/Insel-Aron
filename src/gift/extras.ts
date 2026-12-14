@@ -5,7 +5,7 @@ import { runtime } from './runtime'
 import { thud } from './sounds'
 import { spiel } from './story'
 import { useGift } from './store'
-import { coastR, heightAt, islandColliders, pieces, polar, type Piece, type Vec } from './world'
+import { coastR, heightAt, islandColliders, pieces, polar, type Piece, type Vec, isWater } from './world'
 
 /**
  * Arons Extras: das Motorrad vor dem Haus, Müll auf der Wiese, Bänke zum Hinsetzen, Äpfel essen.
@@ -50,6 +50,11 @@ export function dismount(quiet = false) {
   if (!runtime.riding) return
   const p = runtime.player
   runtime.bike = { x: p.x, z: p.z, yaw: runtime.playerYaw }
+  // im Wasser bleibt es nie stehen: dann steht es wieder vor dem Haus
+  if (isWater(p.x, p.z)) {
+    runtime.bike = { ...BIKE_HOME }
+    toast(spiel.motorrad.zurueck, 'motorrad')
+  }
   runtime.riding = false
   runtime.speed = 0
   // ein Schritt zur Seite, damit er nicht im Motorrad steht
