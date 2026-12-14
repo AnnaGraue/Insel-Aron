@@ -1688,5 +1688,51 @@
         "Alle Schalter richtig! Abflug!"
       ]
     }
+  },
+  "motorrad": {
+    "aufsteigen": "Aufsteigen",
+    "absteigen": "Absteigen",
+    "hupen": "Hupen",
+    "los": [
+      "Brumm brumm!",
+      "Vollgas, Aron!",
+      "Festhalten!",
+      "Und los!"
+    ],
+    "hupe": [
+      "Tröööt!",
+      "Tröt tröt!",
+      "Platz da!"
+    ]
+  },
+  "muell": {
+    "tun": "Müll aufheben",
+    "danke": [
+      "Sauber!",
+      "Weg damit!",
+      "Die Insel sagt Danke.",
+      "Ab in den Eimer!",
+      "Gut gemacht!"
+    ],
+    "muenze": 1,
+    "voll": "Alles sauber! Morgen liegt wieder was."
+  },
+  "baenke": {
+    "tun": "Hinsetzen",
+    "saetze": [
+      "Kurz ausruhen.",
+      "Schön hier.",
+      "Beine baumeln lassen.",
+      "Was für ein Blick!",
+      "Pause muss sein."
+    ]
+  },
+  "essen": {
+    "tun": "Essen",
+    "apfel": [
+      "Knack! Lecker.",
+      "Mmh, saftig!",
+      "Ein Apfel macht stark."
+    ]
   }
 }

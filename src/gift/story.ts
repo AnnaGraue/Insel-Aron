@@ -266,6 +266,14 @@ export const spiel = spielJson as unknown as {
   kakao: { wuensche: string[]; fertig: string[] }
   tanzen: { fertig: string[] }
   mahlen: { fertig: string[] }
+  /** das Motorrad vor dem Haus */
+  motorrad: { aufsteigen: string; absteigen: string; hupen: string; los: string[]; hupe: string[] }
+  /** Müll auf der Wiese: Aufheben bringt eine Münze */
+  muell: { tun: string; danke: string[]; muenze: number; voll: string }
+  /** Bänke: Hinsetzen und einen kurzen Satz hören */
+  baenke: { tun: string; saetze: string[] }
+  /** Essen aus der Tasche */
+  essen: { tun: string; apfel: string[] }
   /** Arons Spiele: Name, was man tun muss, und was Anna je Medaille sagt (Bronze, Silber, Gold) */
   spiele: Record<AronGameKind, { name: string; tun: string; fertig: [string, string, string] }>
   garten: { gepflanzt: string; alle: string; koi: string[] }

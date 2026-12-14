@@ -1,0 +1,188 @@
+import { chime, pop } from '../audio/sound'
+import { addItem, bump, startAct, toast, today } from './inventory'
+import { earn, hasPlan } from './plans'
+import { runtime } from './runtime'
+import { thud } from './sounds'
+import { spiel } from './story'
+import { useGift } from './store'
+import { coastR, heightAt, islandColliders, pieces, polar, type Piece, type Vec } from './world'
+
+/**
+ * Arons Extras: das Motorrad vor dem Haus, Müll auf der Wiese, Bänke zum Hinsetzen, Äpfel essen.
+ * Alles hier ist spielerisch und schnell: ein Tipp, eine kurze Antwort.
+ */
+
+/** der nächste Satz aus einer Liste, der Reihe nach (merkt sich die Stelle im Spielstand) */
+export function nextLine(key: string, list: string[]) {
+  const s = useGift.getState()
+  const n = s.counts['z:' + key] ?? 0
+  useGift.setState({ counts: { ...s.counts, ['z:' + key]: n + 1 } })
+  return list[n % list.length]
+}
+
+// ---------------------------------------------------------------- Motorrad
+
+/** wo das Motorrad am Anfang steht: rechts vor der Haustür, schräg zum Weg */
+export const BIKE_HOME = { x: 2.7, z: 5.4, yaw: 2.5 }
+
+/** Farbe je Werkstatt-Plan: Blau, Rot oder Gold */
+export const bikeColor = (plans: string[]) => (plans.includes('goldlack') ? '#ffd23f' : plans.includes('lack') ? '#d9534a' : '#3b8fe3')
+
+/** so schnell fährt es (mit Turbo noch schneller) */
+export const rideSpeed = () => (hasPlan('turbo') ? 13.5 : 10.5)
+
+export function mount() {
+  if (runtime.riding || runtime.swimming || runtime.act) return
+  const b = runtime.bike
+  runtime.player.set(b.x, heightAt(b.x, b.z), b.z)
+  runtime.playerYaw = b.yaw
+  runtime.riding = true
+  runtime.target = null
+  runtime.pending = null
+  thud(0.9)
+  chime([196, 262], 0.08, 0.12, 'sawtooth')
+  toast(nextLine('motorrad', spiel.motorrad.los), 'motorrad')
+  bump('aufsteigen')
+}
+
+/** absteigen: das Motorrad bleibt stehen, er stellt sich daneben */
+export function dismount(quiet = false) {
+  if (!runtime.riding) return
+  const p = runtime.player
+  runtime.bike = { x: p.x, z: p.z, yaw: runtime.playerYaw }
+  runtime.riding = false
+  runtime.speed = 0
+  // ein Schritt zur Seite, damit er nicht im Motorrad steht
+  p.x += Math.cos(runtime.playerYaw) * 0.9
+  p.z -= Math.sin(runtime.playerYaw) * 0.9
+  if (!quiet) pop(1.1)
+}
+
+export function honk() {
+  if (!runtime.riding) return
+  chime([440, 554.4], 0.12, 0.25, 'square')
+  window.setTimeout(() => chime([440, 554.4], 0.12, 0.25, 'square'), 260)
+  toast(nextLine('hupe', spiel.motorrad.hupe), 'motorrad')
+  bump('hupen')
+}
+
+// ---------------------------------------------------------------- Müll
+
+export interface Trash extends Vec {
+  id: string
+  kind: 'dose' | 'flasche' | 'tuete' | 'papier'
+  rot: number
+}
+
+function hash01(text: string) {
+  let h = 2166136261
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619)
+  h ^= h >>> 13
+  h = Math.imul(h, 0x5bd1e995)
+  return ((h ^ (h >>> 15)) >>> 0) / 4294967296
+}
+
+const KINDS: Trash['kind'][] = ['dose', 'flasche', 'tuete', 'papier']
+
+/** mögliche Plätze auf der Wiese: fest, damit nichts im Haus oder im Wasser landet */
+const TRASH_SPOTS: Trash[] = (() => {
+  const out: Trash[] = []
+  for (let i = 0; i < 90 && out.length < 48; i++) {
+    const phi = hash01('mphi' + i) * Math.PI * 2
+    const r = 8 + hash01('mr' + i) * Math.max(4, coastR(phi) - 14)
+    const p = polar(phi, r)
+    if (Math.hypot(p.x, p.z) < 7) continue
+    // nicht in Hindernissen (Häuser, Bäume kommen später dazu, die sind klein genug)
+    if (islandColliders.some((c) => Math.hypot(c.x - p.x, c.z - p.z) < c.r + 1.0)) continue
+    // nicht auf dem Steg und nicht zu nah am Weg zum Haus
+    if (Math.abs(p.x) < 2.2 && p.z > 0) continue
+    out.push({ id: 'm' + i, x: p.x, z: p.z, kind: KINDS[i % KINDS.length], rot: hash01('mrot' + i) * Math.PI * 2 })
+  }
+  return out
+})()
+
+const PER_DAY = 10
+let trashCache: { date: string; list: Trash[] } = { date: '', list: [] }
+
+/** Was heute herumliegt: jeden Tag andere Stellen */
+export function trashToday(): Trash[] {
+  const date = today()
+  if (trashCache.date === date) return trashCache.list
+  const list = [...TRASH_SPOTS].sort((a, b) => hash01(date + a.id) - hash01(date + b.id)).slice(0, PER_DAY)
+  trashCache = { date, list }
+  return list
+}
+
+export function trashLeft(): Trash[] {
+  const s = useGift.getState()
+  const taken = s.shells.date === today() ? s.shells.taken : []
+  return trashToday().filter((t) => !taken.includes(t.id))
+}
+
+export function pickTrash(id: string) {
+  const t = trashLeft().find((x) => x.id === id)
+  if (!t || runtime.act) return
+  startAct('pfluecken', 650, t)
+  window.setTimeout(() => {
+    const s = useGift.getState()
+    const taken = s.shells.date === today() ? s.shells.taken : []
+    if (taken.includes(id)) return
+    useGift.setState({ shells: { date: today(), taken: [...taken, id] } })
+    runtime.fx.push({ kind: 'funkeln', x: t.x, y: 0.4, z: t.z, n: 6 })
+    pop(1.4)
+    earn(spiel.muell.muenze, true)
+    bump('muell')
+    toast(`${nextLine('muell', spiel.muell.danke)} +${spiel.muell.muenze} Münze`, 'muell')
+    if (trashLeft().length === 0) window.setTimeout(() => toast(spiel.muell.voll, 'stern'), 1400)
+  }, 420)
+}
+
+// ---------------------------------------------------------------- Bänke
+
+/** Kulissen, auf die man sich setzen kann (Sitzfläche am Ursprung, Blick nach +z) */
+export const BENCH_KINDS = ['bank']
+/** Bänke außerhalb der Viertel: vor dem Haus und an der Eiche */
+export const EXTRA_BENCHES: { x: number; z: number; rot: number }[] = [
+  { x: -4.6, z: 7.8, rot: 2.6 },
+  { x: 6.2, z: -5.4, rot: -0.9 },
+]
+for (const b of EXTRA_BENCHES) islandColliders.push({ x: b.x, z: b.z, r: 0.75 })
+
+export interface Bench extends Vec {
+  id: string
+  rot: number
+  piece?: Piece
+}
+export const benches: Bench[] = [
+  ...EXTRA_BENCHES.map((b, i) => ({ id: 'x' + i, x: b.x, z: b.z, rot: b.rot })),
+  ...pieces.filter((pc) => BENCH_KINDS.includes(pc.kind)).map((pc, i) => ({ id: 'p' + i, x: pc.x, z: pc.z, rot: pc.rot, piece: pc })),
+]
+/** Blick von der Bank: der Punkt vor der Sitzfläche */
+export const benchFront = (b: Bench, d = 1.1): Vec => ({ x: b.x + Math.sin(b.rot) * d, z: b.z + Math.cos(b.rot) * d })
+
+export function sitOnBench(id: string, say: (text: string, focus: { x: number; z: number; h: number }) => void) {
+  const b = benches.find((x) => x.id === id)
+  if (!b || runtime.act || runtime.riding) return
+  runtime.player.set(b.x, heightAt(b.x, b.z), b.z)
+  runtime.playerYaw = b.rot
+  startAct('sitzen', 4200, benchFront(b, 4))
+  bump('bank')
+  const f = benchFront(b, 2.5)
+  window.setTimeout(() => say(nextLine('bank', spiel.baenke.saetze), { x: f.x, z: f.z, h: 1.0 }), 500)
+}
+
+// ---------------------------------------------------------------- Essen
+
+export function eatApple() {
+  const s = useGift.getState()
+  if ((s.bag.apfel ?? 0) <= 0 || runtime.act) return
+  addItem('apfel', -1, true)
+  useGift.setState({ bagOpen: false })
+  startAct('trinken', 1100)
+  window.setTimeout(() => {
+    pop(1.2)
+    runtime.fx.push({ kind: 'apfel', x: runtime.player.x, y: 1.2, z: runtime.player.z, n: 3 })
+    toast(nextLine('essen', spiel.essen.apfel), 'apfel')
+    bump('essen')
+  }, 600)
+}

@@ -6,11 +6,12 @@ import { groveKey } from './Garden'
 import { WEED_SPOTS, pullWeed, waterWild } from './garden'
 import { addItem, bump, checkStamps, equip, findsLeft, giveTool, isVeg, pendingToolGift, pickUp, plotStage, showCard, startAct, toast, today } from './inventory'
 import { runtime } from './runtime'
+import { benchFront, benches, dismount, honk, mount, pickTrash, sitOnBench, trashLeft } from './extras'
 import { awaken, fanfare, jingleFound, paper, pour, rustle, thanks, thud, squeak } from './sounds'
 import { MEDALS, chapterById, chapters, datumText, isAronGame, memKey, memoriesOf, personById, spiel, splitText, type AronGameKind, type Chapter, type GameKind, type Line, type Medal, type Photo } from './story'
 import { DUO, busy, currentChapter, duoAt, foundIn, levelInfo, searchChapter, useGift, type Choice, type DuoId, type Page } from './store'
 import { THINGS, thingName } from './things'
-import { BOARD, CRATE, PLAN_SPOTS, earn, eggReady, planById, usePlan } from './plans'
+import { BOARD, CRATE, PLAN_SPOTS, earn, eggReady, hasPlan, planById, usePlan } from './plans'
 import { CAT, petCat } from './animals'
 import { CHEST_SPOTS, MAILBOX, openGiftChest, openMailbox } from './post'
 import { currentWish, wishHit, wishTold } from './wishes'
@@ -94,6 +95,21 @@ export function interactables(): Interactable[] {
     { id: 'anna', label: annaLabel(s), x: a.x, z: a.z, h: 2.1, r: 0.55, stand: towards(a, p, 1.55) },
     { id: 'door', label: 'Reingehen', x: DOOR.x, z: DOOR.z, h: 2.4, r: 0.7, stand: DOOR_STAND },
   ]
+  // auf dem Motorrad: absteigen, hupen, Türen, Anna – sonst nichts
+  if (runtime.riding) {
+    list.push({ id: 'absteigen', label: spiel.motorrad.absteigen, x: p.x, z: p.z, h: 1.2, r: 0.2, stand: { x: p.x, z: p.z } })
+    if (hasPlan('hupe')) list.push({ id: 'hupen', label: spiel.motorrad.hupen, x: p.x, z: p.z, h: 1.0, r: 0.2, stand: { x: p.x, z: p.z } })
+    for (const site of sites) if (s.done.includes(site.id)) list.push({ id: 'tuer:' + site.id, label: 'Reingehen', x: site.door.x, z: site.door.z, h: 2.4, r: 0.7, stand: site.stand })
+    return list
+  }
+  const bike = runtime.bike
+  if (Math.abs(bike.x - p.x) < 8 && Math.abs(bike.z - p.z) < 8) list.push({ id: 'motorrad', label: spiel.motorrad.aufsteigen, x: bike.x, z: bike.z, h: 1.1, r: 0.8, stand: towards(bike, p, 1.3) })
+  for (const t of trashLeft()) if (Math.abs(t.x - p.x) < 6 && Math.abs(t.z - p.z) < 6) list.push({ id: 'muell:' + t.id, label: spiel.muell.tun, x: t.x, z: t.z, h: 0.4, r: 0.35, stand: towards(t, p, 0.85) })
+  for (const b of benches) {
+    if (Math.abs(b.x - p.x) > 8 || Math.abs(b.z - p.z) > 8) continue
+    const f = benchFront(b, 0.9)
+    list.push({ id: 'bank:' + b.id, label: spiel.baenke.tun, x: b.x, z: b.z, h: 0.9, r: 0.9, stand: f })
+  }
   for (const site of sites) {
     if (s.done.includes(site.id)) list.push({ id: 'tuer:' + site.id, label: 'Reingehen', x: site.door.x, z: site.door.z, h: 2.4, r: 0.7, stand: site.stand })
     else list.push({ id: site.id, label: 'Was ist hier?', x: site.x, z: site.z, h: 1.6, r: 0.8, stand: site.stand })
@@ -213,7 +229,7 @@ function annaLabel(s = useGift.getState()) {
   return `${spiel.anna.name} ansprechen`
 }
 
-function towards(from: Vec, to: Vec, d: number): Vec {
+export function towards(from: Vec, to: Vec, d: number): Vec {
   const dx = to.x - from.x
   const dz = to.z - from.z
   const l = Math.hypot(dx, dz) || 1
@@ -227,6 +243,12 @@ export function interact(id: string) {
   runtime.pending = null
   if (id === 'angeln') return line.phase === 'aus' ? cast() : pull()
   if (runtime.act) return
+  if (id === 'motorrad') return mount()
+  if (id === 'absteigen') return dismount()
+  if (id === 'hupen') return honk()
+  if (id.startsWith('muell:')) return pickTrash(id.slice(6))
+  if (id.startsWith('bank:')) return sitOnBench(id.slice(5), (text, focus) => say([{ wer: 'erzaehler', text }], focus))
+  if ((id === 'door' || id.startsWith('tuer:')) && runtime.riding) dismount(true)
   if (id === 'anna') return talkToAnna()
   if (id.startsWith('npc:')) return talkToPerson(id.slice(4))
   if (id.startsWith('koi:')) return feedKois(id.slice(4))
@@ -308,7 +330,7 @@ export function say(pages: Page[], focus: { x: number; z: number; h: number } | 
 const annaFocus = () => ({ x: runtime.anna.x, z: runtime.anna.z, h: 2 })
 
 /** der Reihe nach durch eine Liste von Sätzen: jedes Mal der nächste */
-function nextOf(key: string, list: string[]) {
+export function nextOf(key: string, list: string[]) {
   const s = useGift.getState()
   const n = s.counts['z:' + key] ?? 0
   useGift.setState({ counts: { ...s.counts, ['z:' + key]: n + 1 } })

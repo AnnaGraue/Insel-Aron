@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { pop } from '../../audio/sound'
 import { albumPages, annaNear, giveToAnna, showPhotos } from '../actions'
+import { eatApple } from '../extras'
 import { plantHere } from '../garden'
 import { closeCard, equip, toast } from '../inventory'
 import { photoUrl, spiel } from '../story'
@@ -136,6 +137,11 @@ export function Bag() {
                     }}
                   >
                     {spiel.garten2.hier}
+                  </button>
+                )}
+                {pick === 'apfel' && outside && (
+                  <button className="gift-btn" onClick={eatApple}>
+                    {spiel.essen.tun}
                   </button>
                 )}
                 {picked.gift &&

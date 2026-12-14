@@ -73,7 +73,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
       SIGN,
       { kind: 'wimpelkette', x: 0, z: 8.4, r: 0, clear: 3 },
       { kind: 'tor', x: 8.6, z: 1.6, rot: Math.PI / 2, r: 0, h: 2, clear: 3.2 },
-      { kind: 'parkbank', x: -7.6, z: 4.2, rot: -0.6, r: 0.9, clear: 1.8 },
+      { kind: 'bank', x: -7.6, z: 4.2, rot: -0.6, r: 0.9, clear: 1.8 },
       { kind: 'wuerstchenstand', x: -9.4, z: -2.4, rot: 1.0, r: 1.5, h: 3, clear: 2.4 },
       { kind: 'laterne', x: 4.4, z: 7.2, r: 0.3, clear: 1 },
     ],
@@ -101,7 +101,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
     room: 'bootshaus',
     pieces: [
       SIGN,
-      { kind: 'uferbank', x: 8.9, z: 8.2, rot: Math.PI / 2, r: 0.9, clear: 1.8 },
+      { kind: 'bank', x: 8.9, z: 8.2, rot: Math.PI / 2, r: 0.9, clear: 1.8 },
       { kind: 'ufersteine', x: 5.7, z: 13.6, rot: 0.4, r: 0, clear: 1.2 },
       { kind: 'schlauchboot', x: 11.2, z: 12.6, rot: 0.6, r: 1.3, h: 1, clear: 2 },
       { kind: 'laterne', x: -4.4, z: 8.6, r: 0.3, clear: 1 },
@@ -166,7 +166,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
       { kind: 'kmschild', x: 8.6, z: 6.8, rot: -0.4, r: 0.3, h: 3, clear: 1.2 },
       { kind: 'wegweiser', x: -3.4, z: 8.2, rot: 0.6, r: 0.3, clear: 1 },
       { kind: 'sandplatz', x: -8.2, z: 1.8, r: 0, clear: 3.2 },
-      { kind: 'parkbank', x: -12.6, z: 5.2, rot: 0.9, r: 0.9, clear: 1.8 },
+      { kind: 'bank', x: -12.6, z: 5.2, rot: 0.9, r: 0.9, clear: 1.8 },
     ],
     spots: {
       tacho: [7.0, 6.6],
@@ -233,7 +233,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
       { kind: 'bojen', x: -2.0, z: -13.0, r: 0, clear: 0 },
       { kind: 'podest', x: -7.2, z: 3.4, rot: 0.4, r: 1.6, h: 1.6, clear: 2.6 },
       { kind: 'badesteg', x: -1.2, z: -8.8, r: 0, clear: 2.4 },
-      { kind: 'parkbank', x: 11.4, z: 4.6, rot: -1.0, r: 0.9, clear: 1.8 },
+      { kind: 'bank', x: 11.4, z: 4.6, rot: -1.0, r: 0.9, clear: 1.8 },
       { kind: 'wimpelkette', x: 0, z: 8.4, r: 0, clear: 3 },
     ],
     spots: {

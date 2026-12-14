@@ -48,6 +48,10 @@ export const runtime = {
   returnTo: { x: 0, z: 4.4, yaw: 0 },
   /** schwimmt er gerade? */
   swimming: false,
+  /** sitzt er auf dem Motorrad? */
+  riding: false,
+  /** wo das Motorrad geparkt steht */
+  bike: { x: 2.7, z: 5.4, yaw: 2.5 },
   /**
    * Laufende Filmszene: Kamera fährt nah heran und wechselt je Satz die Einstellung.
    * spot = worum es geht · view = Blickrichtung, wenn beide in die Ferne schauen (dann sitzen sie nebeneinander)

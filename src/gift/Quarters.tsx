@@ -720,6 +720,12 @@ export const BUILD: Record<string, (k: Kit) => void> = {
 
   // ------------------------------------------------------------ Arons Insel
 
+  /** Einfache Bank zum Hinsetzen (Sitzfläche am Ursprung, Blick nach +z) */
+  bank: (k) => {
+    k.solid.push(B(1.8, 0.09, 0.5, WOOD, [0, 0.5, 0]), B(1.8, 0.46, 0.07, WOOD, [0, 0.86, -0.26], [-0.18, 0, 0]))
+    for (const x of [-0.78, 0.78]) k.solid.push(B(0.1, 0.5, 0.45, IRON, [x, 0.25, 0]))
+  },
+
   /** Fußballtor mit Netz und Ball davor */
   tor: (k) => {
     for (const x of [-1.5, 1.5]) k.solid.push(C(0.05, 0.05, 1.3, '#fff8e4', [x, 0.65, 0], 6))

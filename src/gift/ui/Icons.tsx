@@ -347,6 +347,24 @@ const DRAW: Record<string, ReactNode> = {
       <path d="M20 42c0-9 5-15 12-15s12 6 12 15Z" fill="#8fd16a" />
     </>
   ),
+  muell: (
+    <>
+      <path d="M14 18h20l-2 22H16Z" fill="#8f959e" />
+      <rect x="11" y="13" width="26" height="5" rx="2" fill="#5a5f68" />
+      <rect x="20" y="8" width="8" height="5" rx="1.5" fill="#5a5f68" />
+      <path d="M20 22v14M24 22v14M28 22v14" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity=".6" />
+    </>
+  ),
+  motorrad: (
+    <>
+      <circle cx="13" cy="33" r="7" fill="none" stroke="#2f2c2a" strokeWidth="4" />
+      <circle cx="35" cy="33" r="7" fill="none" stroke="#2f2c2a" strokeWidth="4" />
+      <path d="M13 33l8-12h8l6 12" fill="none" stroke="#4a4f58" strokeWidth="3.5" strokeLinejoin="round" />
+      <path d="M18 21h14l3 6H15Z" fill="#3b8fe3" />
+      <path d="M30 13l6 8" stroke="#4a4f58" strokeWidth="3" strokeLinecap="round" />
+      <rect x="20" y="15" width="12" height="5" rx="2.5" fill="#2f2c2a" />
+    </>
+  ),
   stern: (
     <>
       <path d="M24 5l5.4 11.6 12.6 1.6-9.3 8.7 2.4 12.6L24 33.300000000000004 12.9 39.5l2.4-12.6-9.3-8.7 12.6-1.6Z" fill="#ffd23f" stroke="#f6a23a" strokeWidth="1.6" strokeLinejoin="round" />

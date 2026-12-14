@@ -14,6 +14,7 @@ import { wishHand } from './wishes'
 import { spiel } from './story'
 import { busy, isUnlocked, useGift } from './store'
 import { heartSpots, heightAt, isDeep, resolvePosition } from './world'
+import { dismount, rideSpeed } from './extras'
 
 const PUFFS = 10
 
@@ -28,7 +29,7 @@ export function angleDamp(from: number, to: number, lambda: number, dt: number) 
 export function Player() {
   const pose = useMemo(makePose, [])
   const puffs = useRef<THREE.InstancedMesh>(null)
-  const st = useRef({ stuck: 0, pageKey: '', pageAt: 0, swum: 0, hand: 0, lastNear: null as string | null, nearAt: 0, puff: Array.from({ length: PUFFS }, () => ({ x: 0, z: 0, age: 9 })), puffIdx: 0 })
+  const st = useRef({ stuck: 0, pageKey: '', pageAt: 0, swum: 0, rode: 0, hand: 0, lastNear: null as string | null, nearAt: 0, puff: Array.from({ length: PUFFS }, () => ({ x: 0, z: 0, age: 9 })), puffIdx: 0 })
   const puffGeo = useMemo(() => new THREE.IcosahedronGeometry(0.18, 0), [])
   const dummy = useMemo(() => new THREE.Object3D(), [])
 
@@ -44,6 +45,7 @@ export function Player() {
 
     // ---------------------------------------------------- schwimmt er?
     const deep = game.scene === 'island' && isDeep(p.x, p.z, runtime.swimming)
+    if (deep && runtime.riding) dismount(true)
     if (deep !== runtime.swimming) {
       runtime.swimming = deep
       runtime.fx.push({ kind: 'spritzer', x: p.x, y: -0.4, z: p.z, n: deep ? 12 : 6 })
@@ -57,7 +59,7 @@ export function Player() {
         }
       }
     }
-    const maxSpeed = runtime.swimming ? PLAYER.swimSpeed : PLAYER.speed
+    const maxSpeed = runtime.swimming ? PLAYER.swimSpeed : runtime.riding ? rideSpeed() : PLAYER.speed
 
     // ---------------------------------------------------- Bewegung
     let desiredYaw = runtime.playerYaw
@@ -109,7 +111,7 @@ export function Player() {
       }
     }
     runtime.speed = THREE.MathUtils.damp(runtime.speed, speedTarget, speedTarget > runtime.speed ? 9 : 14, dt)
-    runtime.playerYaw = angleDamp(runtime.playerYaw, desiredYaw, 11, dt)
+    runtime.playerYaw = angleDamp(runtime.playerYaw, desiredYaw, runtime.riding ? 5 : 11, dt)
 
     if (runtime.speed > 0.01 && speedTarget > 0) {
       const bx = p.x
@@ -124,6 +126,13 @@ export function Player() {
           s.hand -= 20
           bump('handmeter', 20)
           wishHand(20)
+        }
+      }
+      if (runtime.riding) {
+        s.rode += Math.hypot(p.x - bx, p.z - bz)
+        if (s.rode >= 25) {
+          s.rode -= 25
+          bump('fahrmeter', 25)
         }
       }
       if (runtime.swimming) {
@@ -178,7 +187,7 @@ export function Player() {
 
     // ---------------------------------------------------- Figur & Staubwölkchen
     pose.x = p.x
-    pose.y = p.y
+    pose.y = p.y + (runtime.riding ? 0.58 : 0)
     pose.z = p.z
     pose.yaw = runtime.playerYaw
     pose.speed = runtime.speed
@@ -193,7 +202,7 @@ export function Player() {
     pose.tool = game.scene === 'island' && !runtime.swimming ? game.tool : null
     // in Szenen: was die Seite der Sprechblase für ihn vorsieht; Hand in Hand: Arm zu ihr
     const scene = page?.er ?? null
-    pose.act = runtime.swimming ? 'schwimmen' : scene ?? runtime.act?.kind ?? (line.phase === 'zug' ? 'ziehen' : line.phase === 'warten' || line.phase === 'biss' || line.phase === 'wurf' ? 'halten' : runtime.handInHand ? 'hand' : null)
+    pose.act = runtime.swimming ? 'schwimmen' : runtime.riding ? 'sitzen' : scene ?? runtime.act?.kind ?? (line.phase === 'zug' ? 'ziehen' : line.phase === 'warten' || line.phase === 'biss' || line.phase === 'wurf' ? 'halten' : runtime.handInHand ? 'hand' : null)
     pose.side = -1
     if (runtime.swimming) runtime.handInHand = false
     const a = runtime.anna
