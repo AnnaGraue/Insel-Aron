@@ -19,6 +19,7 @@ const CHAT_REACT: Emote[] = ['lachen', 'herz', 'note', 'lachen', 'frage']
 
 /** Ist diese Person schon auf der Insel? */
 export function personHere(p: Person, s = useGift.getState()) {
+  if (FAMILY.includes(p.id) || p.ab === 'start') return true
   return p.ab.startsWith('er:') ? s.hearts.includes(p.ab) : s.done.includes(p.ab)
 }
 

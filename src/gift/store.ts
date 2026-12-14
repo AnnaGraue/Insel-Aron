@@ -125,6 +125,8 @@ interface GiftState {
   plansOpen: boolean
   /** Papas Bastelliste ist offen */
   bastelOpen: boolean
+  /** Auswahl bei Mama oder Papa ist offen */
+  familyOpen: 'mama' | 'papa' | null
   tradeOpen: boolean
 
   /** was Anna gerade von selbst tut (nur damit der Knopf „Mitmachen“ gleich erscheint) */
@@ -213,6 +215,7 @@ export const useGift = create<GiftState>()(
       wild: [],
       plansOpen: false,
       bastelOpen: false,
+      familyOpen: null,
       tradeOpen: false,
 
       near: null,
@@ -351,7 +354,7 @@ export const isUnlocked = (id: string) => useGift.getState().done.includes(id)
 
 /** Irgendein Fenster offen? Dann ruht die Steuerung. */
 export function busy(s = useGift.getState()) {
-  return s.phase !== 'play' || !!s.dialog || !!s.letter || s.love !== null || s.starOpen || s.bastelOpen || !!s.photos || !!s.reward || !!s.game || !!s.unlock || !!s.card || !!s.profile || s.duoOpen || !!s.duo || s.journeyOpen || s.plansOpen || s.tradeOpen || s.mapOpen || s.missionOpen || s.settingsOpen || s.bagOpen || s.fade
+  return s.phase !== 'play' || !!s.dialog || !!s.letter || s.love !== null || s.starOpen || s.bastelOpen || !!s.familyOpen || !!s.photos || !!s.reward || !!s.game || !!s.unlock || !!s.card || !!s.profile || s.duoOpen || !!s.duo || s.journeyOpen || s.plansOpen || s.tradeOpen || s.mapOpen || s.missionOpen || s.settingsOpen || s.bagOpen || s.fade
 }
 
 const POINTS_PER_CHAPTER = 3

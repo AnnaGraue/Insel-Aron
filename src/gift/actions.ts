@@ -6,7 +6,8 @@ import { groveKey } from './Garden'
 import { WEED_SPOTS, pullWeed, waterWild } from './garden'
 import { addItem, bump, checkStamps, equip, findsLeft, giveTool, isVeg, pendingToolGift, pickUp, plotStage, showCard, startAct, toast, today } from './inventory'
 import { runtime } from './runtime'
-import { BOATS, BUOYS, type BoatId, VEHICLES, type VehicleId, benchFront, benches, boardBoat, boatHome, dismount, hasVehicle, honk, leaveBoat, mount, parkedAt, partsLeft, pickPart, pickTrash, shoreNear, sitOnBench, trashLeft } from './extras'
+import { FAMILY } from './Residents'
+import { BOATS, BUOYS, type BoatId, VEHICLES, type VehicleId, benchFront, benches, boardBoat, boatHome, dismount, hasVehicle, honk, leaveBoat, mount, nextLine, parkedAt, partsLeft, pickPart, pickTrash, shoreNear, sitOnBench, trashLeft } from './extras'
 import { awaken, fanfare, jingleFound, paper, pour, rustle, thanks, thud, squeak } from './sounds'
 import { MEDALS, chapterById, chapters, datumText, isAronGame, memKey, memoriesOf, personById, spiel, splitText, type AronGameKind, type Chapter, type GameKind, type Line, type Medal, type Photo } from './story'
 import { DUO, busy, currentChapter, duoAt, foundIn, levelInfo, searchChapter, useGift, type Choice, type DuoId, type Page } from './store'
@@ -83,7 +84,7 @@ export function interactables(): Interactable[] {
       list.push({ id: 'foto:' + fr.id, label: 'Fotos anschauen', x: f.x, z: f.z, h: f.y + 0.5, r: 1.35, stand: { x: f.x, z: f.z + 2.4 } })
     })
     for (const m of memorySpots) {
-      if (!m.inside || roomOfMemory(m) !== s.room || !s.done.includes(m.site.id)) continue
+      if (!m.inside || roomOfMemory(m) !== s.room || (!m.home && !s.done.includes(m.site.id))) continue
       const at = roomSpot(m)
       list.push({ id: m.key, label: memoryLabel(m, s.hearts, 'Was ist das?'), x: at.x, z: at.z, h: 1.3, r: 0.75, stand: towards(at, runtime.player, 1.45) })
     }
@@ -149,6 +150,15 @@ export function interactables(): Interactable[] {
   for (const m of memorySpots) {
     if (m.inside || !s.done.includes(m.site.id)) continue
     list.push({ id: m.key, label: memoryLabel(m, s.hearts, 'Erinnerung'), x: m.x, z: m.z, h: 1.7, r: 0.5, stand: towards(m, p, 1.5) })
+  }
+  // Kleinigkeiten an den Kulissen der Viertel (sobald das Viertel aufgebaut ist): ohne Zeitbindung, immer wieder
+  for (const site of sites) {
+    if (!s.done.includes(site.id) || Math.abs(site.x - p.x) > 26 || Math.abs(site.z - p.z) > 26) continue
+    for (const d of spiel.viertel[site.chapter.haus] ?? []) {
+      const pc = pieces.find((x) => x.site === site && x.kind === d.an)
+      if (!pc || Math.abs(pc.x - p.x) > 8 || Math.abs(pc.z - p.z) > 8) continue
+      list.push({ id: 'vd:' + site.id + ':' + d.an, label: d.tun, x: pc.x, z: pc.z, h: Math.max(0.8, pc.h), r: Math.max(0.6, pc.r), stand: towards(pc, p, Math.max(0.6, pc.r) + 0.9) })
+    }
   }
   // die anderen Leute auf der Insel
   for (const [id, n] of Object.entries(runtime.npcs)) {
@@ -292,7 +302,8 @@ export function interact(id: string) {
   if (id.startsWith('bank:')) return sitOnBench(id.slice(5), (text, focus) => say([{ wer: 'erzaehler', text }], focus))
   if ((id === 'door' || id.startsWith('tuer:')) && runtime.riding) dismount(true)
   if (id === 'anna') return talkToAnna()
-  if (id.startsWith('npc:')) return talkToPerson(id.slice(4))
+  if (id.startsWith('npc:')) return FAMILY.includes(id.slice(4)) ? openFamily(id.slice(4) as 'mama' | 'papa') : talkToPerson(id.slice(4))
+  if (id.startsWith('vd:')) return doQuarterThing(id.slice(3))
   if (id.startsWith('koi:')) return feedKois(id.slice(4))
   if (id === 'plaene') return useGift.setState({ plansOpen: true })
   if (id === 'tausch') return useGift.setState({ tradeOpen: true })
@@ -374,7 +385,7 @@ export function say(pages: Page[], focus: { x: number; z: number; h: number } | 
 const annaFocus = () => ({ x: runtime.anna.x, z: runtime.anna.z, h: 2 })
 
 /** der Reihe nach durch eine Liste von Sätzen: jedes Mal der nächste */
-export function nextOf(key: string, list: string[]) {
+export function nextOf<T = string>(key: string, list: T[]): T {
   const s = useGift.getState()
   const n = s.counts['z:' + key] ?? 0
   useGift.setState({ counts: { ...s.counts, ['z:' + key]: n + 1 } })
@@ -859,7 +870,7 @@ const NUMBERS = ['keine', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sie
 
 // ---------------------------------------------------------------- Erinnerungen finden
 
-const GAME_LABEL: Record<GameKind, string> = { gitarre: 'Gitarre spielen', bagel: 'Bagel machen', kakao: 'Kakao trinken', mahlen: 'Pfeffer mahlen', tanzen: 'Tanzen', torwurf: spiel.spiele.torwurf.tun, slalom: spiel.spiele.slalom.tun, sup: spiel.spiele.sup.tun, tacho: spiel.spiele.tacho.tun, grillen: spiel.spiele.grillen.tun, kanu: spiel.spiele.kanu.tun, fahrschule: spiel.spiele.fahrschule.tun, cockpit: spiel.spiele.cockpit.tun, wellen: spiel.spiele.wellen.tun, regatta: spiel.spiele.regatta.tun, rettung: spiel.spiele.rettung.tun }
+const GAME_LABEL: Record<GameKind, string> = { gitarre: 'Gitarre spielen', bagel: 'Bagel machen', kakao: 'Kakao trinken', mahlen: 'Pfeffer mahlen', tanzen: 'Tanzen', torwurf: spiel.spiele.torwurf.tun, slalom: spiel.spiele.slalom.tun, sup: spiel.spiele.sup.tun, tacho: spiel.spiele.tacho.tun, grillen: spiel.spiele.grillen.tun, kanu: spiel.spiele.kanu.tun, fahrschule: spiel.spiele.fahrschule.tun, cockpit: spiel.spiele.cockpit.tun, rechnen: spiel.spiele.rechnen.tun, wellen: spiel.spiele.wellen.tun, regatta: spiel.spiele.regatta.tun, rettung: spiel.spiele.rettung.tun }
 function memoryLabel(m: MemorySpot, hearts: string[], fresh: string) {
   if (!hearts.includes(m.key)) return fresh
   if (m.mem.extra === 'aussicht') return 'Aussicht genießen'
@@ -1705,6 +1716,7 @@ function enterRoom(room: string) {
 
 /** Treppe: in ein anderes Stockwerk des Zuhauses */
 function goFloor(to: string) {
+  crewHome(false)
   const from = useGift.getState().room
   const st = STAIRS.find((x) => x.room === from && x.to === to)
   if (!st) return
@@ -1838,4 +1850,93 @@ export function missionSteps(s = useGift.getState()): { title: string; steps: Mi
     })
   if (mems.length) steps.push({ text: `${ch.ort} abschließen: danach ist freie Zeit`, done: false, now: false })
   return { title: ch.ort, steps, finished }
+}
+
+// ---------------------------------------------------------------- Kleinigkeiten in den Vierteln
+
+/** an einer Kulisse etwas tun: kurze Bewegung, Funkeln, ein Satz */
+function doQuarterThing(key: string) {
+  const [siteId, kind] = key.split(':')
+  const site = siteById.get(siteId)
+  const d = site && (spiel.viertel[site.chapter.haus] ?? []).find((x) => x.an === kind)
+  const pc = site && pieces.find((x) => x.site === site && x.kind === kind)
+  if (!d || !pc || runtime.act) return
+  startAct(d.akt as Act, 1100, pc)
+  pop(1.2)
+  runtime.fx.push({ kind: 'funkeln', x: pc.x, y: 0.9 + pc.h * 0.4, z: pc.z, n: 6 })
+  bump('kleinigkeit')
+  bump('vd:' + key)
+  window.setTimeout(() => say([{ wer: 'erzaehler', text: nextLine('vd:' + key, d.saetze) }], { x: pc.x, z: pc.z, h: Math.max(0.8, pc.h * 0.6) }), 650)
+}
+
+// ---------------------------------------------------------------- Mama und Papa
+
+const familyFocus = (who: 'mama' | 'papa') => {
+  const n = runtime.npcs[who]
+  return n ? { x: n.x, z: n.z, h: 2 } : { x: runtime.player.x, z: runtime.player.z, h: 2 }
+}
+
+/** bei Mama oder Papa: die Auswahl aufmachen (beim ersten Mal erst Hallo sagen) */
+function openFamily(who: 'mama' | 'papa') {
+  const s = useGift.getState()
+  const n = s.counts['rede:' + who] ?? 0
+  const p = personById.get(who)
+  bump('hallo')
+  // Papa wartet am Steg: kurz reden, dann einsteigen
+  if (who === 'papa' && runtime.crew === 'papa' && s.scene === 'island') {
+    useGift.setState({ counts: { ...useGift.getState().counts, ['rede:papa']: n + 1 } })
+    return film(toPages(nextOf('papaSteg', spiel.familie.papa.bootAnSteg)), familyFocus(who), { anna: false })
+  }
+  if (n === 0 && p) {
+    useGift.setState({ counts: { ...s.counts, ['rede:' + who]: 1 } })
+    const hello = toPages([{ wer: who, text: p.hallo[0], gefuehl: 'lachen' }])
+    hello[0].tag = `${p.name} · ${p.rolle}`
+    return film(hello, familyFocus(who), { anna: false }, () => useGift.setState({ familyOpen: who }))
+  }
+  useGift.setState({ familyOpen: who })
+}
+
+/** was Aron mit Mama oder Papa macht */
+export function familyAct(who: 'mama' | 'papa', action: string) {
+  const s = useGift.getState()
+  useGift.setState({ familyOpen: null, counts: { ...s.counts, ['rede:' + who]: (s.counts['rede:' + who] ?? 0) + 1 } })
+  pop(1.3)
+  const focus = familyFocus(who)
+  const f = spiel.familie
+  bump('familie:' + who + ':' + action)
+  if (action === 'reden') {
+    const lines = who === 'mama' ? f.mama.reden : f.papa.reden
+    return film(toPages(nextOf('reden:' + who, lines)), focus, { anna: false })
+  }
+  if (who === 'mama') {
+    if (action === 'hausaufgaben') return film(toPages(f.mama.hausaufgaben), focus, { anna: false }, () => playGame('rechnen', focus, undefined, undefined))
+    if (action === 'vorlesen') return film(toPages(nextOf('vorlesen', f.mama.geschichten)), focus, { anna: false }, () => bump('vorlesen'))
+    if (action === 'kuscheln') {
+      startAct('umarmen', 2600, focus)
+      chime([523.3, 659.3, 784], 0.14, 0.08)
+      runtime.fx.push({ kind: 'funkeln', x: focus.x, y: 2.0, z: focus.z, n: 8, color: 0xff9db0 })
+      return film(toPages(f.mama.kuscheln), focus, { anna: false }, () => bump('kuscheln'))
+    }
+  }
+  if (who === 'papa') {
+    if (action === 'basteln') return openWorkshop()
+    if (action === 'witz') return film(toPages(nextOf('witz', f.papa.witze)), focus, { anna: false }, () => {
+      startAct('freude', 1200)
+      bump('witz')
+    })
+    if (action === 'boot') {
+      if (runtime.crew === 'papa') return
+      return film(toPages(f.papa.boot), focus, { anna: false }, () => {
+        runtime.crew = 'papa'
+        toast(f.papa.bootWartet, 'boot')
+      })
+    }
+  }
+}
+
+/** Papa geht wieder in die Garage (wenn Aron ins Haus geht oder das Boot zurück am Steg liegt) */
+export function crewHome(sayIt = true) {
+  if (!runtime.crew) return
+  runtime.crew = null
+  if (sayIt) toast(spiel.familie.papa.bootEnde, 'boot')
 }

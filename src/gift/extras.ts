@@ -3,6 +3,7 @@ import { addItem, bump, showCard, startAct, toast, today } from './inventory'
 import { earn, hasPlan } from './plans'
 import { runtime } from './runtime'
 import { fanfare, splash, thud } from './sounds'
+import { crewHome } from './actions'
 import { spiel } from './story'
 import { useGift } from './store'
 import { coastR, groundAt, heightAt, islandColliders, onDock, pieces, polar, river, type Piece, type Vec, isWater } from './world'
@@ -187,8 +188,9 @@ export function boardBoat(id: BoatId) {
   runtime.pending = null
   thud(0.7)
   splash(false)
-  toast(nextLine('boot', spiel.boote.los), 'boot')
+  toast(runtime.crew === 'papa' ? nextLine('papaboot', spiel.familie.papa.bootLos) : nextLine('boot', spiel.boote.los), 'boot')
   bump('boot')
+  if (runtime.crew === 'papa') bump('papaboot')
   bump('boot:' + id)
 }
 
@@ -236,6 +238,7 @@ export function boatHome() {
   runtime.player.set(x, heightAt(x, b.z), b.z)
   runtime.playerYaw = b.x > 0 ? Math.PI / 2 : -Math.PI / 2
   toast(spiel.boote.zurueck, 'boot')
+  if (runtime.crew) window.setTimeout(() => crewHome(), 1800)
   pop(1.1)
 }
 

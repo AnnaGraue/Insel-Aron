@@ -146,7 +146,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
     },
     paving: [],
   },
-  /** Radweg: Tacho-Schild mit Fahrrad, der Platz, wo das Klettergerüst stand */
+  /** Radweg: Tacho-Schild mit Fahrrad, das Klettergerüst mit Rutsche auf dem Sandplatz */
   rad: {
     phi: 345,
     land: [
@@ -166,11 +166,12 @@ export const QUARTERS: Record<string, QuarterDef> = {
       { kind: 'kmschild', x: 8.6, z: 6.8, rot: -0.4, r: 0.3, h: 3, clear: 1.2 },
       { kind: 'wegweiser', x: -3.4, z: 8.2, rot: 0.6, r: 0.3, clear: 1 },
       { kind: 'sandplatz', x: -8.2, z: 1.8, r: 0, clear: 3.2 },
+      { kind: 'klettergeruest', x: -8.2, z: 1.6, rot: 0.2, r: 1.7, h: 2.8, clear: 3.2 },
       { kind: 'bank', x: -12.6, z: 5.2, rot: 0.9, r: 0.9, clear: 1.8 },
     ],
     spots: {
       tacho: [7.0, 6.6],
-      geruest: [-8.2, 3.8],
+      geruest: [-8.2, 4.6],
     },
     paving: [{ x: 6.6, z: 6.2, rx: 3.6, rz: 2.4 }],
   },

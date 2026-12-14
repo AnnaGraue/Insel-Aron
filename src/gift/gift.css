@@ -3500,3 +3500,11 @@ button.level .emblem {
 .bastel-sheet .plan-bar span {
   background: #ff9a1f;
 }
+
+/* Mama und Papa: eigene Farben am Namensschild */
+.nameplate.who-mama {
+  background: #5b7fb5;
+}
+.nameplate.who-papa {
+  background: #4a4f58;
+}

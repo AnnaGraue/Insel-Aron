@@ -421,7 +421,7 @@ const THEMES: Record<string, Theme> = {
       lights(k, [-3.2, 5.3, 3.2], [3.2, 5.3, 3.2], 14, 0.5)
     },
   },
-  /** Die Wohnung in Mannheim: Küchenzeile, Esstisch mit Adventskerzen, Balkontür mit Gitarre */
+  /** Unser Haus, Erdgeschoss: Küchenzeile mit Pfannkuchen, Esstisch mit Hausaufgaben und Spielen, Balkontür mit Fußball */
   wohnung: {
     floor: '#d9b98a',
     floor2: '#c9a676',
@@ -447,18 +447,20 @@ const THEMES: Record<string, Theme> = {
       ].forEach(([c, y, z]) => k.solid.push(B(0.02, 0.2, 0.17, c as string, [2.49, y as number, z as number])))
       // Spüle, Wasserkocher
       k.solid.push(B(0.5, 0.03, 0.62, '#c9ced6', [2.92, 1.015, -2.0]), C(0.025, 0.025, 0.3, IRON, [3.14, 1.16, -2.0], 6), C(0.12, 0.14, 0.26, '#c9ced6', [2.98, 1.14, -0.55], 10), C(0.05, 0.05, 0.03, '#2f2c2a', [2.98, 1.285, -0.55], 8))
-      // Tomate-Mozzarella und die große Pfeffermühle
-      k.solid.push(C(0.3, 0.26, 0.04, '#e9a23b', [2.78, 1.03, -1.05], 14))
-      for (let i = 0; i < 8; i++) k.solid.push(C(0.075, 0.075, 0.02, i % 2 ? '#fff8e4' : '#e8564a', [2.78 + Math.cos(i * 0.785) * 0.15, 1.06 + i * 0.002, -1.05 + Math.sin(i * 0.785) * 0.15], 8, [0.25, 0, 0]))
-      k.solid.push(C(0.075, 0.095, 0.2, '#1f1d1b', [2.8, 1.11, -1.5], 10), C(0.05, 0.07, 0.18, '#1f1d1b', [2.8, 1.3, -1.5], 10), C(0.07, 0.055, 0.14, '#1f1d1b', [2.8, 1.46, -1.5], 10), S(0.07, '#1f1d1b', [2.8, 1.58, -1.5]), S(0.022, '#c9ced6', [2.8, 1.66, -1.5], 1, 0))
-      // Bagel-Brett
-      k.solid.push(B(0.52, 0.04, 0.78, '#c98b4a', [2.8, 1.03, 0.2]))
-      for (const [z, y] of [
-        [0.02, 1.09],
-        [0.36, 1.09],
-        [0.19, 1.17],
+      // Pfannkuchen-Stapel auf dem Teller, daneben die Kakaokanne
+      k.solid.push(C(0.3, 0.26, 0.04, '#fff8e4', [2.78, 1.03, -1.05], 14))
+      for (let i = 0; i < 5; i++) k.solid.push(C(0.2 - i * 0.01, 0.2 - i * 0.01, 0.035, i % 2 ? '#e9b45b' : '#d9a05b', [2.78, 1.07 + i * 0.035, -1.05], 12))
+      k.solid.push(S(0.05, '#e8564a', [2.72, 1.26, -1.0], 1, 0), S(0.04, '#e8564a', [2.84, 1.26, -1.1], 1, 0))
+      k.solid.push(C(0.1, 0.12, 0.3, '#6b3a1e', [2.8, 1.16, -1.5], 10), C(0.04, 0.04, 0.08, '#6b3a1e', [2.8, 1.35, -1.5], 6), B(0.04, 0.16, 0.1, '#6b3a1e', [2.93, 1.2, -1.5]))
+      // Obstschale mit Äpfeln und Bananen
+      k.solid.push(C(0.3, 0.2, 0.1, '#3b8fe3', [2.8, 1.06, 0.2], 14))
+      for (const [x, z, c] of [
+        [2.72, 0.12, '#e8564a'],
+        [2.9, 0.26, '#8fd16a'],
+        [2.78, 0.32, '#e8564a'],
       ])
-        k.solid.push(C(0.15, 0.15, 0.085, '#d9a05b', [2.8, y, z], 12), C(0.05, 0.05, 0.09, '#f6e2a0', [2.8, y + 0.001, z], 8))
+        k.solid.push(S(0.09, c as string, [x as number, 1.16, z as number], 1, 1))
+      k.solid.push(B(0.3, 0.05, 0.08, '#ffd23f', [2.82, 1.2, 0.04], [0, 0.4, 0.2]))
       k.solid.push(C(0.09, 0.07, 0.1, '#fff8e4', [2.62, 1.06, -0.2], 10), C(0.09, 0.07, 0.1, '#8fbf4a', [3.02, 1.06, 0.62], 10))
       // Regal mit Gläsern über der Zeile
       k.solid.push(B(0.3, 0.06, 2.3, WOOD, [3.14, 2.25, -0.7]))
@@ -485,35 +487,26 @@ const THEMES: Record<string, Theme> = {
         k.solid.push(B(0.09, 0.84, 0.09, DARKWOOD, [x, 0.42, z]))
       chair(k, -1.5, 0.12, 0, '#d9a441')
       chair(k, -0.25, 0.9, -Math.PI / 2, '#f1e6cf')
-      // Adventsgesteck: Untersetzer, dicke Kerze, Teelichter, Farn
-      k.solid.push(C(0.36, 0.36, 0.03, '#d9534a', [-2.05, 0.92, 0.9], 16), C(0.13, 0.13, 0.03, '#2f2c2a', [-2.05, 0.95, 0.9], 10), C(0.115, 0.115, 0.26, '#fff3d6', [-2.05, 1.09, 0.9], 12))
-      k.glow.push(K(0.035, 0.11, '#ffb84d', [-2.05, 1.28, 0.9], 6))
-      for (let i = 0; i < 4; i++) {
-        const a = 0.6 + i * 1.57
-        k.solid.push(C(0.055, 0.055, 0.04, i % 2 ? '#ff8a3d' : '#d9534a', [-2.05 + Math.cos(a) * 0.25, 0.955, 0.9 + Math.sin(a) * 0.25], 8))
-        k.glow.push(K(0.02, 0.06, '#ffd98a', [-2.05 + Math.cos(a) * 0.25, 1.01, 0.9 + Math.sin(a) * 0.25], 5))
-        k.solid.push(B(0.22, 0.012, 0.07, '#5fa05c', [-2.05 + Math.cos(a + 0.8) * 0.3, 0.945, 0.9 + Math.sin(a + 0.8) * 0.3], [0, -a, 0]))
-      }
-      k.solid.push(S(0.035, '#e8564a', [-1.93, 0.99, 1.0], [1, 0.6, 1], 0))
-      // Blumenstrauß im roten Papier, Ahornsirup
-      k.solid.push(C(0.1, 0.21, 0.34, '#d9534a', [-1.55, 1.08, 0.62], 9))
-      ;[
-        ['#ff8a3d', -1.6, 1.36, 0.66, 0.09],
-        ['#ffd23f', -1.5, 1.4, 0.6, 0.09],
-        ['#ff8a3d', -1.46, 1.32, 0.7, 0.075],
-        ['#5fb06a', -1.62, 1.3, 0.56, 0.1],
-        ['#ffffff', -1.42, 1.44, 0.58, 0.05],
-        ['#ffffff', -1.56, 1.47, 0.68, 0.045],
-        ['#ffffff', -1.64, 1.42, 0.6, 0.04],
-        ['#d9534a', -1.5, 1.34, 0.52, 0.04],
-      ].forEach(([c, x, y, z, r]) => k.solid.push(S(r as number, c as string, [x as number, y as number, z as number], 1, 1)))
-      k.solid.push(C(0.065, 0.075, 0.2, '#6b3a1e', [-1.78, 1.01, 1.2], 8), C(0.028, 0.028, 0.07, '#e9c46a', [-1.78, 1.145, 1.2], 6))
-      // zwei grüne Teller mit Pasta, Kerze dazwischen
-      for (const z of [0.62, 1.16]) {
-        k.solid.push(C(0.25, 0.2, 0.04, '#8fbf4a', [-0.95, 0.93, z], 14), S(0.15, '#f1c27a', [-0.95, 0.97, z], [1, 0.45, 1]), S(0.045, '#e8564a', [-0.9, 1.03, z + 0.03], 1, 0), S(0.04, '#fff8e4', [-1.0, 1.03, z - 0.04], 1, 0))
-      }
-      k.solid.push(C(0.075, 0.075, 0.15, '#fff3d6', [-0.6, 0.985, 0.9], 10))
-      k.glow.push(K(0.028, 0.09, '#ffb84d', [-0.6, 1.11, 0.9], 6))
+      // Hausaufgabenheft (offen) mit Stiften, Radiergummi und Lineal
+      k.solid.push(B(0.56, 0.015, 0.4, '#fff8e4', [-2.1, 0.92, 0.95], [0, 0.12, 0]), B(0.02, 0.02, 0.4, '#d9534a', [-2.1, 0.925, 0.95], [0, 0.12, 0]))
+      for (let i = 0; i < 5; i++) k.solid.push(B(0.22, 0.004, 0.012, '#bfe6f2', [-2.24, 0.93, 0.8 + i * 0.07], [0, 0.12, 0]), B(0.22, 0.004, 0.012, '#bfe6f2', [-1.96, 0.93, 0.8 + i * 0.07], [0, 0.12, 0]))
+      ;['#3b8fe3', '#e8564a', '#ffd23f'].forEach((c, i) => k.solid.push(C(0.014, 0.014, 0.34, c, [-2.3 + i * 0.07, 0.935, 1.3], 6, [0, 0, Math.PI / 2 - 0.5 + i * 0.3])))
+      k.solid.push(B(0.08, 0.03, 0.05, '#ff9db0', [-1.75, 0.93, 1.25]), B(0.5, 0.01, 0.06, '#ffd23f', [-2.0, 0.92, 0.6], [0, -0.1, 0]))
+      // Uno-Kartenstapel, Würfel und ein kleines Klötzchen-Auto
+      for (let i = 0; i < 8; i++) k.solid.push(B(0.16, 0.012, 0.24, i === 7 ? '#e8564a' : '#2f2c2a', [-1.5, 0.925 + i * 0.012, 0.62], [0, 0.3, 0]))
+      k.solid.push(B(0.2, 0.012, 0.28, '#ffd23f', [-1.3, 0.92, 0.5], [0, -0.4, 0]), B(0.2, 0.012, 0.28, '#3b8fe3', [-1.25, 0.925, 0.58], [0, -0.2, 0]))
+      k.solid.push(B(0.08, 0.08, 0.08, '#fff8e4', [-1.15, 0.95, 0.72], [0, 0.5, 0]), B(0.08, 0.08, 0.08, '#e8564a', [-1.05, 0.95, 0.9], [0, 0.2, 0]))
+      k.solid.push(B(0.26, 0.09, 0.14, '#3b8fe3', [-0.95, 0.96, 1.2], [0, 0.6, 0]), B(0.14, 0.08, 0.12, '#ffd23f', [-0.97, 1.04, 1.2], [0, 0.6, 0]))
+      for (const [x, z] of [
+        [-1.05, 1.1],
+        [-0.85, 1.3],
+        [-1.05, 1.3],
+        [-0.85, 1.1],
+      ])
+        k.solid.push(C(0.03, 0.03, 0.03, '#2f2c2a', [x, 0.925, z], 8, [0, 0, Math.PI / 2]))
+      // Becher Kakao und ein Teller mit Pfannkuchen für Aron
+      k.solid.push(C(0.065, 0.055, 0.15, '#3b8fe3', [-0.6, 0.985, 0.9], 10), C(0.05, 0.05, 0.02, '#6b3a1e', [-0.6, 1.06, 0.9], 8))
+      k.solid.push(C(0.22, 0.18, 0.035, '#fff8e4', [-0.65, 0.93, 1.3], 14), C(0.15, 0.15, 0.03, '#e9b45b', [-0.65, 0.96, 1.3], 12), C(0.14, 0.14, 0.03, '#d9a05b', [-0.66, 0.99, 1.32], 12))
       // ---- die riesige Couch, Teppich, Sideboard
       bigCouch(k, '#5fb6a8', '#4fa598')
       k.solid.push(B(2.8, 0.03, 1.3, '#e9c9a0', [-1.0, 0.02, -1.15]))
@@ -522,10 +515,10 @@ const THEMES: Record<string, Theme> = {
       for (let i = 0; i < 5; i++) k.solid.push(B(0.07, 0.32, 0.26, ['#d9534a', '#3b8fe3', '#ffd23f', '#5fb6a8', '#b79cff'][i], [0.9 + i * 0.08, 1.02, -3.02]))
       k.solid.push(C(0.03, 0.05, 0.3, IRON, [1.85, 1.0, -3.0], 6))
       k.glow.push(K(0.17, 0.22, '#ffd98a', [1.85, 1.24, -3.0], 10))
-      // ---- Balkontür links: offen, mit Vorhang; daneben lehnt die Gitarre
+      // ---- Balkontür links: offen, mit Vorhang; daneben der Fußball und Arons Schulranzen
       k.solid.push(B(0.07, 3.1, 0.34, '#f2c1a0', [-3.2, 1.6, 0.52]), B(0.1, 0.06, 2.3, DARKWOOD, [-3.2, 3.3, -0.4]))
-      k.solid.push(S(0.3, '#e0a85e', [-3.02, 0.4, -1.75], [0.32, 1, 1]), S(0.23, '#e0a85e', [-3.06, 0.78, -1.75], [0.32, 1, 1]), C(0.085, 0.085, 0.02, '#3a2c28', [-2.92, 0.56, -1.75], 10, [0, 0, Math.PI / 2]))
-      k.solid.push(B(0.05, 0.95, 0.085, '#6b3a1e', [-3.1, 1.4, -1.75], [0, 0, 0.07]), B(0.06, 0.22, 0.12, '#3a2c28', [-3.14, 1.95, -1.75], [0, 0, 0.07]))
+      k.solid.push(S(0.22, '#ffffff', [-2.95, 0.22, -1.75], 1, 1), S(0.06, '#2f2c2a', [-2.78, 0.3, -1.68], 1, 0), S(0.05, '#2f2c2a', [-3.0, 0.4, -1.9], 1, 0), S(0.05, '#2f2c2a', [-2.85, 0.1, -1.95], 1, 0))
+      k.solid.push(B(0.3, 0.46, 0.4, '#3b8fe3', [-3.0, 0.23, -2.4], [0, 0.3, 0]), B(0.32, 0.16, 0.42, '#2a6fc0', [-3.0, 0.4, -2.4], [0, 0.3, 0]), B(0.03, 0.3, 0.1, '#ffd23f', [-2.84, 0.24, -2.36], [0, 0.3, 0]))
       // Lichterkette, dann die anderen Zimmer
       lights(k, [-3.2, 5.3, 3.2], [3.2, 5.3, 3.2], 14, 0.5)
       flatRooms(k)

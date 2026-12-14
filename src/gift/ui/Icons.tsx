@@ -346,6 +346,34 @@ const DRAW: Record<string, ReactNode> = {
       <path d="M20 42c0-9 5-15 12-15s12 6 12 15Z" fill="#8fd16a" />
     </>
   ),
+  rechnen: (
+    <>
+      <rect x="9" y="6" width="30" height="36" rx="3" fill="#fff8e4" stroke="#c9ced6" strokeWidth="2" />
+      <path d="M14 14h20M14 20h20M14 26h20M14 32h20" stroke="#bfe6f2" strokeWidth="1.5" />
+      <text x="24" y="30" textAnchor="middle" fontSize="13" fontWeight="800" fill="#3a2c28" fontFamily="Fredoka, sans-serif">
+        2+3
+      </text>
+      <rect x="30" y="34" width="12" height="4" rx="2" fill="#ffd23f" transform="rotate(-40 36 36)" />
+    </>
+  ),
+  buch: (
+    <>
+      <path d="M8 10h14a4 4 0 0 1 4 4v26a4 4 0 0 0-4-4H8Z" fill="#fff8e4" stroke="#c98f55" strokeWidth="2" />
+      <path d="M40 10H26a4 4 0 0 0-4 4v26a4 4 0 0 1 4-4h14Z" fill="#fff8e4" stroke="#c98f55" strokeWidth="2" />
+      <path d="M12 17h8M12 22h8M12 27h8M28 17h8M28 22h8M28 27h8" stroke="#bfe6f2" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M31 33l-3 5 5-2Z" fill="#ff4f6d" />
+    </>
+  ),
+  witz: (
+    <>
+      <circle cx="24" cy="24" r="17" fill="#ffd23f" />
+      <circle cx="17" cy="20" r="2.4" fill="#3a2c28" />
+      <circle cx="31" cy="20" r="2.4" fill="#3a2c28" />
+      <path d="M14 28c3 7 17 7 20 0Z" fill="#3a2c28" />
+      <path d="M17 30c3 3 11 3 14 0" fill="#ff4f6d" />
+      <path d="M38 9l2-4M42 14l4-2" stroke="#ff8a3d" strokeWidth="2" strokeLinecap="round" />
+    </>
+  ),
   boot: (
     <>
       <path d="M6 30h36l-5 9H11Z" fill="#c98f55" />

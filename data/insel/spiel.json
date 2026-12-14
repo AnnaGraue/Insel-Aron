@@ -472,7 +472,7 @@
     {
       "id": "papa",
       "name": "Papa",
-      "ab": "sanmarino",
+      "ab": "start",
       "ort": "camping",
       "platz": "papa",
       "rolle": "Dein Papa",
@@ -572,7 +572,7 @@
     {
       "id": "mama",
       "name": "Mama",
-      "ab": "sanmarino",
+      "ab": "start",
       "ort": "camping",
       "platz": "mama",
       "rolle": "Deine Mama",
@@ -1748,6 +1748,15 @@
         "Fast alle Enten gerettet!",
         "Alle Enten gerettet! Held!"
       ]
+    },
+    "rechnen": {
+      "name": "Hausaufgaben",
+      "tun": "Rechnen",
+      "fertig": [
+        "Üben wir nochmal. Nochmal?",
+        "Fast alles richtig!",
+        "Alles richtig! Rechenkönig!"
+      ]
     }
   },
   "motorrad": {
@@ -1883,5 +1892,614 @@
       "schlauchboot": "Schlauchboot",
       "segelboot": "Segelboot"
     }
+  },
+  "familie": {
+    "titel": "Mit {name}",
+    "mama": {
+      "farbe": "#5b7fb5",
+      "aktionen": [
+        {
+          "id": "reden",
+          "name": "Reden",
+          "icon": "sprechen"
+        },
+        {
+          "id": "hausaufgaben",
+          "name": "Hausaufgaben",
+          "icon": "rechnen"
+        },
+        {
+          "id": "vorlesen",
+          "name": "Vorlesen",
+          "icon": "buch"
+        },
+        {
+          "id": "kuscheln",
+          "name": "Kuscheln",
+          "icon": "umarmen"
+        }
+      ],
+      "reden": [
+        [
+          {
+            "wer": "mama",
+            "text": "Na, mein Schatz. Hunger?",
+            "gefuehl": "herz"
+          },
+          {
+            "wer": "mama",
+            "text": "Es gibt gleich Pfannkuchen.",
+            "gefuehl": "lachen"
+          }
+        ],
+        [
+          {
+            "wer": "mama",
+            "text": "Hast du Papa in der Garage gesehen?",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "mama",
+            "text": "Er bastelt schon wieder.",
+            "gefuehl": "lachen"
+          }
+        ],
+        [
+          {
+            "wer": "mama",
+            "text": "Ich hab dich lieb, weißt du das?",
+            "gefuehl": "herz"
+          },
+          {
+            "wer": "mama",
+            "text": "Bis zum Mond und zurück.",
+            "gefuehl": "herz"
+          }
+        ],
+        [
+          {
+            "wer": "mama",
+            "text": "Räumst du nachher dein Zimmer auf?",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "mama",
+            "text": "Nur ein bisschen. Dann gibt's Kakao.",
+            "gefuehl": "lachen"
+          }
+        ],
+        [
+          {
+            "wer": "mama",
+            "text": "Wie war es draußen?",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "mama",
+            "text": "Erzähl mir alles beim Essen.",
+            "gefuehl": "herz"
+          }
+        ]
+      ],
+      "hausaufgaben": [
+        {
+          "wer": "mama",
+          "text": "Komm, wir machen Hausaufgaben.",
+          "gefuehl": "note"
+        },
+        {
+          "wer": "mama",
+          "text": "Rechnen. Du schaffst das!",
+          "gefuehl": "lachen"
+        }
+      ],
+      "hausaufgabenFertig": [
+        "Das üben wir nochmal. Zusammen.",
+        "Fast alles richtig! Super.",
+        "Alles richtig! Du bist ein Rechenkönig."
+      ],
+      "geschichten": [
+        [
+          {
+            "wer": "mama",
+            "text": "Es war einmal ein Junge auf einer Insel.",
+            "gefuehl": "herz"
+          },
+          {
+            "wer": "mama",
+            "text": "Er hatte ein Motorrad, ein Boot und viele Freunde.",
+            "gefuehl": "lachen"
+          },
+          {
+            "wer": "mama",
+            "text": "Und jeden Abend las ihm seine Mama vor.",
+            "gefuehl": "herz"
+          },
+          {
+            "wer": "mama",
+            "text": "Ende. Gute Nacht, mein Schatz.",
+            "gefuehl": "herz"
+          }
+        ],
+        [
+          {
+            "wer": "mama",
+            "text": "Ein kleiner Drache konnte kein Feuer spucken.",
+            "gefuehl": "note"
+          },
+          {
+            "wer": "mama",
+            "text": "Dafür konnte er richtig gut Fahrrad fahren.",
+            "gefuehl": "lachen"
+          },
+          {
+            "wer": "mama",
+            "text": "Tausend Kilometer, in einem Jahr!",
+            "gefuehl": "freude"
+          },
+          {
+            "wer": "mama",
+            "text": "Und alle Drachen staunten. Ende.",
+            "gefuehl": "herz"
+          }
+        ],
+        [
+          {
+            "wer": "mama",
+            "text": "Ein Pirat suchte einen Schatz.",
+            "gefuehl": "note"
+          },
+          {
+            "wer": "mama",
+            "text": "Er fand ihn im Leuchtturm. Aber er war nicht aus Gold.",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "mama",
+            "text": "Es war ein Foto von seiner Familie.",
+            "gefuehl": "herz"
+          },
+          {
+            "wer": "mama",
+            "text": "Das war der beste Schatz. Ende.",
+            "gefuehl": "herz"
+          }
+        ]
+      ],
+      "kuscheln": [
+        {
+          "wer": "mama",
+          "text": "Komm her, mein Schatz.",
+          "gefuehl": "herz",
+          "sie": "umarmen",
+          "er": "umarmen"
+        },
+        {
+          "wer": "mama",
+          "text": "Mmh. Du bist der Beste.",
+          "gefuehl": "herz",
+          "sie": "umarmen",
+          "er": "umarmen"
+        }
+      ]
+    },
+    "papa": {
+      "farbe": "#5a5a5a",
+      "aktionen": [
+        {
+          "id": "reden",
+          "name": "Reden",
+          "icon": "sprechen"
+        },
+        {
+          "id": "boot",
+          "name": "Boot fahren",
+          "icon": "boot"
+        },
+        {
+          "id": "basteln",
+          "name": "Basteln",
+          "icon": "teil"
+        },
+        {
+          "id": "witz",
+          "name": "Witz",
+          "icon": "witz"
+        }
+      ],
+      "reden": [
+        [
+          {
+            "wer": "papa",
+            "text": "Na, mein Großer!",
+            "gefuehl": "lachen"
+          },
+          {
+            "wer": "papa",
+            "text": "Hast du Teile für mich gefunden?",
+            "gefuehl": "frage"
+          }
+        ],
+        [
+          {
+            "wer": "papa",
+            "text": "Ich bau gerade was Geheimes.",
+            "gefuehl": "note"
+          },
+          {
+            "wer": "papa",
+            "text": "Nicht verraten. Es ist für dich.",
+            "gefuehl": "lachen"
+          }
+        ],
+        [
+          {
+            "wer": "papa",
+            "text": "Sollen wir mal grillen?",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "papa",
+            "text": "Mit extra viel Ketchup.",
+            "gefuehl": "lachen"
+          }
+        ],
+        [
+          {
+            "wer": "papa",
+            "text": "Das Motorrad läuft super, oder?",
+            "gefuehl": "freude"
+          },
+          {
+            "wer": "papa",
+            "text": "Fahr vorsichtig. Und mach mal die Hupe an!",
+            "gefuehl": "lachen"
+          }
+        ],
+        [
+          {
+            "wer": "papa",
+            "text": "Ich bin stolz auf dich.",
+            "gefuehl": "herz"
+          },
+          {
+            "wer": "papa",
+            "text": "Tausend Kilometer. Mein Großer!",
+            "gefuehl": "herz"
+          }
+        ]
+      ],
+      "boot": [
+        {
+          "wer": "papa",
+          "text": "Au ja! Boot fahren.",
+          "gefuehl": "freude"
+        },
+        {
+          "wer": "papa",
+          "text": "Ich geh schon mal zum Steg. Komm nach!",
+          "gefuehl": "lachen"
+        }
+      ],
+      "bootWartet": "Papa wartet am Steg.",
+      "bootLos": [
+        "Papa: Ahoi! Ich halte mich fest.",
+        "Papa: Du bist der Kapitän!",
+        "Papa: Da vorn, eine Boje!"
+      ],
+      "bootAnSteg": [
+        [
+          {
+            "wer": "papa",
+            "text": "Na, Kapitän? Fahren wir?",
+            "gefuehl": "lachen"
+          },
+          {
+            "wer": "papa",
+            "text": "Steig ein, ich komme mit.",
+            "gefuehl": "freude"
+          }
+        ]
+      ],
+      "bootEnde": "Papa: Das war super! Ich geh wieder in die Garage.",
+      "witze": [
+        [
+          {
+            "wer": "papa",
+            "text": "Was macht ein Pirat am Computer?",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "papa",
+            "text": "Er drückt die Enter-Taste!",
+            "gefuehl": "lachen"
+          }
+        ],
+        [
+          {
+            "wer": "papa",
+            "text": "Warum können Geister so schlecht lügen?",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "papa",
+            "text": "Weil man durch sie hindurchsieht!",
+            "gefuehl": "lachen"
+          }
+        ],
+        [
+          {
+            "wer": "papa",
+            "text": "Was ist grün und klopft an die Tür?",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "papa",
+            "text": "Ein Klopfsalat!",
+            "gefuehl": "lachen"
+          }
+        ],
+        [
+          {
+            "wer": "papa",
+            "text": "Treffen sich zwei Magnete.",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "papa",
+            "text": "Sagt der eine: Ich find dich anziehend!",
+            "gefuehl": "lachen"
+          }
+        ],
+        [
+          {
+            "wer": "papa",
+            "text": "Was sagt ein Fisch, wenn er gegen die Wand schwimmt?",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "papa",
+            "text": "Dumm!",
+            "gefuehl": "lachen"
+          }
+        ]
+      ]
+    }
+  },
+  "viertel": {
+    "miniballer": [
+      {
+        "an": "tor",
+        "tun": "Ball schießen",
+        "akt": "werfen",
+        "saetze": [
+          "Tooor!",
+          "Knapp daneben!",
+          "Latte! Fast."
+        ]
+      },
+      {
+        "an": "wuerstchenstand",
+        "tun": "Wurst holen",
+        "akt": "halten",
+        "saetze": [
+          "Mmh, mit Senf!",
+          "Vorsicht, heiß!"
+        ]
+      },
+      {
+        "an": "wimpelkette",
+        "tun": "Wimpel zählen",
+        "akt": "zeigen",
+        "saetze": [
+          "Bunt wie ein Regenbogen.",
+          "Einer ist für dich."
+        ]
+      }
+    ],
+    "neckar": [
+      {
+        "an": "schlauchboot",
+        "tun": "Boot wackeln",
+        "akt": "schuetteln",
+        "saetze": [
+          "Wackel, wackel!",
+          "Fast gekentert!"
+        ]
+      },
+      {
+        "an": "schilf",
+        "tun": "Im Schilf rascheln",
+        "akt": "schnuppern",
+        "saetze": [
+          "Raschel! Da hüpft ein Frosch.",
+          "Hier wohnt eine Ente."
+        ]
+      },
+      {
+        "an": "badesteg",
+        "tun": "Reinspringen",
+        "akt": "freude",
+        "saetze": [
+          "Platsch! Arschbombe!",
+          "Brrr, kalt!"
+        ]
+      }
+    ],
+    "see": [
+      {
+        "an": "sup",
+        "tun": "Balancieren",
+        "akt": "halten",
+        "saetze": [
+          "Wackelig!",
+          "Nicht fallen!"
+        ]
+      },
+      {
+        "an": "picknick",
+        "tun": "Was gibt's?",
+        "akt": "schauen",
+        "saetze": [
+          "Melone! Lecker.",
+          "Nur noch Krümel."
+        ]
+      },
+      {
+        "an": "ruderboot",
+        "tun": "Rudern",
+        "akt": "ziehen",
+        "saetze": [
+          "Hau ruck!",
+          "Wo ist das andere Ruder?"
+        ]
+      }
+    ],
+    "rad": [
+      {
+        "an": "fahrraeder",
+        "tun": "Klingeln",
+        "akt": "zeigen",
+        "saetze": [
+          "Klingeling!",
+          "Platz da!"
+        ]
+      },
+      {
+        "an": "klettergeruest",
+        "tun": "Hochklettern",
+        "akt": "freude",
+        "saetze": [
+          "Ganz oben!",
+          "Nicht runtergucken!",
+          "Die Rutsche! Wusch!"
+        ]
+      },
+      {
+        "an": "kmschild",
+        "tun": "Tacho ablesen",
+        "akt": "schauen",
+        "saetze": [
+          "1000 Kilometer! Wahnsinn.",
+          "Deine Beine sind aus Stahl."
+        ]
+      }
+    ],
+    "camping": [
+      {
+        "an": "zelt",
+        "tun": "Reingucken",
+        "akt": "schauen",
+        "saetze": [
+          "Gemütlich! Riecht nach Zelt.",
+          "Da liegt noch die Taschenlampe."
+        ]
+      },
+      {
+        "an": "grill",
+        "tun": "Schnuppern",
+        "akt": "schnuppern",
+        "saetze": [
+          "Mmh, Würstchen!",
+          "Papa grillt am besten."
+        ]
+      },
+      {
+        "an": "fernrohr",
+        "tun": "Durchgucken",
+        "akt": "schauen",
+        "saetze": [
+          "Da hinten ist das Meer!",
+          "Ich sehe ein Schiff!"
+        ]
+      }
+    ],
+    "kanu": [
+      {
+        "an": "podest",
+        "tun": "Draufstellen",
+        "akt": "freude",
+        "saetze": [
+          "Platz 1! Jubel!",
+          "Hände hoch!"
+        ]
+      },
+      {
+        "an": "kanus",
+        "tun": "Paddel nehmen",
+        "akt": "halten",
+        "saetze": [
+          "Das Paddel ist schwer.",
+          "Bereit zum Rennen?"
+        ]
+      },
+      {
+        "an": "wimpelkette",
+        "tun": "Wimpel zählen",
+        "akt": "zeigen",
+        "saetze": [
+          "Rot, gelb, blau.",
+          "Die flattern im Wind."
+        ]
+      }
+    ],
+    "bausteine": [
+      {
+        "an": "ampel",
+        "tun": "Auf Grün warten",
+        "akt": "schauen",
+        "saetze": [
+          "Rot… Gelb… Grün!",
+          "Bei Rot stehen, bei Grün gehen."
+        ]
+      },
+      {
+        "an": "spielauto",
+        "tun": "Hupen",
+        "akt": "zeigen",
+        "saetze": [
+          "Tuut tuut!",
+          "Anschnallen!"
+        ]
+      },
+      {
+        "an": "stoppschild",
+        "tun": "Stopp!",
+        "akt": "halten",
+        "saetze": [
+          "Stopp! Alle anhalten.",
+          "Rechts vor links."
+        ]
+      }
+    ],
+    "museum": [
+      {
+        "an": "concorde",
+        "tun": "Staunen",
+        "akt": "schauen",
+        "saetze": [
+          "Riesig! Und so schnell.",
+          "Zweimal schneller als der Schall."
+        ]
+      },
+      {
+        "an": "uboot",
+        "tun": "Anklopfen",
+        "akt": "halten",
+        "saetze": [
+          "Klopf, klopf. Jemand da?",
+          "Dunkel und eng da drin."
+        ]
+      },
+      {
+        "an": "oldtimer",
+        "tun": "Hupen",
+        "akt": "zeigen",
+        "saetze": [
+          "Töööt!",
+          "Der ist älter als Opa."
+        ]
+      }
+    ]
   }
 }

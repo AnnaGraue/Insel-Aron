@@ -382,3 +382,12 @@ Gebaut und im Browser geprüft (Handy-Format 390 × 844):
   Sticker „Kapitän“ und „Seebär“, Tagesaufgaben „Boot fahren“.
 
 Noch offen: Testlauf auf Arons Handy, Feinschliff der Texte nach dem ersten Spielen.
+
+## 15. Familie von Anfang an, Kleinigkeiten in den Vierteln
+
+- **Mama und Papa** sind ab dem ersten Tag im Haus. Antippen öffnet „Mit Mama“ / „Mit Papa“ mit je vier Aktionen:
+  - Mama: Reden, Hausaufgaben (Minispiel „Rechnen“: Plus, Minus, Einmaleins), Vorlesen (kurze Geschichten), Kuscheln.
+  - Papa: Reden, Boot fahren (Papa wartet am Steg, fährt mit und kommt nach dem Anlegen heim), Basteln (Werkstatt), Witz.
+- **Erinnerungen ohne Zeitbezug** (z. B. „Das neue Bett“ in Arons Zimmer) sind immer erreichbar, auch bevor das Kapitel gelöst ist.
+- **Kleinigkeiten in jedem Viertel** (`spiel.json → viertel`): je drei kurze Aktionen an Kulissen (Tor schießen, Wurst holen, Klettergerüst hochklettern, Fernrohr …), sobald das Viertel aufgebaut ist.
+- **Klettergerüst** im Radweg-Viertel, Wohnzimmer mit Hausaufgabenheft, Uno, Klötzchenauto, Pfannkuchen und Kakao statt der alten Inhalte.

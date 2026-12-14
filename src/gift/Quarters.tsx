@@ -761,6 +761,26 @@ export const BUILD: Record<string, (k: Kit) => void> = {
     k.solid.push(B(0.3, 0.05, 0.7, WOOD, [0.3, y + 0.45, 0]))
   },
 
+  /** Klettergerüst: Holzpfosten, Sprossen, Plattform oben, rote Rutsche, Kletternetz */
+  klettergeruest: (k) => {
+    const P = '#c98f55'
+    const RAIL = '#3b8fe3'
+    for (const [x, z] of [[-1.0, -1.0], [1.0, -1.0], [-1.0, 1.0], [1.0, 1.0]]) k.solid.push(B(0.16, 2.6, 0.16, P, [x, 1.3, z]))
+    k.solid.push(B(2.3, 0.1, 2.3, '#d9a05b', [0, 1.9, 0]))
+    for (const z of [-1.08, 1.08]) k.solid.push(B(2.3, 0.06, 0.06, RAIL, [0, 2.5, z]), B(2.3, 0.06, 0.06, RAIL, [0, 2.2, z]))
+    k.solid.push(B(0.06, 0.06, 2.3, RAIL, [1.08, 2.5, 0]), B(0.06, 0.06, 2.3, RAIL, [1.08, 2.2, 0]))
+    // Sprossen zum Hochklettern (links)
+    for (let i = 0; i < 5; i++) k.solid.push(C(0.035, 0.035, 2.0, '#ffd23f', [-1.1, 0.35 + i * 0.36, 0], 6, [Math.PI / 2, 0, 0]))
+    // Rutsche nach vorn
+    k.solid.push(B(0.7, 0.06, 3.2, '#e8564a', [0, 1.05, 2.4], [0.55, 0, 0]), B(0.06, 0.16, 3.2, '#b53d33', [-0.35, 1.12, 2.4], [0.55, 0, 0]), B(0.06, 0.16, 3.2, '#b53d33', [0.35, 1.12, 2.4], [0.55, 0, 0]))
+    k.solid.push(B(0.7, 0.08, 0.5, '#e8564a', [0, 0.14, 3.95]))
+    // Kletternetz hinten
+    for (let i = 0; i < 6; i++) k.solid.push(B(0.03, 1.9, 0.03, '#2f2c2a', [-0.75 + i * 0.3, 0.95, -1.5], [0.25, 0, 0]))
+    for (let i = 0; i < 5; i++) k.solid.push(B(1.6, 0.03, 0.03, '#2f2c2a', [0, 0.2 + i * 0.4, -1.5 - (0.2 + i * 0.4) * 0.26]))
+    // Fähnchen oben
+    k.solid.push(C(0.02, 0.02, 0.8, IRON, [0.9, 2.9, -0.9], 6), B(0.4, 0.22, 0.02, '#ffd23f', [1.12, 3.15, -0.9]))
+  },
+
   /** SUP-Brett mit Paddel am Ufer */
   sup: (k) => {
     k.solid.push(B(0.8, 0.12, 3.0, '#59b7ee', [0, 0.08, 0]), B(0.6, 0.13, 2.0, '#fff8e4', [0, 0.085, 0.2]))

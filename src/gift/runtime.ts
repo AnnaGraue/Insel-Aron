@@ -54,6 +54,8 @@ export const runtime = {
   gather: null as { x: number; z: number; until: number } | null,
   /** wo das Motorrad geparkt steht */
   bike: { x: 2.7, z: 5.4, yaw: 2.5 },
+  /** fährt Papa mit? (wartet am Steg oder sitzt hinten im Boot) */
+  crew: null as null | 'papa',
   /** sitzt er in einem Boot? welches? */
   afloat: null as null | 'schlauchboot' | 'segelboot',
   /** wo die Boote liegen */

@@ -78,8 +78,8 @@ export interface Photo {
 
 export type OldGameKind = 'gitarre' | 'bagel' | 'kakao' | 'mahlen' | 'tanzen'
 /** Arons Spiele mit Bronze, Silber und Gold */
-export type AronGameKind = 'torwurf' | 'slalom' | 'sup' | 'tacho' | 'grillen' | 'kanu' | 'fahrschule' | 'cockpit' | 'wellen' | 'regatta' | 'rettung'
-export const ARON_GAME_KINDS: AronGameKind[] = ['torwurf', 'slalom', 'sup', 'tacho', 'grillen', 'kanu', 'fahrschule', 'cockpit', 'wellen', 'regatta', 'rettung']
+export type AronGameKind = 'torwurf' | 'slalom' | 'sup' | 'tacho' | 'grillen' | 'kanu' | 'fahrschule' | 'cockpit' | 'wellen' | 'regatta' | 'rettung' | 'rechnen'
+export const ARON_GAME_KINDS: AronGameKind[] = ['torwurf', 'slalom', 'sup', 'tacho', 'grillen', 'kanu', 'fahrschule', 'cockpit', 'wellen', 'regatta', 'rettung', 'rechnen']
 /** die Spiele auf dem Wasser: nur vom Boot aus, an den Bojen */
 export const WATER_GAMES: AronGameKind[] = ['wellen', 'regatta', 'rettung']
 export const isAronGame = (k: string): k is AronGameKind => (ARON_GAME_KINDS as string[]).includes(k)
@@ -281,6 +281,14 @@ export const spiel = spielJson as unknown as {
   /** Tagesaufgaben und Pokalschrank: Überschriften */
   aufgaben: { titel: string; geschafft: string; leer: string; pokale: string; ohne: string }
   /** das Motorrad vor dem Haus */
+  /** Mama und Papa: eigene Aktionen, wie bei Anna */
+  familie: {
+    titel: string
+    mama: { farbe: string; aktionen: { id: string; name: string; icon: string }[]; reden: Line[][]; hausaufgaben: Line[]; hausaufgabenFertig: [string, string, string]; geschichten: Line[][]; kuscheln: Line[] }
+    papa: { farbe: string; aktionen: { id: string; name: string; icon: string }[]; reden: Line[][]; boot: Line[]; bootWartet: string; bootLos: string[]; bootAnSteg: Line[][]; bootEnde: string; witze: Line[][] }
+  }
+  /** Kleinigkeiten in den Vierteln: an einer Kulisse (`an` = kind) etwas tun */
+  viertel: Record<string, { an: string; tun: string; akt: SceneAct | 'werfen' | 'halten' | 'schuetteln' | 'ziehen' | 'freude'; saetze: string[] }[]>
   /** Schlauchboot und Segelboot am Steg */
   boote: { einsteigen: string; aussteigen: string; steg: string; zurueck: string; ufer: string; boje: string; los: string[]; namen: Record<'schlauchboot' | 'segelboot', string> }
   motorrad: { zurueck: string; aufsteigen: string; absteigen: string; hupen: string; los: string[]; hupe: string[] }

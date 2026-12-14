@@ -853,4 +853,93 @@ function Rettung() {
   )
 }
 
-export const ARON_GAMES: Record<AronGameKind, () => ReactNode> = { torwurf: Torwurf, slalom: Slalom, sup: Sup, tacho: Tacho, grillen: Grillen, kanu: Kanu, fahrschule: Fahrschule, cockpit: Cockpit, wellen: Wellen, regatta: Regatta, rettung: Rettung }
+// ---------------------------------------------------------------- Hausaufgaben mit Mama (Rechnen)
+
+const TASKS_N = 6
+type Task = { text: string; answer: number; options: number[] }
+function makeTask(i: number): Task {
+  const r = (n: number) => Math.floor(Math.random() * n)
+  let a: number, b: number, answer: number, text: string
+  const kind = i % 3
+  if (kind === 0) {
+    a = 10 + r(60)
+    b = 1 + r(30)
+    answer = a + b
+    text = `${a} + ${b}`
+  } else if (kind === 1) {
+    a = 20 + r(70)
+    b = 1 + r(Math.min(19, a - 1))
+    answer = a - b
+    text = `${a} − ${b}`
+  } else {
+    a = 2 + r(9)
+    b = 2 + r(9)
+    answer = a * b
+    text = `${a} · ${b}`
+  }
+  const set = new Set([answer])
+  while (set.size < 3) {
+    const d = answer + (r(2) ? 1 : -1) * (1 + r(kind === 2 ? 4 : 3)) * (kind === 2 ? (r(2) ? a : 1) : 1)
+    if (d > 0 && d !== answer) set.add(d)
+  }
+  return { text, answer, options: [...set].sort(() => Math.random() - 0.5) }
+}
+
+/** Sechs Rechenaufgaben, drei Antworten zur Auswahl; Mama nickt bei jeder richtigen */
+function Rechnen() {
+  const [tasks] = useState(() => Array.from({ length: TASKS_N }, (_, i) => makeTask(i)))
+  const [i, setI] = useState(0)
+  const [ok, setOk] = useState(0)
+  const [pick, setPick] = useState<number | null>(null)
+  const done = i >= TASKS_N
+  const medal = grade(ok, 4, 6)
+  const task = tasks[Math.min(i, TASKS_N - 1)]
+  const choose = (v: number) => {
+    if (done || pick !== null) return
+    setPick(v)
+    const good = v === task.answer
+    if (good) {
+      chime([784, 1046.5], 0.06, 0.1)
+      setOk((o) => o + 1)
+    } else pop(0.6)
+    window.setTimeout(() => {
+      setPick(null)
+      setI((n) => n + 1)
+      if (i + 1 >= TASKS_N) window.setTimeout(sparkle, 300)
+    }, 650)
+  }
+  return (
+    <Shell title={title('rechnen')} hint={done ? doneHint(medal) : pick === null ? `Was kommt raus? ${ok} richtig` : pick === task.answer ? 'Richtig!' : `Hm. Es war ${task.answer}.`} done={done} onDone={() => finish([medal])}>
+      <svg viewBox="0 0 200 150" className="game-art">
+        <rect x="0" y="0" width="200" height="150" fill="#fff8e4" />
+        {Array.from({ length: 7 }, (_, k) => (
+          <line key={k} x1="0" y1={20 + k * 20} x2="200" y2={20 + k * 20} stroke="#bfe6f2" strokeWidth="1" />
+        ))}
+        <line x1="30" y1="0" x2="30" y2="150" stroke="#ff9db0" strokeWidth="1.5" />
+        {!done && (
+          <text x="110" y="82" textAnchor="middle" fontSize="34" fontWeight="800" fill="#3a2c28" fontFamily="Fredoka, sans-serif">
+            {task.text} = {pick === null ? '?' : pick}
+          </text>
+        )}
+        {pick !== null && !done && (
+          <text x="175" y="40" textAnchor="middle" fontSize="26" fill={pick === task.answer ? '#4fae5a' : '#d9534a'} fontFamily="Fredoka, sans-serif" className="drop">
+            {pick === task.answer ? '✓' : '✗'}
+          </text>
+        )}
+        {done && <MedalBadge medal={medal} />}
+      </svg>
+      <Scoreboard now={ok} max={TASKS_N} />
+      {!done && (
+        <div className="game-choices">
+          {task.options.map((v) => (
+            <button key={v} onPointerDown={() => choose(v)}>
+              <b>{v}</b>
+            </button>
+          ))}
+        </div>
+      )}
+    </Shell>
+  )
+}
+
+export const ARON_GAMES: Record<AronGameKind, () => ReactNode> = { torwurf: Torwurf, slalom: Slalom, sup: Sup, tacho: Tacho, grillen: Grillen, kanu: Kanu, fahrschule: Fahrschule, cockpit: Cockpit, wellen: Wellen, regatta: Regatta, rettung: Rettung, rechnen: Rechnen }
