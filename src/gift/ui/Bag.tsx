@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react'
 import { pop } from '../../audio/sound'
 import { albumPages, annaNear, giveToAnna, showPhotos } from '../actions'
+import { TASK_COINS, dailyTasks, taskProgress } from '../daily'
 import { eatApple } from '../extras'
 import { plantHere } from '../garden'
 import { closeCard, equip, toast } from '../inventory'
-import { photoUrl, spiel } from '../story'
+import { ARON_GAME_KINDS, MEDALS, photoUrl, spiel } from '../story'
+import { levelInfo } from '../store'
 import { useGift } from '../store'
 import { FISH, STAMPS, THINGS, TOOLS, TOOL_ORDER, thingName } from '../things'
 import { TREE_NOTES } from '../world'
 import { Icon } from './Icons'
 
-type Tab = 'tasche' | 'sammlung' | 'stempel'
+type Tab = 'tasche' | 'sammlung' | 'stempel' | 'heute' | 'pokale'
 
 /** Tasche: Werkzeuge und Gesammeltes · Sammlung: Fische und Zettel · Stempel: kleine Ziele */
 export function Bag() {
@@ -28,6 +30,8 @@ export function Bag() {
   const mailRead = useGift((s) => s.mail.read)
   const starWishes = useGift((s) => s.starWishes)
   const outside = useGift((s) => s.scene === 'island')
+  const counts = useGift((s) => s.counts)
+  const tasksState = useGift((s) => s.tasks)
   const [tab, setTab] = useState<Tab>('tasche')
   const [pick, setPick] = useState<string | null>(null)
   const [note, setNote] = useState<string | null>(null)
@@ -65,7 +69,9 @@ export function Bag() {
             [
               ['tasche', 'Tasche'],
               ['sammlung', 'Sammlung'],
-              ['stempel', `Sticker ${stamped}/${STAMPS.length}`],
+              ['stempel', `Sticker`],
+              ['heute', spiel.aufgaben.titel],
+              ['pokale', 'Pokale'],
             ] as [Tab, string][]
           ).map(([id, label]) => (
             <button
@@ -283,8 +289,78 @@ export function Bag() {
           </>
         )}
 
+        {tab === 'heute' && (
+          <div className="stamps">
+            <div className="bag-label">
+              {spiel.aufgaben.titel}
+              <span className="bag-taler">
+                +{TASK_COINS} <Icon id="taler" size={20} /> +1 <Icon id="herz" size={20} />
+              </span>
+            </div>
+            {dailyTasks().map((t) => {
+              const p = taskProgress(t, { counts, tasks: tasksState } as never)
+              const ok = p >= t.n
+              return (
+                <div key={t.id} className={`stamp task ${ok ? 'have' : ''}`}>
+                  <Icon id={t.icon} size={30} dim={!ok} />
+                  <div>
+                    <b>{t.text}</b>
+                    <i className="task-bar">
+                      <i style={{ width: `${Math.round((p / t.n) * 100)}%` }} />
+                    </i>
+                    <span>
+                      {p} von {t.n}
+                    </span>
+                  </div>
+                  {ok && <Icon id="stempel" size={26} />}
+                </div>
+              )
+            })}
+            {tasksState.done && <p className="bag-empty">{spiel.aufgaben.geschafft} {spiel.aufgaben.leer}</p>}
+          </div>
+        )}
+
+        {tab === 'pokale' && (
+          <div className="stamps">
+            <div className="bag-label">
+              {spiel.aufgaben.pokale}
+              <span className="bag-taler">
+                {hearts.length} <Icon id="herz" size={20} />
+              </span>
+            </div>
+            <div className="stamp have">
+              <Icon id="stern" size={30} />
+              <div>
+                <b>{spiel.levels[levelInfo(done.length, hearts.length).level]}</b>
+                <span>
+                  Level {levelInfo(done.length, hearts.length).level + 1} · {stamped} Sticker · {counts.muell ?? 0}× Müll · {((counts.fahrmeter ?? 0) / 1000).toFixed(1)} km Motorrad
+                </span>
+              </div>
+            </div>
+            {ARON_GAME_KINDS.map((k) => {
+              const rank = counts['med:' + k] ?? 0
+              const medal = rank ? MEDALS[rank - 1] : null
+              return (
+                <div key={k} className={`stamp ${medal ? 'have' : ''}`}>
+                  <Icon id={medal ? 'medaille:' + medal : 'medaille:bronze'} size={30} dim={!medal} />
+                  <div>
+                    <b>{spiel.spiele[k].name}</b>
+                    <span>{medal ? (medal === 'gold' ? 'Gold' : medal === 'silber' ? 'Silber' : 'Bronze') : spiel.aufgaben.ohne}</span>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        )}
+
         {tab === 'stempel' && (
           <div className="stamps">
+            <div className="bag-label">
+              Sticker
+              <span className="bag-taler">
+                {stamped} / {STAMPS.length}
+              </span>
+            </div>
             {STAMPS.map((st) => {
               const have = hearts.includes('st:' + st.id)
               return (

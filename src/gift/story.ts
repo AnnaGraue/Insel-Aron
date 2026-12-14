@@ -266,6 +266,8 @@ export const spiel = spielJson as unknown as {
   kakao: { wuensche: string[]; fertig: string[] }
   tanzen: { fertig: string[] }
   mahlen: { fertig: string[] }
+  /** Tagesaufgaben und Pokalschrank: Überschriften */
+  aufgaben: { titel: string; geschafft: string; leer: string; pokale: string; ohne: string }
   /** das Motorrad vor dem Haus */
   motorrad: { aufsteigen: string; absteigen: string; hupen: string; los: string[]; hupe: string[] }
   /** Müll auf der Wiese: Aufheben bringt eine Münze */

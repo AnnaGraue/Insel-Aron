@@ -949,6 +949,7 @@ function talkToPerson(id: string) {
   const count = (key: string, v: number) => useGift.setState({ counts: { ...useGift.getState().counts, [key]: v } })
   const says = (text: string, gefuehl?: Line['gefuehl']) => toPages([{ wer: id, text, gefuehl }])
   count('rede:' + id, n + 1)
+  bump('hallo')
 
   // erste Begegnung: Begrüßung (ist Anna in der Nähe, stellt sie vor), danach der Steckbrief
   if (n === 0) {

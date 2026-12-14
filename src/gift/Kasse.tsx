@@ -4,7 +4,9 @@ import * as THREE from 'three'
 import { toon } from '../materials/toon'
 import { HOME } from './config'
 import { ball, box, cone, fuse, lathe, place, tint, tube, type Geo } from './geo'
-import { BOARD, BOAT, COOP, CRATE, JAR, PLAN_SPOTS, eggReady } from './plans'
+import { BOARD, BOAT, COOP, CRATE, GOAL, JAR, PLAN_SPOTS, POOL, TRACK, TRAMP, eggReady } from './plans'
+import { BUILD, type Kit } from './Quarters'
+import { OAK } from './world'
 import { spiel } from './story'
 import { useGift } from './store'
 import { heightAt } from './world'
@@ -261,6 +263,69 @@ function boatGeo(): Geo[] {
 const dummy = new THREE.Object3D()
 const HENS = 3
 
+/** eine Kulisse aus Quarters.tsx als Teile holen */
+function piece(kind: string): Geo[] {
+  const k: Kit = { solid: [], glow: [] }
+  BUILD[kind]?.(k)
+  return k.solid
+}
+
+/** Trampolin: Ring auf Beinen, schwarze Matte */
+function trampGeo(): Geo[] {
+  const parts: Geo[] = [
+    tint(place(new THREE.TorusGeometry(1.3, 0.09, 6, 18), { p: [0, 0.75, 0], r: [Math.PI / 2, 0, 0] }), '#3b8fe3'),
+    tint(place(new THREE.CylinderGeometry(1.22, 1.22, 0.05, 18), { p: [0, 0.72, 0] }), '#2f2c2a'),
+  ]
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2
+    parts.push(tint(place(new THREE.CylinderGeometry(0.04, 0.05, 0.72, 6), { p: [Math.cos(a) * 1.2, 0.36, Math.sin(a) * 1.2] }), '#4a4f58'))
+  }
+  return parts
+}
+/** Baumhaus: Plattform mit Hütte oben in der Eiche, Leiter am Stamm */
+function treehouseGeo(): Geo[] {
+  const WOOD = '#b98552'
+  const y = 3.3
+  const parts: Geo[] = [
+    tint(place(box(3.0, 0.16, 2.6), { p: [0, y, 0] }), WOOD),
+    tint(place(box(2.0, 1.4, 1.8), { p: [0, y + 0.78, -0.2] }), '#d9b56a'),
+    tint(place(cone(1.7, 0.9, 4), { p: [0, y + 1.9, -0.2], r: [0, Math.PI / 4, 0] }), '#d9534a'),
+    tint(place(box(0.6, 0.8, 0.06), { p: [0, y + 0.5, 0.72] }), '#5a3d2c'),
+    tint(place(box(0.5, 0.5, 0.06), { p: [0.9, y + 0.9, 0.72] }), '#bfe6f2'),
+  ]
+  for (const x of [-1.4, 1.4]) for (const z of [-1.2, 1.2]) parts.push(tint(place(box(0.08, 0.7, 0.08), { p: [x, y + 0.42, z] }), WOOD))
+  for (const x of [-1.4, 1.4]) parts.push(tint(place(box(2.8, 0.06, 0.06), { p: [0, y + 0.78, x * 0.86] }), WOOD))
+  // Leiter
+  for (const x of [-0.25, 0.25]) parts.push(tint(place(box(0.06, y, 0.06), { p: [x, y / 2, 1.5], r: [0.2, 0, 0] }), WOOD))
+  for (let i = 1; i < 8; i++) parts.push(tint(place(box(0.5, 0.05, 0.05), { p: [0, i * 0.42, 1.5 + (y / 2 - i * 0.42) * 0.2] }), WOOD))
+  return parts
+}
+/** Pool: blaue Fläche mit hellem Rand und einer Leiter */
+function poolGeo(): Geo[] {
+  return [
+    tint(place(new THREE.CylinderGeometry(2.4, 2.4, 0.3, 20), { p: [0, 0.15, 0], s: [1, 1, 0.75] }), '#f4f1ea'),
+    tint(place(new THREE.CylinderGeometry(2.1, 2.1, 0.06, 20), { p: [0, 0.3, 0], s: [1, 1, 0.75] }), '#59b7ee'),
+    tint(place(box(0.05, 0.9, 0.05), { p: [2.0, 0.6, 0.3] }), '#c9ced6'),
+    tint(place(box(0.05, 0.9, 0.05), { p: [2.0, 0.6, -0.3] }), '#c9ced6'),
+    tint(place(box(0.05, 0.05, 0.6), { p: [2.0, 0.95, 0] }), '#c9ced6'),
+    tint(place(ball(0.3, 8, 6), { p: [-0.8, 0.4, 0.4] }), '#ffd23f'),
+  ]
+}
+/** Rennbahn: Startbogen mit Flagge und Pylonen drumherum */
+function trackGeo(): Geo[] {
+  const parts: Geo[] = [
+    tint(place(box(0.14, 2.6, 0.14), { p: [-1.6, 1.3, 0] }), '#d9534a'),
+    tint(place(box(0.14, 2.6, 0.14), { p: [1.6, 1.3, 0] }), '#d9534a'),
+    tint(place(box(3.5, 0.5, 0.12), { p: [0, 2.5, 0] }), '#fff8e4'),
+  ]
+  for (let i = 0; i < 7; i++) parts.push(tint(place(box(0.5, 0.42, 0.13), { p: [-1.5 + i * 0.5, 2.5, 0.01] }), i % 2 ? '#2f2c2a' : '#fff8e4'))
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2
+    parts.push(tint(place(cone(0.22, 0.5, 8), { p: [Math.cos(a) * 5.5, 0.25, Math.sin(a) * 3.6 + 3.6] }), i % 2 ? '#ff8a3d' : '#fff8e4'))
+  }
+  return parts
+}
+
 /** vor dem Haus die Tauschkiste; dazu Hühner und Segelboot, wenn die Pläne erfüllt sind */
 export function IslandPlans() {
   const plans = useGift((s) => s.plans)
@@ -272,8 +337,13 @@ export function IslandPlans() {
   const geo = useMemo(() => {
     const parts = at(crateGeo(), CRATE.x, CRATE.z, -0.35, heightAt(CRATE.x, CRATE.z))
     if (hasHens) parts.push(...at(coopGeo(), COOP.x, COOP.z, COOP.rot, heightAt(COOP.x, COOP.z)))
+    if (plans.includes('tor')) parts.push(...at(piece('tor'), GOAL.x, GOAL.z, GOAL.rot, heightAt(GOAL.x, GOAL.z)))
+    if (plans.includes('trampolin')) parts.push(...at(trampGeo(), TRAMP.x, TRAMP.z, 0, heightAt(TRAMP.x, TRAMP.z)))
+    if (plans.includes('baumhaus')) parts.push(...at(treehouseGeo(), OAK.x, OAK.z, OAK.rot, heightAt(OAK.x, OAK.z)))
+    if (plans.includes('pool')) parts.push(...at(poolGeo(), POOL.x, POOL.z, 0.3, heightAt(POOL.x, POOL.z)))
+    if (plans.includes('rennbahn')) parts.push(...at(trackGeo(), TRACK.x, TRACK.z, TRACK.rot, heightAt(TRACK.x, TRACK.z)))
     return fuse(parts)
-  }, [hasHens])
+  }, [hasHens, plans])
   const hen = useMemo(() => henGeo(), [])
   const sail = useMemo(() => fuse(boatGeo()), [])
   const eggGeo = useMemo(() => fuse([-0.08, 0.08].map((x, i) => tint(place(ball(0.075, 8, 6), { p: [x, 0.16, i * 0.05], s: [1, 1.25, 1] }), '#fff3df'))), [])

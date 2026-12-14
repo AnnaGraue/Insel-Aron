@@ -1734,5 +1734,12 @@
       "Mmh, saftig!",
       "Ein Apfel macht stark."
     ]
+  },
+  "aufgaben": {
+    "titel": "Heute",
+    "geschafft": "Alle Aufgaben geschafft!",
+    "leer": "Morgen gibt es neue Aufgaben.",
+    "pokale": "Pokalschrank",
+    "ohne": "Noch keine Medaille. Spiel es mal!"
   }
 }

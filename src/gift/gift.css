@@ -3461,3 +3461,26 @@ button.level .emblem {
   80% { opacity: 1; }
   100% { transform: translate(0, 37vw) rotate(166deg); opacity: 0; }
 }
+
+/* Tagesaufgaben: Fortschrittsbalken */
+.stamp.task .task-bar {
+  display: block;
+  height: 7px;
+  margin: 4px 0 2px;
+  border-radius: 999px;
+  background: rgba(107, 84, 52, 0.15);
+  overflow: hidden;
+}
+
+.stamp.task .task-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gold);
+  transition: width 0.4s;
+}
+
+.bag-tab {
+  font-size: 14px;
+  padding-inline: 2px;
+}

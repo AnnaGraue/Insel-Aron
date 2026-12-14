@@ -6,7 +6,7 @@ import { coins, fanfare } from './sounds'
 import { spiel, type Plan } from './story'
 import { busy, duoAt, levelInfo, useGift } from './store'
 import { THINGS } from './things'
-import { homeExtra, islandColliders, type Vec } from './world'
+import { OAK, homeExtra, islandColliders, type Vec } from './world'
 
 /**
  * Reisekasse, Tauschkiste und das Brett „Pläne für uns“.
@@ -27,6 +27,11 @@ export const CRATE: Vec = { x: 5.1, z: 6.5 }
 export const COOP: Vec & { rot: number } = { x: -6.2, z: 5.6, rot: 0.5 }
 /** Segelboot am Steg */
 export const BOAT: Vec = { x: -3.5, z: G.radius + G.dockLen - 2.8 }
+/** Fußballtor links vom Haus, Trampolin rechts, Pool hinter dem Haus, Rennbahn-Bogen auf der Wiese */
+export const GOAL: Vec & { rot: number } = { x: -8.6, z: 1.4, rot: Math.PI / 2 }
+export const TRAMP: Vec = { x: 8.2, z: 0.2 }
+export const POOL: Vec = { x: -3.2, z: -7.6 }
+export const TRACK: Vec & { rot: number } = { x: 13.5, z: 7.5, rot: -0.8 }
 
 interface Spot extends Vec {
   home: boolean
@@ -45,7 +50,15 @@ export const PLAN_SPOTS: Record<string, Spot> = {
   zuerich: { home: true, x: HOME.x + 6.95, z: HOME.z + 0.7, r: 0.55, h: 1.0, stand: { x: HOME.x + 5.95, z: HOME.z + 1.15 } },
   huehner: { home: false, x: COOP.x, z: COOP.z, r: 1.1, h: 1.6, stand: { x: COOP.x + 1.5, z: COOP.z + 1.3 } },
   segelboot: { home: false, x: BOAT.x, z: BOAT.z, r: 1.3, h: 2.5, stand: { x: -0.9, z: BOAT.z } },
+  // Arons Werkstatt: Tor, Trampolin, Baumhaus in der Eiche, Pool, Rennbahn
+  tor: { home: false, x: GOAL.x, z: GOAL.z, r: 1.6, h: 1.4, stand: { x: GOAL.x + 2.6, z: GOAL.z + 0.4 } },
+  trampolin: { home: false, x: TRAMP.x, z: TRAMP.z, r: 1.5, h: 1.0, stand: { x: TRAMP.x - 1.9, z: TRAMP.z + 0.6 } },
+  baumhaus: { home: false, x: OAK.x, z: OAK.z, r: 1.4, h: 4.2, stand: { x: OAK.x + Math.sin(OAK.rot) * 2.6, z: OAK.z + Math.cos(OAK.rot) * 2.6 } },
+  pool: { home: false, x: POOL.x, z: POOL.z, r: 2.4, h: 0.6, stand: { x: POOL.x + 2.9, z: POOL.z + 0.3 } },
+  rennbahn: { home: false, x: TRACK.x, z: TRACK.z, r: 0.5, h: 2.6, stand: { x: TRACK.x + 1.4, z: TRACK.z } },
 }
+/** Hindernisse der Werkstatt-Bauten draußen (nur, wenn gebaut) */
+const planBlocks = new Map<string, { x: number; z: number; r: number }>()
 
 const crateBlock = { x: CRATE.x, z: CRATE.z, r: 0.6 }
 const coopBlock = { x: COOP.x, z: COOP.z, r: 1.15 }
@@ -63,6 +76,19 @@ export function syncPlanColliders() {
   const i = islandColliders.indexOf(coopBlock)
   if (s.plans.includes('huehner') && i < 0) islandColliders.push(coopBlock)
   if (!s.plans.includes('huehner') && i >= 0) islandColliders.splice(i, 1)
+  for (const id of ['tor', 'trampolin', 'pool', 'rennbahn']) {
+    const sp = PLAN_SPOTS[id]
+    const had = planBlocks.get(id)
+    if (s.plans.includes(id) && !had) {
+      const b = { x: sp.x, z: sp.z, r: sp.r }
+      planBlocks.set(id, b)
+      islandColliders.push(b)
+    } else if (!s.plans.includes(id) && had) {
+      planBlocks.delete(id)
+      const j = islandColliders.indexOf(had)
+      if (j >= 0) islandColliders.splice(j, 1)
+    }
+  }
 }
 
 syncPlanColliders()
@@ -166,7 +192,9 @@ export function usePlan(id: string, say: (text: string) => void) {
     }, 520)
     return
   }
-  startAct(id === 'balkon' ? 'giessen' : 'freude', 1300, sp)
+  if (id === 'trampolin') for (let i = 0; i < 3; i++) window.setTimeout(() => runtime.fx.push({ kind: 'funkeln', x: sp.x, y: 1.2 + i * 0.4, z: sp.z, n: 3 }), 300 + i * 350)
+  if (id === 'pool') runtime.fx.push({ kind: 'spritzer', x: sp.x, y: 0.3, z: sp.z, n: 14 })
+  startAct(id === 'balkon' ? 'giessen' : id === 'trampolin' ? 'kopfstand' : 'freude', 1300, sp)
   if (id === 'musikzimmer') chime([392, 493.88, 587.33, 783.99], 0.16, 0.09, 'triangle')
   window.setTimeout(() => say(lineOf(plan)), 700)
 }

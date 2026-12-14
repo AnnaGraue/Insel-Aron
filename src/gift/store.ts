@@ -76,6 +76,8 @@ interface GiftState {
   daily: { date: string; idx: number }
   /** Annas Tageswunsch: id = offener Wunsch, n = heute schon erfüllt, next = frühestens dann der nächste, told = sie hat ihn schon gesagt */
   tw: { date: string; id: string; n: number; next: number; told: boolean; last: string }
+  /** Tagesaufgaben: drei Kennungen, Zählerstand beim Anlegen, alle geschafft? */
+  tasks: { date: string; ids: string[]; base: Record<string, number>; done: boolean }
   /** Liebesbriefe: read = schon gelesen, wait = liegt im Briefkasten (-1 = keiner), next = frühestens dann kommt der nächste */
   mail: { read: number[]; wait: number; next: number }
   /** Gutschein-Truhe: spot = wo sie steht (-1 = keine), next = frühestens dann die nächste, got = gefundene Gutscheine */
@@ -192,6 +194,7 @@ export const useGift = create<GiftState>()(
       chest: { spot: -1, next: 0, got: [], told: false },
       daily: { date: '', idx: -1 },
       tw: { date: '', id: '', n: 0, next: 0, told: false, last: '' },
+      tasks: { date: '', ids: [], base: {}, done: false },
       tools: [],
       tool: null,
       bag: {},
@@ -269,7 +272,7 @@ export const useGift = create<GiftState>()(
       markHint: (id) => {
         if (!get().hints.includes(id)) set({ hints: [...get().hints, id] })
       },
-      reset: () => set({ stage: 'intro', tour: 0, done: [], hearts: [], hints: [], daily: { date: '', idx: -1 }, tw: { date: '', id: '', n: 0, next: 0, told: false, last: '' }, mail: { read: [], wait: -1, next: 0 }, chest: { spot: -1, next: 0, got: [], told: false }, starWishes: [], tools: [], tool: null, bag: {}, beds: [], plots: {}, shaken: {}, shells: { date: '', taken: [] }, fish: {}, notes: [], counts: {}, taler: 0, plans: [], weeds: { t: 0, on: [] }, wild: [] }),
+      reset: () => set({ stage: 'intro', tour: 0, done: [], hearts: [], hints: [], daily: { date: '', idx: -1 }, tw: { date: '', id: '', n: 0, next: 0, told: false, last: '' }, tasks: { date: '', ids: [], base: {}, done: false }, mail: { read: [], wait: -1, next: 0 }, chest: { spot: -1, next: 0, got: [], told: false }, starWishes: [], tools: [], tool: null, bag: {}, beds: [], plots: {}, shaken: {}, shells: { date: '', taken: [] }, fish: {}, notes: [], counts: {}, taler: 0, plans: [], weeds: { t: 0, on: [] }, wild: [] }),
     }),
     {
       name: 'arons-insel',
@@ -284,6 +287,7 @@ export const useGift = create<GiftState>()(
         hints: s.hints,
         daily: s.daily,
         tw: s.tw,
+        tasks: s.tasks,
         mail: s.mail,
         chest: s.chest,
         starWishes: s.starWishes,
