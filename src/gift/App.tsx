@@ -2,6 +2,7 @@ import { Scene } from './Scene'
 import { Bag, CardPop, Toasts } from './ui/Bag'
 import { ProfileCard } from './ui/Friends'
 import { PlansSheet, TradeSheet } from './ui/Plans'
+import { BastelSheet } from './ui/Bastel'
 import { DialogBubble } from './ui/Dialog'
 import { Director, Hud } from './ui/Hud'
 import { GamePop } from './ui/Games'
@@ -32,6 +33,7 @@ export function App() {
       <MissionSheet />
       <JourneySheet />
       <PlansSheet />
+      <BastelSheet />
       <TradeSheet />
       <TogetherSheet />
       <StarStreak />

@@ -1,8 +1,8 @@
 import { chime, pop } from '../audio/sound'
-import { addItem, bump, startAct, toast, today } from './inventory'
+import { addItem, bump, showCard, startAct, toast, today } from './inventory'
 import { earn, hasPlan } from './plans'
 import { runtime } from './runtime'
-import { thud } from './sounds'
+import { fanfare, thud } from './sounds'
 import { spiel } from './story'
 import { useGift } from './store'
 import { coastR, heightAt, islandColliders, pieces, polar, type Piece, type Vec, isWater } from './world'
@@ -28,31 +28,46 @@ export const BIKE_HOME = { x: 2.7, z: 5.4, yaw: 2.5 }
 /** Farbe je Werkstatt-Plan: Blau, Rot oder Gold */
 export const bikeColor = (plans: string[]) => (plans.includes('goldlack') ? '#ffd23f' : plans.includes('lack') ? '#d9534a' : '#3b8fe3')
 
-/** so schnell fährt es (mit Turbo noch schneller) */
-export const rideSpeed = () => (hasPlan('turbo') ? 13.5 : 10.5)
+export type VehicleId = 'motorrad' | 'roller' | 'schnee'
+/** wo die Fahrzeuge zu Hause stehen: vor der Haustür und vor der Garage */
+export const VEHICLE_HOME: Record<VehicleId, { x: number; z: number; yaw: number }> = { motorrad: BIKE_HOME, roller: { x: 5.6, z: 5.6, yaw: 2.3 }, schnee: { x: 8.4, z: 5.2, yaw: 2.4 } }
+/** die gebastelten Fahrzeuge gibt es erst, wenn Papa und Aron sie gebaut haben */
+export const VEHICLES: VehicleId[] = ['motorrad', 'roller', 'schnee']
+export const hasVehicle = (id: VehicleId, s = useGift.getState()) => id === 'motorrad' || s.plans.includes(id)
+export const parkedAt = (id: VehicleId) => (id === 'motorrad' ? runtime.bike : runtime.parked[id])
+const setParked = (id: VehicleId, at: { x: number; z: number; yaw: number }) => {
+  if (id === 'motorrad') runtime.bike = at
+  else runtime.parked[id] = at
+}
+/** so schnell fährt es (Motorrad mit Turbo noch schneller, die Schneemaschine gemütlich) */
+export const rideSpeed = () => (runtime.vehicle === 'roller' ? 9 : runtime.vehicle === 'schnee' ? 6.5 : hasPlan('turbo') ? 13.5 : 10.5)
 
-export function mount() {
-  if (runtime.riding || runtime.swimming || runtime.act) return
-  const b = runtime.bike
+export function mount(id: VehicleId = 'motorrad') {
+  if (runtime.riding || runtime.swimming || runtime.act || !hasVehicle(id)) return
+  const b = parkedAt(id)
+  runtime.vehicle = id
   runtime.player.set(b.x, heightAt(b.x, b.z), b.z)
   runtime.playerYaw = b.yaw
   runtime.riding = true
   runtime.target = null
   runtime.pending = null
-  thud(0.9)
-  chime([196, 262], 0.08, 0.12, 'sawtooth')
-  toast(nextLine('motorrad', spiel.motorrad.los), 'motorrad')
+  thud(id === 'schnee' ? 0.6 : 0.9)
+  chime(id === 'roller' ? [330, 440] : [196, 262], 0.08, 0.12, id === 'roller' ? 'triangle' : 'sawtooth')
+  const pr = spiel.bastel.projekte.find((p) => p.id === id)
+  toast(pr?.saetze?.length ? nextLine('fahr:' + id, pr.saetze) : nextLine('motorrad', spiel.motorrad.los), id === 'motorrad' ? 'motorrad' : 'teil')
   bump('aufsteigen')
+  if (id !== 'motorrad') bump('fahr:' + id)
 }
 
-/** absteigen: das Motorrad bleibt stehen, er stellt sich daneben */
+/** absteigen: das Fahrzeug bleibt stehen, er stellt sich daneben */
 export function dismount(quiet = false) {
   if (!runtime.riding) return
   const p = runtime.player
-  runtime.bike = { x: p.x, z: p.z, yaw: runtime.playerYaw }
+  const id = runtime.vehicle
+  setParked(id, { x: p.x, z: p.z, yaw: runtime.playerYaw })
   // im Wasser bleibt es nie stehen: dann steht es wieder vor dem Haus
   if (isWater(p.x, p.z)) {
-    runtime.bike = { ...BIKE_HOME }
+    setParked(id, { ...VEHICLE_HOME[id] })
     toast(spiel.motorrad.zurueck, 'motorrad')
   }
   runtime.riding = false
@@ -140,6 +155,77 @@ export function pickTrash(id: string) {
     toast(`${nextLine('muell', spiel.muell.danke)} +${spiel.muell.muenze} Münze`, 'muell')
     if (trashLeft().length === 0) window.setTimeout(() => toast(spiel.muell.voll, 'stern'), 1400)
   }, 420)
+}
+
+// ---------------------------------------------------------------- Teile für Papas Werkstatt
+
+export interface Part extends Vec {
+  id: string
+  kind: 'schraube' | 'zahnrad' | 'brett' | 'feder' | 'rad'
+  rot: number
+}
+const PART_KINDS: Part['kind'][] = ['schraube', 'zahnrad', 'brett', 'feder', 'rad']
+
+/** Plätze für Teile: ein bisschen weiter weg vom Haus als der Müll, damit er die Insel absucht */
+const PART_SPOTS: Part[] = (() => {
+  const out: Part[] = []
+  for (let i = 0; i < 120 && out.length < 40; i++) {
+    const phi = hash01('tphi' + i) * Math.PI * 2
+    const r = 11 + hash01('tr' + i) * Math.max(4, coastR(phi) - 16)
+    const p = polar(phi, r)
+    if (Math.hypot(p.x, p.z) < 9) continue
+    if (islandColliders.some((c) => Math.hypot(c.x - p.x, c.z - p.z) < c.r + 1.0)) continue
+    if (Math.abs(p.x) < 2.2 && p.z > 0) continue
+    if (TRASH_SPOTS.some((t) => Math.hypot(t.x - p.x, t.z - p.z) < 1.6)) continue
+    out.push({ id: 't' + i, x: p.x, z: p.z, kind: PART_KINDS[i % PART_KINDS.length], rot: hash01('trot' + i) * Math.PI * 2 })
+  }
+  return out
+})()
+
+const PARTS_PER_DAY = 6
+let partCache: { date: string; list: Part[] } = { date: '', list: [] }
+
+/** Welche Teile heute herumliegen: jeden Tag andere Stellen */
+export function partsToday(): Part[] {
+  const date = today()
+  if (partCache.date === date) return partCache.list
+  const list = [...PART_SPOTS].sort((a, b) => hash01(date + a.id) - hash01(date + b.id)).slice(0, PARTS_PER_DAY)
+  partCache = { date, list }
+  return list
+}
+
+export function partsLeft(): Part[] {
+  const s = useGift.getState()
+  const taken = s.shells.date === today() ? s.shells.taken : []
+  return partsToday().filter((t) => !taken.includes(t.id))
+}
+
+export function pickPart(id: string) {
+  const t = partsLeft().find((x) => x.id === id)
+  if (!t || runtime.act) return
+  startAct('pfluecken', 650, t)
+  window.setTimeout(() => {
+    const s = useGift.getState()
+    const taken = s.shells.date === today() ? s.shells.taken : []
+    if (taken.includes(id)) return
+    useGift.setState({ shells: { date: today(), taken: [...taken, id] } })
+    runtime.fx.push({ kind: 'funkeln', x: t.x, y: 0.4, z: t.z, n: 6 })
+    pop(1.5)
+    addItem('teil', 1, true)
+    bump('teil')
+    toast(`${nextLine('teil', spiel.bastel.teil.danke)} +1 ${spiel.bastel.teil.name}`, 'teil')
+  }, 420)
+}
+
+/** Mit Papa ein Projekt bauen: Teile weg, Projekt da (steht dann wie ein Plan im Spielstand) */
+export function buildProject(id: string) {
+  const s = useGift.getState()
+  const pr = spiel.bastel.projekte.find((p) => p.id === id)
+  if (!pr || s.plans.includes(id) || (s.bag.teil ?? 0) < pr.teile) return
+  useGift.setState({ bag: { ...s.bag, teil: (s.bag.teil ?? 0) - pr.teile }, plans: [...s.plans, id], hearts: [...s.hearts, 'pl:' + id], heartBump: s.heartBump + 1, bastelOpen: false })
+  fanfare()
+  bump('gebaut')
+  showCard({ icon: 'plan:' + id, kicker: spiel.bastel.name, title: pr.name, text: pr.fertig })
 }
 
 // ---------------------------------------------------------------- Bänke

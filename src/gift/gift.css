@@ -3492,3 +3492,11 @@ button.level .emblem {
   font-size: 14px;
   padding-inline: 2px;
 }
+
+/* Papas Werkstatt: Bastelliste */
+.bastel-sheet .nameplate {
+  background: #ff9a1f;
+}
+.bastel-sheet .plan-bar span {
+  background: #ff9a1f;
+}

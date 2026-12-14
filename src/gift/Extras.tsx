@@ -2,7 +2,8 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { toon } from '../materials/toon'
-import { EXTRA_BENCHES, bikeColor, trashLeft } from './extras'
+import { EXTRA_BENCHES, bikeColor, parkedAt, partsLeft, trashLeft, type VehicleId } from './extras'
+import { hasPlan } from './plans'
 import { fuse, place, tint, type Geo } from './geo'
 import { runtime } from './runtime'
 import { useGift } from './store'
@@ -59,49 +60,243 @@ function wheelGeo() {
   ])
 }
 
-/** Das Motorrad: steht geparkt herum oder fährt unter ihm; die Räder drehen sich mit */
-export function Motorrad() {
+// ---------------------------------------------------------------- Roller Leonardo (neongrün)
+
+const NEON = '#39ff14'
+function rollerFrameGeo() {
+  return fuse([
+    // Trittbrett
+    B(0.3, 0.06, 1.0, '#2f2c2a', [0, 0.2, -0.1]),
+    // Lenkstange und Lenker
+    C(0.035, 0.035, 1.05, '#c9ced6', [0, 0.68, 0.5], 6, [0.22, 0, 0]),
+    C(0.03, 0.03, 0.6, IRON, [0, 1.16, 0.4], 6, [0, 0, Math.PI / 2]),
+    B(0.1, 0.06, 0.06, '#2f2c2a', [-0.3, 1.16, 0.4]),
+    B(0.1, 0.06, 0.06, '#2f2c2a', [0.3, 1.16, 0.4]),
+    // Klingel und Rücklicht
+    S(0.04, '#ffd23f', [0.14, 1.2, 0.42]),
+    B(0.1, 0.05, 0.03, '#ff4f6d', [0, 0.3, -0.62]),
+  ])
+}
+function rollerPaintGeo() {
+  return fuse([
+    B(0.28, 0.04, 0.95, '#fff', [0, 0.24, -0.1]),
+    tint(place(new THREE.TorusGeometry(0.2, 0.04, 5, 10, Math.PI), { p: [0, 0.26, 0.5], r: [0, Math.PI / 2, 0] }), '#fff'),
+    tint(place(new THREE.TorusGeometry(0.2, 0.04, 5, 10, Math.PI), { p: [0, 0.26, -0.62], r: [0, Math.PI / 2, 0] }), '#fff'),
+    // Sattel
+    B(0.26, 0.08, 0.36, '#fff', [0, 0.78, -0.3]),
+    C(0.03, 0.03, 0.5, '#fff', [0, 0.5, -0.3], 6),
+  ])
+}
+function rollerWheelGeo() {
+  return fuse([tint(place(new THREE.TorusGeometry(0.15, 0.05, 7, 14), { r: [0, Math.PI / 2, 0] }), '#2f2c2a'), C(0.11, 0.11, 0.05, '#c9ced6', [0, 0, 0], 12, [0, 0, Math.PI / 2])])
+}
+
+// ---------------------------------------------------------------- Schneeschiebemaschine
+
+function snowFrameGeo() {
+  return fuse([
+    // Wanne und Motorhaube
+    B(0.9, 0.4, 1.3, IRON, [0, 0.5, 0]),
+    B(0.8, 0.3, 0.6, '#2f2c2a', [0, 0.85, 0.3]),
+    // Sitz und Lenkrad
+    B(0.5, 0.1, 0.5, '#2f2c2a', [0, 0.74, -0.35]),
+    B(0.5, 0.4, 0.08, '#2f2c2a', [0, 0.98, -0.6]),
+    C(0.16, 0.16, 0.04, IRON, [0, 1.08, 0.05], 12, [0.9, 0, 0]),
+    C(0.025, 0.025, 0.3, '#c9ced6', [0, 0.95, 0.12], 6, [0.9, 0, 0]),
+    // Auspuff und Rundumleuchte
+    C(0.04, 0.04, 0.5, '#c9ced6', [0.35, 1.1, 0.2], 8),
+    C(0.07, 0.07, 0.12, '#ff9a1f', [-0.3, 1.1, 0.25], 10),
+    // Arme zur Schaufel
+    B(0.06, 0.06, 0.7, IRON, [-0.38, 0.35, 0.95]),
+    B(0.06, 0.06, 0.7, IRON, [0.38, 0.35, 0.95]),
+  ])
+}
+function snowPaintGeo() {
+  return fuse([
+    B(0.96, 0.08, 1.36, '#fff', [0, 0.72, 0]),
+    // die große Schaufel vorn, leicht gewölbt gedacht: zwei Platten
+    B(1.5, 0.5, 0.08, '#fff', [0, 0.3, 1.3], [-0.35, 0, 0]),
+    B(1.5, 0.16, 0.1, '#fff', [0, 0.1, 1.38]),
+    B(0.1, 0.5, 0.4, '#fff', [-0.74, 0.3, 1.15]),
+    B(0.1, 0.5, 0.4, '#fff', [0.74, 0.3, 1.15]),
+  ])
+}
+function snowWheelGeo() {
+  return fuse([tint(place(new THREE.TorusGeometry(0.22, 0.1, 7, 12), { r: [0, Math.PI / 2, 0] }), '#2f2c2a'), C(0.14, 0.14, 0.12, '#ffd23f', [0, 0, 0], 10, [0, 0, Math.PI / 2])])
+}
+
+const VEHICLE_GEO: Record<VehicleId, { frame: () => Geo; paint: () => Geo; wheel: () => Geo; wheels: [number, number, number][]; color: (plans: string[]) => string; lean: number; puff: number; puffColor: number }> = {
+  motorrad: { frame: frameGeo, paint: paintGeo, wheel: wheelGeo, wheels: [[0, 0.33, 0.7], [0, 0.33, -0.62]], color: bikeColor, lean: 0.22, puff: 0.16, puffColor: 0xe8dcc0 },
+  roller: { frame: rollerFrameGeo, paint: rollerPaintGeo, wheel: rollerWheelGeo, wheels: [[0, 0.2, 0.5], [0, 0.2, -0.62]], color: () => NEON, lean: 0.18, puff: 0.3, puffColor: 0xe8dcc0 },
+  schnee: { frame: snowFrameGeo, paint: snowPaintGeo, wheel: snowWheelGeo, wheels: [[-0.5, 0.32, 0.45], [0.5, 0.32, 0.45], [-0.5, 0.32, -0.45], [0.5, 0.32, -0.45]], color: () => '#ff9a1f', lean: 0, puff: 0.07, puffColor: 0xffffff },
+}
+
+/** Ein Fahrzeug: steht geparkt herum oder fährt unter ihm; die Räder drehen sich mit */
+export function Vehicle({ kind }: { kind: VehicleId }) {
   const plans = useGift((s) => s.plans)
+  const spec = VEHICLE_GEO[kind]
   const group = useRef<THREE.Group>(null)
-  const front = useRef<THREE.Mesh>(null)
-  const back = useRef<THREE.Mesh>(null)
-  const frame = useMemo(frameGeo, [])
-  const paint = useMemo(paintGeo, [])
-  const wheel = useMemo(wheelGeo, [])
-  const paintMat = useMemo(() => toon(bikeColor(plans)), [plans])
+  const wheelRefs = useRef<(THREE.Mesh | null)[]>([])
+  const frame = useMemo(spec.frame, [spec])
+  const paint = useMemo(spec.paint, [spec])
+  const wheel = useMemo(spec.wheel, [spec])
+  const paintMat = useMemo(() => toon(spec.color(plans)), [plans, spec])
   const st = useRef({ lean: 0, spin: 0, puff: 0 })
   useFrame((_, dt) => {
     const g = group.current
     if (!g) return
     const s = st.current
-    if (runtime.riding) {
+    if (runtime.riding && runtime.vehicle === kind) {
       const p = runtime.player
       g.position.set(p.x, p.y, p.z)
-      const lean = -runtime.joy.x * Math.min(1, runtime.speed / 6) * 0.35
+      const lean = -runtime.joy.x * Math.min(1, runtime.speed / 6) * (spec.lean > 0 ? 0.35 : 0.08)
       s.lean = THREE.MathUtils.damp(s.lean, lean, 6, dt)
       g.rotation.set(0, runtime.playerYaw, s.lean, 'YXZ')
       s.spin += (runtime.speed / 0.26) * dt
-      // kleine Staubwölkchen bei Fahrt
+      // kleine Wölkchen bei Fahrt: Staub, bei der Schneemaschine fliegt Schnee von der Schaufel
       s.puff += dt
-      if (runtime.speed > 3 && s.puff > 0.16) {
+      if (runtime.speed > 3 && s.puff > spec.puff) {
         s.puff = 0
-        runtime.fx.push({ kind: 'erde', x: p.x - Math.sin(runtime.playerYaw) * 0.7, y: 0.1, z: p.z - Math.cos(runtime.playerYaw) * 0.7, n: 1, color: 0xe8dcc0 })
+        const ahead = kind === 'schnee' ? 1.4 : -0.7
+        const side = kind === 'schnee' ? (Math.random() - 0.5) * 1.6 : 0
+        runtime.fx.push({ kind: 'erde', x: p.x + Math.sin(runtime.playerYaw) * ahead + Math.cos(runtime.playerYaw) * side, y: kind === 'schnee' ? 0.5 : 0.1, z: p.z + Math.cos(runtime.playerYaw) * ahead - Math.sin(runtime.playerYaw) * side, n: kind === 'schnee' ? 2 : 1, color: spec.puffColor })
       }
     } else {
-      const b = runtime.bike
+      const b = parkedAt(kind)
       g.position.set(b.x, heightAt(b.x, b.z), b.z)
-      s.lean = THREE.MathUtils.damp(s.lean, 0.22, 6, dt)
+      s.lean = THREE.MathUtils.damp(s.lean, spec.lean, 6, dt)
       g.rotation.set(0, b.yaw, s.lean, 'YXZ')
     }
-    if (front.current) front.current.rotation.x = s.spin
-    if (back.current) back.current.rotation.x = s.spin
+    for (const w of wheelRefs.current) if (w) w.rotation.x = s.spin
   })
   return (
     <group ref={group}>
       <mesh geometry={frame} material={solid()} castShadow />
       <mesh geometry={paint} material={paintMat} castShadow />
-      <mesh ref={front} geometry={wheel} material={solid()} position={[0, 0.33, 0.7]} castShadow />
-      <mesh ref={back} geometry={wheel} material={solid()} position={[0, 0.33, -0.62]} castShadow />
+      {spec.wheels.map((p, i) => (
+        <mesh key={i} ref={(m) => void (wheelRefs.current[i] = m)} geometry={wheel} material={solid()} position={p} castShadow />
+      ))}
+    </group>
+  )
+}
+
+/** Das Motorrad und, wenn gebastelt, Roller Leonardo und die Schneeschiebemaschine */
+export function Vehicles() {
+  const plans = useGift((s) => s.plans)
+  return (
+    <>
+      <Vehicle kind="motorrad" />
+      {plans.includes('roller') && <Vehicle kind="roller" />}
+      {plans.includes('schnee') && <Vehicle kind="schnee" />}
+    </>
+  )
+}
+
+// ---------------------------------------------------------------- Teile für die Werkstatt
+
+const PART_GEO: Record<string, () => Geo[]> = {
+  schraube: () => [C(0.05, 0.05, 0.34, '#c9ced6', [0, 0.05, 0], 6, [0, 0, Math.PI / 2]), C(0.09, 0.09, 0.06, '#c9ced6', [0.2, 0.05, 0], 6, [0, 0, Math.PI / 2])],
+  zahnrad: () => [C(0.17, 0.17, 0.05, '#8f959e', [0, 0.03, 0], 8), C(0.06, 0.06, 0.07, '#5a5f68', [0, 0.03, 0], 8), ...[0, 1, 2, 3, 4, 5].map((i) => B(0.08, 0.05, 0.08, '#8f959e', [Math.cos((i / 6) * Math.PI * 2) * 0.19, 0.03, Math.sin((i / 6) * Math.PI * 2) * 0.19], [0, -(i / 6) * Math.PI * 2, 0]))],
+  brett: () => [B(0.6, 0.05, 0.16, '#c98f55', [0, 0.03, 0]), B(0.6, 0.052, 0.02, '#a8713f', [0, 0.03, 0.03])],
+  feder: () => [tint(place(new THREE.TorusGeometry(0.1, 0.025, 6, 12), { p: [0, 0.1, 0], r: [0, 0, Math.PI / 2] }), '#c9ced6'), tint(place(new THREE.TorusGeometry(0.1, 0.025, 6, 12), { p: [0.1, 0.1, 0], r: [0, 0, Math.PI / 2] }), '#c9ced6'), tint(place(new THREE.TorusGeometry(0.1, 0.025, 6, 12), { p: [-0.1, 0.1, 0], r: [0, 0, Math.PI / 2] }), '#c9ced6')],
+  rad: () => [tint(place(new THREE.TorusGeometry(0.17, 0.05, 7, 12), { p: [0, 0.05, 0], r: [Math.PI / 2, 0, 0] }), '#2f2c2a'), C(0.11, 0.11, 0.04, '#ffd23f', [0, 0.05, 0], 10)],
+}
+
+/** Teile, die heute noch herumliegen; sie blitzen in der Nähe, damit er sie findet */
+export function Parts() {
+  const taken = useGift((s) => s.shells)
+  const geo = useMemo(() => {
+    void taken
+    const parts = partsLeft().flatMap((t) => PART_GEO[t.kind]().map((g) => place(g, { p: [t.x, heightAt(t.x, t.z) + 0.02, t.z], r: [0, t.rot, 0], s: 1.4 })))
+    return parts.length ? fuse(parts) : null
+  }, [taken])
+  useEffect(() => () => geo?.dispose(), [geo])
+  const st = useRef({ next: 0 })
+  useFrame(({ clock }) => {
+    if (clock.elapsedTime < st.current.next) return
+    st.current.next = clock.elapsedTime + 0.9
+    const p = runtime.player
+    for (const t of partsLeft()) {
+      if (Math.abs(t.x - p.x) > 22 || Math.abs(t.z - p.z) > 22) continue
+      if (Math.random() < 0.6) runtime.fx.push({ kind: 'funkeln', x: t.x, y: heightAt(t.x, t.z) + 0.3, z: t.z, n: 2, color: 0xfff2a8 })
+    }
+  })
+  if (!geo) return null
+  return <mesh geometry={geo} material={solid()} castShadow />
+}
+
+// ---------------------------------------------------------------- Lichterketten ums Haus
+
+const BULB_COLORS = ['#ff4f6d', '#ffd23f', '#4fd1ff', '#7bea6a', '#ff9ad5', '#ffffff']
+/** Punkte entlang einer Kante, leicht durchhängend */
+function along(a: [number, number, number], b: [number, number, number], n: number, sag: number) {
+  const out: [number, number, number][] = []
+  for (let i = 0; i <= n; i++) {
+    const t = i / n
+    out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - Math.sin(t * Math.PI) * sag, a[2] + (b[2] - a[2]) * t])
+  }
+  return out
+}
+/** Bunte Lichter rund um das Dach des Hauses und der Garage, blinken im Takt */
+export function HouseLights() {
+  const on = useGift((s) => hasPlan('lichter', s))
+  const pts = useMemo(() => {
+    const y = 8.05
+    const hx = 2.95
+    const hz = 2.65
+    const gy = 3.2
+    const list: [number, number, number][] = [
+      ...along([-hx, y, hz], [hx, y, hz], 12, 0.18),
+      ...along([hx, y, hz], [hx, y, -hz], 10, 0.15).slice(1),
+      ...along([hx, y, -hz], [-hx, y, -hz], 12, 0.18).slice(1),
+      ...along([-hx, y, -hz], [-hx, y, hz], 10, 0.15).slice(1, -1),
+      // Garage
+      ...along([2.9, gy, 2.3], [6.1, gy, 2.3], 7, 0.1),
+      ...along([6.1, gy, 2.3], [6.1, gy, -2.3], 9, 0.12).slice(1),
+      ...along([6.1, gy, -2.3], [2.9, gy, -2.3], 7, 0.1).slice(1),
+    ]
+    return list
+  }, [])
+  const wire = useMemo(() => {
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flatMap(([x, y, z]) => [x, y + 0.08, z]), 3))
+    return g
+  }, [pts])
+  const mesh = useRef<THREE.InstancedMesh>(null)
+  const bulb = useMemo(() => new THREE.SphereGeometry(0.11, 8, 6), [])
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }), [])
+  const colors = useMemo(() => pts.map((_, i) => new THREE.Color(BULB_COLORS[i % BULB_COLORS.length])), [pts])
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  useEffect(() => {
+    const m = mesh.current
+    if (!m) return
+    pts.forEach(([x, y, z], i) => {
+      dummy.position.set(x, y, z)
+      dummy.updateMatrix()
+      m.setMatrixAt(i, dummy.matrix)
+      m.setColorAt(i, colors[i])
+    })
+    m.instanceMatrix.needsUpdate = true
+    if (m.instanceColor) m.instanceColor.needsUpdate = true
+  }, [pts, colors, dummy, on])
+  const dim = useMemo(() => new THREE.Color(), [])
+  useFrame(({ clock }) => {
+    const m = mesh.current
+    if (!m || !on) return
+    const step = Math.floor(clock.elapsedTime * 2.5) % 3
+    pts.forEach((_, i) => {
+      const lit = i % 3 === step || Math.floor(clock.elapsedTime / 6) % 2 === 1
+      m.setColorAt(i, lit ? colors[i] : dim.copy(colors[i]).multiplyScalar(0.35))
+    })
+    if (m.instanceColor) m.instanceColor.needsUpdate = true
+  })
+  if (!on) return null
+  return (
+    <group>
+      <lineSegments geometry={wire}>
+        <lineBasicMaterial color="#3b3b3b" />
+      </lineSegments>
+      <instancedMesh ref={mesh} args={[bulb, mat, pts.length]} frustumCulled={false} />
     </group>
   )
 }

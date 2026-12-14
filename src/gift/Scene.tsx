@@ -34,7 +34,7 @@ import { Animals } from './Animals'
 import { SkyEvents } from './Sky'
 import { Post } from './Post'
 import { EdgeArrow, HeartTrail, HiddenHearts } from './Trail'
-import { ExtraBenches, Motorrad, Trash } from './Extras'
+import { ExtraBenches, HouseLights, Parts, Trash, Vehicles } from './Extras'
 import * as world from './world'
 
 const debug = typeof location !== 'undefined' && location.search.includes('debug')
@@ -97,7 +97,9 @@ export function Scene() {
         <IslandPlans />
         <Post />
         <Animals />
-        <Motorrad />
+        <Vehicles />
+        <Parts />
+        <HouseLights />
         <Trash />
         <ExtraBenches />
         <SkyEvents />

@@ -54,6 +54,10 @@ export const runtime = {
   gather: null as { x: number; z: number; until: number } | null,
   /** wo das Motorrad geparkt steht */
   bike: { x: 2.7, z: 5.4, yaw: 2.5 },
+  /** worauf er gerade sitzt (Motorrad, Roller Leonardo, Schneeschiebemaschine) */
+  vehicle: 'motorrad' as 'motorrad' | 'roller' | 'schnee',
+  /** wo die gebastelten Fahrzeuge geparkt stehen */
+  parked: { roller: { x: 5.6, z: 5.6, yaw: 2.3 }, schnee: { x: 8.4, z: 5.2, yaw: 2.4 } } as Record<'roller' | 'schnee', { x: number; z: number; yaw: number }>,
   /**
    * Laufende Filmszene: Kamera fährt nah heran und wechselt je Satz die Einstellung.
    * spot = worum es geht · view = Blickrichtung, wenn beide in die Ferne schauen (dann sitzen sie nebeneinander)

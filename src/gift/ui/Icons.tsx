@@ -346,6 +346,52 @@ const DRAW: Record<string, ReactNode> = {
       <path d="M20 42c0-9 5-15 12-15s12 6 12 15Z" fill="#8fd16a" />
     </>
   ),
+  teil: (
+    <>
+      <circle cx="24" cy="24" r="13" fill="#8f959e" />
+      <circle cx="24" cy="24" r="5" fill="#fff8e4" />
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+        <rect key={a} x="21" y="5" width="6" height="8" rx="2" fill="#8f959e" transform={`rotate(${a} 24 24)`} />
+      ))}
+      <circle cx="37" cy="37" r="6" fill="#c9ced6" stroke="#5a5f68" strokeWidth="2" />
+      <path d="M34 37h6M37 34v6" stroke="#5a5f68" strokeWidth="2" strokeLinecap="round" />
+    </>
+  ),
+  'plan:lichter': (
+    <>
+      <path d="M4 12c10 10 30 10 40 0" fill="none" stroke="#3b3b3b" strokeWidth="2.2" />
+      <rect x="9" y="15" width="4" height="4" rx="1" fill="#5a5f68" />
+      <rect x="22" y="17.5" width="4" height="4" rx="1" fill="#5a5f68" />
+      <rect x="35" y="15" width="4" height="4" rx="1" fill="#5a5f68" />
+      <ellipse cx="11" cy="26" rx="5" ry="7" fill="#ff4f6d" />
+      <ellipse cx="24" cy="28" rx="5" ry="7" fill="#ffd23f" />
+      <ellipse cx="37" cy="26" rx="5" ry="7" fill="#4fd1ff" />
+      <path d="M9 22l-1 2M22 24l-1 2M35 22l-1 2" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" opacity=".8" />
+      <path d="M11 38l2-3M24 40l2-3M37 38l2-3" stroke="#ffd23f" strokeWidth="1.5" strokeLinecap="round" opacity=".7" />
+    </>
+  ),
+  'plan:roller': (
+    <>
+      <circle cx="12" cy="36" r="5" fill="none" stroke="#2f2c2a" strokeWidth="4" />
+      <circle cx="37" cy="36" r="5" fill="none" stroke="#2f2c2a" strokeWidth="4" />
+      <path d="M12 31h20" stroke="#39ff14" strokeWidth="5" strokeLinecap="round" />
+      <path d="M34 31 38 10" stroke="#39ff14" strokeWidth="4" strokeLinecap="round" />
+      <path d="M31 10h12" stroke="#2f2c2a" strokeWidth="4" strokeLinecap="round" />
+      <path d="M20 31v-8h8" fill="none" stroke="#2f2c2a" strokeWidth="3" strokeLinecap="round" />
+    </>
+  ),
+  'plan:schnee': (
+    <>
+      <rect x="14" y="16" width="22" height="14" rx="3" fill="#ff9a1f" />
+      <rect x="22" y="9" width="10" height="8" rx="2" fill="#2f2c2a" />
+      <circle cx="19" cy="34" r="5" fill="#2f2c2a" />
+      <circle cx="33" cy="34" r="5" fill="#2f2c2a" />
+      <path d="M8 18v16l6-3V21Z" fill="#ffd23f" />
+      <circle cx="5" cy="14" r="2" fill="#fff" />
+      <circle cx="9" cy="10" r="2" fill="#fff" />
+      <circle cx="4" cy="22" r="1.5" fill="#fff" />
+    </>
+  ),
   muell: (
     <>
       <path d="M14 18h20l-2 22H16Z" fill="#8f959e" />

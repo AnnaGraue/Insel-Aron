@@ -197,7 +197,8 @@ export function Player() {
 
     // ---------------------------------------------------- Figur & Staubwölkchen
     pose.x = p.x
-    pose.y = p.y + (runtime.riding ? 0.58 : 0)
+    // auf dem Motorrad sitzt er, auf dem Roller steht er, die Schneemaschine hat einen hohen Sitz
+    pose.y = p.y + (runtime.riding ? (runtime.vehicle === 'roller' ? 0.27 : runtime.vehicle === 'schnee' ? 0.78 : 0.58) : 0)
     pose.z = p.z
     pose.yaw = runtime.playerYaw
     pose.speed = runtime.speed
@@ -212,7 +213,7 @@ export function Player() {
     pose.tool = game.scene === 'island' && !runtime.swimming ? game.tool : null
     // in Szenen: was die Seite der Sprechblase für ihn vorsieht; Hand in Hand: Arm zu ihr
     const scene = page?.er ?? null
-    pose.act = runtime.swimming ? 'schwimmen' : runtime.riding ? 'sitzen' : scene ?? runtime.act?.kind ?? (line.phase === 'zug' ? 'ziehen' : line.phase === 'warten' || line.phase === 'biss' || line.phase === 'wurf' ? 'halten' : null)
+    pose.act = runtime.swimming ? 'schwimmen' : runtime.riding ? (runtime.vehicle === 'roller' ? 'halten' : 'sitzen') : scene ?? runtime.act?.kind ?? (line.phase === 'zug' ? 'ziehen' : line.phase === 'warten' || line.phase === 'biss' || line.phase === 'wurf' ? 'halten' : null)
     pose.side = -1
     if (runtime.swimming) runtime.handInHand = false
     const a = runtime.anna

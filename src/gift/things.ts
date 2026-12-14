@@ -60,6 +60,7 @@ export const THINGS: Record<string, Thing> = {
   pilz: { name: 'Pilz', plural: 'Pilze', text: 'Stand ganz allein im Gras.', gift: true, wert: 2 },
   kleeblatt: { name: 'Kleeblatt', plural: 'Kleeblätter', text: 'Vier Blätter. Das bringt Glück.', gift: true, wert: 5 },
   zapfen: { name: 'Tannenzapfen', plural: 'Tannenzapfen', text: 'Riecht nach Wald.', gift: true, wert: 1 },
+  teil: { name: 'Teil', plural: 'Teile', text: 'Für Papas Werkstatt. Damit bauen wir was.' },
   samen: { name: 'Samentütchen', plural: 'Samentütchen', text: 'Im Garten neben dem Haus einpflanzen. Oder gleich hier: Blumen wachsen überall auf der Wiese.' },
   bagel: { name: 'Bagel', plural: 'Bagels', text: 'Selbst belegt in unserer Küche.', gift: true },
   stiefel: { name: 'Alter Stiefel', plural: 'Alte Stiefel', text: 'Geangelt. Immerhin kein Loch im Wasser.', gift: true, wert: 1 },
@@ -152,5 +153,7 @@ export const STAMPS: Stamp[] = [
   { id: 'gold1', name: 'Goldjunge', text: 'Die erste Goldmedaille geholt', icon: 'medaille:gold', ok: (s) => c(s, 'gold') >= 1 },
   { id: 'gold8', name: 'Alles Gold', text: 'In jedem Spiel Gold geholt', icon: 'medaille:gold', ok: (s) => ['torwurf', 'slalom', 'sup', 'tacho', 'grillen', 'kanu', 'fahrschule', 'cockpit'].every((k) => (s.counts['med:' + k] ?? 0) >= 3) },
   { id: 'champion', name: 'Insel-Champion', text: 'Alle acht Stationen geschafft', icon: 'medaille:gold', ok: (s) => c(s, 'champion') >= 1 },
+  { id: 'bastler', name: 'Bastler', text: 'Mit Papa etwas gebaut', icon: 'teil', ok: (s) => c(s, 'gebaut') >= 1 },
+  { id: 'meister', name: 'Baumeister', text: 'Alle drei Projekte gebaut', icon: 'teil', ok: (s) => c(s, 'gebaut') >= 3 },
   { id: 'schatz', name: 'Schatzfinder', text: 'Die Truhe am Leuchtturm geöffnet', icon: 'schatz', ok: (s) => c(s, 'schatz') >= 1 },
 ]
