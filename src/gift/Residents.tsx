@@ -55,7 +55,7 @@ function wanderSpot(i: number, me: string): Vec {
 
 function Resident({ person, index, early }: { person: Person; index: number; early: boolean }) {
   const pose = useMemo(makePose, [])
-  const st = useRef({ init: false, x: 0, z: 0, y: 0, yaw: 0, speed: 0, path: [] as Vec[], pause: 1 + index * 1.7, waveUntil: 0, wasNear: false, posted: false, pageKey: '', pageAt: 0, tun: 0, tunAt: 0, chatFor: 0 })
+  const st = useRef({ init: false, x: 0, z: 0, y: 0, yaw: 0, speed: 0, path: [] as Vec[], pause: 1 + index * 1.7, waveUntil: 0, wasNear: false, posted: false, pageKey: '', pageAt: 0, tun: 0, tunAt: 0, chatFor: 0, gathered: false })
 
   useFrame(({ clock, camera }, rawDt) => {
     const dt = Math.min(rawDt, 1 / 20)
@@ -111,7 +111,15 @@ function Resident({ person, index, early }: { person: Person; index: number; ear
       if (!s.path.length && !inDialog) {
         // ein Plausch darf dauern
         if (!partner || s.chatFor > 14) s.pause -= dt
-        if (s.pause <= 0 && playerDist > 4) {
+        const g = runtime.gather && performance.now() < runtime.gather.until ? runtime.gather : null
+        if (g && !s.gathered) {
+          // Siegerehrung: alle kommen zum Platz vor dem Haus
+          const a = (index / 8) * Math.PI * 2
+          s.path = route(me, { x: g.x + Math.cos(a) * 2.6, z: g.z + Math.sin(a) * 2.2 })
+          s.gathered = true
+          s.pause = 30
+        } else if (s.pause <= 0 && playerDist > 4) {
+          s.gathered = false
           s.path = route(me, wanderSpot(index, person.id))
           s.pause = 7 + Math.random() * 9
           s.tun = (s.tun + 1) % person.tun.length

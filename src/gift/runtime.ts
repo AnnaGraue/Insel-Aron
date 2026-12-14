@@ -50,6 +50,8 @@ export const runtime = {
   swimming: false,
   /** sitzt er auf dem Motorrad? */
   riding: false,
+  /** alle Freunde kommen hierher (Siegerehrung) */
+  gather: null as { x: number; z: number; until: number } | null,
   /** wo das Motorrad geparkt steht */
   bike: { x: 2.7, z: 5.4, yaw: 2.5 },
   /**

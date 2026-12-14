@@ -296,6 +296,8 @@ export const spiel = spielJson as unknown as {
   /** Truhen, die ab und zu irgendwo auf der Insel stehen: ein Gutschein (gilt in echt) und ein paar Taler */
   truhen: { hinweis: string; oeffnen: string; kicker: string; talerTitel: string; talerText: string; taler: number; talerLeer: number; gutscheine: { id: string; titel: string }[] }
   /** Sternschnuppe: Er darf sich etwas wünschen und den Wunsch aufschreiben */
+  /** Siegerehrung nach der letzten Station */
+  finale: { rede: string[]; titel: string; text: string; danach: string }
   sternschnuppe: { knopf: string; titel: string; frage: string; platz: string; senden: string; lieber: string; danach: string; sammlung: string; szene: Line[] }
   /** Tiere auf der Insel */
   tiere: { katze: string[]; streicheln: string }

@@ -1423,6 +1423,16 @@
       }
     ]
   },
+  "finale": {
+    "rede": [
+      "Alle acht Stationen. Geschafft!",
+      "Schau mal: Alle sind da.",
+      "Aron, du bist der Insel-Champion 2026!"
+    ],
+    "titel": "Insel-Champion 2026",
+    "text": "Acht Stationen. Alle Sterne. Du bist der Champion!",
+    "danach": "Die Insel gehört dir. Spiel weiter!"
+  },
   "sternschnuppe": {
     "knopf": "Sternschnuppe! Wünsch dir was",
     "titel": "Wünsch dir was",

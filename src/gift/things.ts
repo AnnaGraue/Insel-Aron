@@ -151,5 +151,6 @@ export const STAMPS: Stamp[] = [
   { id: 'spiel10', name: 'Spielernatur', text: 'Zehn Spiele gespielt', icon: 'medaille:silber', ok: (s) => c(s, 'spiel') >= 10 },
   { id: 'gold1', name: 'Goldjunge', text: 'Die erste Goldmedaille geholt', icon: 'medaille:gold', ok: (s) => c(s, 'gold') >= 1 },
   { id: 'gold8', name: 'Alles Gold', text: 'In jedem Spiel Gold geholt', icon: 'medaille:gold', ok: (s) => ['torwurf', 'slalom', 'sup', 'tacho', 'grillen', 'kanu', 'fahrschule', 'cockpit'].every((k) => (s.counts['med:' + k] ?? 0) >= 3) },
+  { id: 'champion', name: 'Insel-Champion', text: 'Alle acht Stationen geschafft', icon: 'medaille:gold', ok: (s) => c(s, 'champion') >= 1 },
   { id: 'schatz', name: 'Schatzfinder', text: 'Die Truhe am Leuchtturm geöffnet', icon: 'schatz', ok: (s) => c(s, 'schatz') >= 1 },
 ]

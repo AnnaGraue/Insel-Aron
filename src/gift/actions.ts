@@ -1351,6 +1351,11 @@ export function closeReward() {
   const s = useGift.getState()
   const station = s.reward?.station
   useGift.setState({ reward: null, heartBump: s.heartBump + 1 })
+  // nach der letzten Station: Siegerehrung vor dem Haus
+  if (station && useGift.getState().stage === 'frei' && !s.notes.includes('finale')) {
+    window.setTimeout(finale, 400)
+    return
+  }
   const near = dist(runtime.anna, runtime.player) < 9 && s.scene === 'island'
   // nach einer Station ist Pause: Anna sagt es ihm (oder ein kurzer Hinweis)
   const rest = () => {
@@ -1366,6 +1371,53 @@ export function closeReward() {
     if (near && offerToolGift(rest)) return
     rest()
   }, 350)
+}
+
+/** Siegerehrung: alle kommen auf den Platz vor dem Haus, Feuerwerk, Anna ernennt ihn zum Champion */
+const FIREWORK = [0xffe27a, 0xff6b8a, 0x6fd3ff, 0x9bf07a, 0xffb347, 0xe6a8ff]
+export function finale() {
+  const s = useGift.getState()
+  if (s.notes.includes('finale')) return
+  useGift.setState({ notes: [...s.notes, 'finale'] })
+  const run = () => {
+    const spot = { x: DOOR_STAND.x, z: DOOR_STAND.z + 2.6, h: 1.5 }
+    runtime.gather = { x: spot.x, z: spot.z, until: performance.now() + 40000 }
+    runtime.player.set(spot.x, 0, spot.z + 1.6)
+    runtime.playerYaw = Math.PI
+    runtime.anna.x = spot.x
+    runtime.anna.z = spot.z - 0.3
+    fanfare()
+    let i = 0
+    const burst = () => {
+      if (i++ > 16) return
+      const a = Math.random() * Math.PI * 2
+      const r = 3 + Math.random() * 5
+      runtime.fx.push({ kind: 'funkeln', x: spot.x + Math.cos(a) * r, y: 3.5 + Math.random() * 3, z: spot.z + Math.sin(a) * r, n: 24, color: FIREWORK[i % FIREWORK.length] })
+      chime([523, 784, 1046.5], 0.05, 0.08)
+      window.setTimeout(burst, 500 + Math.random() * 400)
+    }
+    window.setTimeout(burst, 800)
+    const pages = toPages(spiel.finale.rede.map((text, k) => ({ wer: 'anna', text, gefuehl: k === spiel.finale.rede.length - 1 ? 'herz' : 'lachen' }) as Line))
+    film(pages, spot, {}, () => {
+      fanfare()
+      showCard({
+        icon: 'medaille:gold',
+        kicker: 'Siegerehrung',
+        title: spiel.finale.titel,
+        text: spiel.finale.text,
+        onEnd: () => {
+          bump('champion')
+          earn(50)
+          checkStamps()
+          window.setTimeout(() => toast(spiel.finale.danach, 'herz'), 600)
+        },
+      })
+    })
+  }
+  if (useGift.getState().scene !== 'island') {
+    leaveRoom()
+    window.setTimeout(run, 900)
+  } else run()
 }
 
 /** Anna schenkt das nächste Werkzeug, wenn eins an der Reihe ist */

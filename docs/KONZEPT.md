@@ -355,3 +355,20 @@ Noch offen:
 8. **Vorlesen**: Liest er gut allein? Magst du deine Sätze selbst einsprechen?
 9. **Name des Spiels**: „Arons Insel“ oder etwas anderes?
 10. **Haustier-Begleiter**: Gibt es ein echtes Tier, das er liebt, oder darf er sich eins aussuchen?
+
+---
+
+## 14. Stand der Umsetzung (14.12.2026)
+
+Gebaut und im Browser geprüft (Handy-Format 390 × 844):
+
+- Grundgerüst: Aron als Figur, Anna führt, Sterne statt Herzen, 12 Level, kurze Texte, Postkarten statt Briefe.
+- Alle acht Stationen als Viertel mit eigenen Bauten, Figuren (Mattis, Annika, Mama, Papa, Oma, Opa) und je drei Erinnerungen.
+- Acht Minispiele mit Bronze, Silber, Gold: Torschuss, Slalom, SUP, Tacho, Grillen, Kanu, Fahrschule, Cockpit.
+- Motorrad vor dem Haus (Aufsteigen, Fahren, Hupen mit Plan), Müll sammeln (10 Stück pro Tag), Bänke, Äpfel essen.
+- Belohnungen: Tagesaufgaben (3 pro Tag), Pokalschrank mit Medaillen, Sticker, Werkstatt mit neun Plänen
+  (Hupe, Tor, Lack, Trampolin, Turbo, Goldlack, Baumhaus, Pool, Rennbahn).
+- Finale: Nach der achten Station kommen alle Freunde auf den Platz vor dem Haus, Feuerwerk,
+  Anna ernennt Aron zum „Insel-Champion 2026“ (Sticker, 50 Münzen).
+
+Noch offen: Testlauf auf Arons Handy, Feinschliff der Texte nach dem ersten Spielen.
