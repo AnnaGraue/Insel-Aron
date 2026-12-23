@@ -493,7 +493,7 @@
       "steckbrief": {
         "zuhause": "bei dir",
         "erkennst": "Cap, Brille, schwarzes Shirt",
-        "liebt": "Autos und Grillen"
+        "liebt": "Motorrad, Werkstatt und eBay"
       },
       "hallo": [
         "Na, mein Großer!",
@@ -593,7 +593,7 @@
       "steckbrief": {
         "zuhause": "bei dir",
         "erkennst": "Mütze, Brille",
-        "liebt": "Camping und dich"
+        "liebt": "Vorlesen und dich"
       },
       "hallo": [
         "Hallo, mein Schatz!",
@@ -937,8 +937,8 @@
         "id": "lego",
         "tun": "Bausteine bauen",
         "saetze": [
-          "Ein Rennauto! Fast fertig.",
-          "Klick, klick. Ein Turm."
+          "Ein Trecker aus Lego! Fast fertig.",
+          "Klick, klick. Ein Rennauto."
         ]
       },
       {
@@ -953,8 +953,33 @@
         "id": "ball",
         "tun": "Ball werfen",
         "saetze": [
-          "Swish! Korb!",
+          "Tooor! Unter den Schreibtisch.",
           "Der Ball hüpft unters Bett."
+        ]
+      },
+      {
+        "id": "lampe",
+        "tun": "Lampe anmachen",
+        "saetze": [
+          "Das ganze Universum an der Decke!",
+          "Da! Der Saturn mit seinem Ring.",
+          "Sterne, Planeten, die Milchstraße. Gute Nacht."
+        ]
+      },
+      {
+        "id": "trecker",
+        "tun": "Trecker fahren",
+        "saetze": [
+          "Brumm! Der Trecker zieht alles.",
+          "Tuut! Freie Fahrt durchs Zimmer."
+        ]
+      },
+      {
+        "id": "spaghetti",
+        "tun": "Probieren",
+        "saetze": [
+          "Mmh! Spaghetti Bolognese.",
+          "Mit extra viel Soße. Lecker!"
         ]
       }
     ]
@@ -1928,7 +1953,7 @@
           },
           {
             "wer": "mama",
-            "text": "Es gibt gleich Pfannkuchen.",
+            "text": "Es gibt gleich Spaghetti Bolognese.",
             "gefuehl": "lachen"
           }
         ],
@@ -1978,6 +2003,30 @@
             "wer": "mama",
             "text": "Erzähl mir alles beim Essen.",
             "gefuehl": "herz"
+          }
+        ],
+        [
+          {
+            "wer": "mama",
+            "text": "Heute Abend lese ich dir vor.",
+            "gefuehl": "herz"
+          },
+          {
+            "wer": "mama",
+            "text": "Unter deinen Planeten an der Decke.",
+            "gefuehl": "lachen"
+          }
+        ],
+        [
+          {
+            "wer": "mama",
+            "text": "Fußball nachher im Garten?",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "mama",
+            "text": "Aber erst die Hausaufgaben.",
+            "gefuehl": "lachen"
           }
         ]
       ],
@@ -2166,6 +2215,42 @@
             "wer": "papa",
             "text": "Tausend Kilometer. Mein Großer!",
             "gefuehl": "herz"
+          }
+        ],
+        [
+          {
+            "wer": "papa",
+            "text": "Ich hab was bei eBay verkauft.",
+            "gefuehl": "lachen"
+          },
+          {
+            "wer": "papa",
+            "text": "Das Geld sparen wir fürs Boot!",
+            "gefuehl": "freude"
+          }
+        ],
+        [
+          {
+            "wer": "papa",
+            "text": "Lust auf eine Runde Motorrad?",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "papa",
+            "text": "Du mit deinem, ich mit meinem.",
+            "gefuehl": "lachen"
+          }
+        ],
+        [
+          {
+            "wer": "papa",
+            "text": "Was baust du heute mit Lego?",
+            "gefuehl": "frage"
+          },
+          {
+            "wer": "papa",
+            "text": "Einen Trecker? Zeig mal!",
+            "gefuehl": "freude"
           }
         ]
       ],

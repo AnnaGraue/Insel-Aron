@@ -391,3 +391,8 @@ Noch offen: Testlauf auf Arons Handy, Feinschliff der Texte nach dem ersten Spie
 - **Erinnerungen ohne Zeitbezug** (z. B. „Das neue Bett“ in Arons Zimmer) sind immer erreichbar, auch bevor das Kapitel gelöst ist.
 - **Kleinigkeiten in jedem Viertel** (`spiel.json → viertel`): je drei kurze Aktionen an Kulissen (Tor schießen, Wurst holen, Klettergerüst hochklettern, Fernrohr …), sobald das Viertel aufgebaut ist.
 - **Klettergerüst** im Radweg-Viertel, Wohnzimmer mit Hausaufgabenheft, Uno, Klötzchenauto, Pfannkuchen und Kakao statt der alten Inhalte.
+
+## 16. Vorlesen und Personalisierung
+
+- **Vorlesen** (`src/audio/voice.ts`): jede Sprechblase und kurze Meldung wird mit der deutschen Stimme des Handys vorgelesen (Web Speech API, kein Server). Jede Figur hat ihre eigene Tonlage. Schalter „Vorlesen“ in den Einstellungen; beim Vorlesen schweigen die Tipp-Blips.
+- **Persönliches**: Spaghetti Bolognese und Kakao (Küche, Tisch, Mamas Sätze), Lego-Trecker und Fußball in Arons Zimmer, Planeten-Projektionslampe mit Sternenhimmel an der Decke, Papa spricht über Motorrad, Werkstatt und eBay-Verkäufe.

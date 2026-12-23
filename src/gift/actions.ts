@@ -58,6 +58,9 @@ const HOME_THINGS: Record<string, { room: string; x: number; z: number; h: numbe
   lego: { room: 'og2', x: 1.9, z: -2.8, h: 1.0, r: 0.9, stand: [1.9, -1.4] },
   pokale: { room: 'og2', x: 3.1, z: -1.4, h: 1.6, r: 0.7, stand: [2.2, -0.9] },
   ball: { room: 'og2', x: -2.6, z: 1.9, h: 0.5, r: 0.5, stand: [-1.9, 1.9] },
+  lampe: { room: 'og2', x: -2.6, z: -3.0, h: 1.0, r: 0.5, stand: [-2.0, -2.2] },
+  trecker: { room: 'og2', x: 0.9, z: 1.9, h: 0.6, r: 0.6, stand: [0.9, 0.9] },
+  spaghetti: { room: 'home', x: -0.65, z: 1.3, h: 1.1, r: 0.5, stand: [-0.65, 2.2] },
 }
 /** Treppen: wo man steht, wohin es geht, und wo man oben bzw. unten ankommt (Raumkoordinaten) */
 const STAIRS: { room: string; to: string; x: number; z: number; stand: [number, number]; label: string; arrive: [number, number] }[] = [

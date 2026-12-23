@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { pop, shutter, unlockAudio } from '../../audio/sound'
+import { hush, speak, warmVoice } from '../../audio/voice'
 import { levelUp, paper } from '../sounds'
 import { closeLetter, closeReward, missionSteps } from '../actions'
 import { closeLove } from '../post'
@@ -31,6 +32,7 @@ export function StartScreen() {
         className="start-btn"
         onClick={() => {
           unlockAudio()
+          warmVoice()
           pop()
           setLeaving(true)
           window.setTimeout(() => useGift.setState({ phase: 'play' }), 380)
@@ -290,6 +292,15 @@ export function Settings() {
         <div className="nameplate">Einstellungen</div>
         <Toggle label="Ton" value={settings.sound} onChange={(v) => setSetting('sound', v)} />
         <Toggle label="Musik" value={settings.music} onChange={(v) => setSetting('music', v)} />
+        <Toggle
+          label="Vorlesen"
+          value={settings.voice}
+          onChange={(v) => {
+            setSetting('voice', v)
+            if (v) speak('Ich lese dir jetzt alles vor.', 'anna')
+            else hush()
+          }}
+        />
         <Toggle label="Kamera dreht von selbst mit" value={settings.autoCam} onChange={(v) => setSetting('autoCam', v)} />
         <Toggle label="Bewegung reduzieren" value={settings.reducedMotion} onChange={(v) => setSetting('reducedMotion', v)} />
         <button

@@ -59,6 +59,8 @@ interface Settings {
   music: boolean
   autoCam: boolean
   reducedMotion: boolean
+  /** Sprechblasen vorlesen (Stimme des Handys) */
+  voice: boolean
 }
 
 interface GiftState {
@@ -185,7 +187,7 @@ export const useGift = create<GiftState>()(
       stage: 'intro',
       done: [],
       hearts: [],
-      settings: { sound: true, music: true, autoCam: true, reducedMotion: prefersReducedMotion },
+      settings: { sound: true, music: true, autoCam: true, reducedMotion: prefersReducedMotion, voice: true },
       hints: [],
       annaTut: null,
       love: null,

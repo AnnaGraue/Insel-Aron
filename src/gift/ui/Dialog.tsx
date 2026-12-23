@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { blip, pop } from '../../audio/sound'
+import { hush, speak } from '../../audio/voice'
 import { nameOf } from '../story'
 import { useGift } from '../store'
 
@@ -29,8 +30,13 @@ export function DialogBubble() {
 
   useEffect(() => {
     setShown(0)
-    if (!page) return
-    const pitch = pitchOf(page.wer)
+    if (!page) {
+      hush()
+      return
+    }
+    const st = useGift.getState().settings
+    const spoken = st.sound && st.voice && speak(page.text, page.wer)
+    const pitch = spoken ? 0 : pitchOf(page.wer)
     let raf = 0
     let start = 0
     let last = 0
@@ -45,7 +51,10 @@ export function DialogBubble() {
       if (n < page.text.length) raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    return () => {
+      cancelAnimationFrame(raf)
+      if (spoken) hush()
+    }
   }, [pageKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {

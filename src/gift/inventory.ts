@@ -1,4 +1,5 @@
 import { chime, pop, sparkle } from '../audio/sound'
+import { speak } from '../audio/voice'
 import type { Act } from './Figure'
 import { runtime } from './runtime'
 import { stampJingle } from './sounds'
@@ -19,6 +20,9 @@ let toastId = 0
 export function toast(text: string, icon?: string) {
   const id = ++toastId
   useGift.setState((s) => ({ toasts: [...s.toasts.slice(-2), { id, text, icon }] }))
+  const st = useGift.getState()
+  // kurze Meldungen auch vorlesen – aber nie in eine laufende Sprechblase hinein
+  if (st.settings.sound && st.settings.voice && !st.dialog) speak(text, 'erzaehler')
   window.setTimeout(() => useGift.setState((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), 2600)
 }
 
