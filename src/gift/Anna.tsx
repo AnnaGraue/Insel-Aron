@@ -348,7 +348,7 @@ export function Anna() {
 
     pose.visible = island || inRoom
     pose.x = px
-    pose.y = inRoom ? 0 : s.y
+    pose.y = (inRoom ? 0 : s.y) - (act === 'sitzen' && runtime.floorSit ? 0.44 : 0)
     pose.z = pz
     pose.yaw = yaw
     pose.speed = inRoom ? 0 : s.speed

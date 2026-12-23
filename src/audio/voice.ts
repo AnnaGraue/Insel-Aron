@@ -9,6 +9,8 @@ const TONE: Record<string, { pitch: number; rate: number }> = {
   mama: { pitch: 1.15, rate: 0.95 },
   papa: { pitch: 0.8, rate: 0.95 },
   erzaehler: { pitch: 1.0, rate: 0.92 },
+  oma: { pitch: 1.05, rate: 0.88 },
+  opa: { pitch: 0.75, rate: 0.86 },
 }
 const PREFERRED = ['anna', 'petra', 'helena', 'katja', 'vicki', 'marlene', 'google deutsch', 'hedda', 'martin']
 

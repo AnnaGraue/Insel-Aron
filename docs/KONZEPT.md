@@ -408,3 +408,11 @@ Noch offen: Testlauf auf Arons Handy, Feinschliff der Texte nach dem ersten Spie
 - Sitzplätze im Haus liegen an der Vorderkante der Möbel (Sofa z -2.15, Betten weiter vorn), damit die Figur nicht in der Lehne steckt.
 - Museum: Kapitel-Fotos (Flugzeugkabine, Bob, Lok, CAT-Schaufel), neue Erinnerung „Die Rennwagen" am Oldtimer, Cockpit/U-Boot-innen/Gunbus bei den vorhandenen Erinnerungen.
 - Kanu: Steg-Foto am Start, Podest- und Mama-Umarmung (Videobild) bei Platz 1, Treppe mit Paddel bei den Medaillen, Pausenfotos als Kapitel-Fotos. Anreise-Selfie bei Camping, Planetenlampe beim Bett.
+
+## 19. Steg, Innenräume, Oma und Opa, Italien
+
+- Badestege sind begehbar: `onPier` in world.ts hebt den Boden auf Plankenhöhe (`PIER_Y` 0.34) und zählt die Planken nicht als tiefes Wasser. Die Steg-Erinnerung am Kollersee liegt jetzt auf dem Steg.
+- „Aussicht genießen" (`viewSpot`): an der Terrasse wie bisher, am Steg setzen sich Aron und Anna ans Stegende mit den Füßen im Wasser (`runtime.floorSit`), Blick aufs Wasser; kein Teleport mehr an den Terrassenplatz. Texte in `aussichtSteg`.
+- Jedes Haus hat eine eigene Einrichtung (`THEMES` in Rooms.tsx, Kollisionen in `ROOM_BLOCKS`): Vereinsheim (Pokalvitrine, Kicker, Trikots), Bootsverleih (Westen, Kanu, Urkunde, Rettungsring), Bootshaus mit Eistheke und SUP, Fahrradladen (Räder, Werkbank, großer Tacho, Helme), Camping-Rezeption (Landkarte, Zelt, Kühlbox, Gondel-Poster), Kanuclub (Medaillenwand, Pokal, Kajak unter der Decke, Podest), Legoladen (Kistenregale, Riesensteine, Führerschein-Schalter, Ampel), Museumshalle (Motor hinter Absperrseil, Vitrine, Concorde, Propeller). Die Erinnerung steht jeweils an ihrem Platz.
+- Vorfreude-Inseln: statt Berlin/Frankreich jetzt „Oma und Opa" (Haus, Tannenbaum, Bank, Laternen; Oma und Opa stehen davor, drehen sich zu Aron, winken und sprechen ihn mit „Hallo sagen" an) und „Italien" (Ferienhaus, Eiswagen, Lavendel, Zypressen). Figuren: `ELDERS` in vorfreude.ts.
+- Mission zu Hause: Erinnerungen der laufenden Suche heißen „Erinnerung" statt „Was ist das?", der Hinweis sagt, in welches Stockwerk es geht („Die Treppe hoch, bis ganz oben in dein Zimmer"). Mama sitzt im Wohnzimmer auf dem Sofa.

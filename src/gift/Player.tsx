@@ -41,7 +41,7 @@ export function Player() {
     const blocked = busy(game)
     const now = performance.now()
     if (runtime.act && now > runtime.act.until) runtime.act = null
-    if (runtime.seatY !== null && runtime.act?.kind !== 'sitzen') runtime.seatY = null
+    if (runtime.seatY !== null && runtime.act?.kind !== 'sitzen' && !runtime.floorSit) runtime.seatY = null
     const acting = !!runtime.act || line.phase === 'wurf' || line.phase === 'zug'
 
     // ---------------------------------------------------- schwimmt er?

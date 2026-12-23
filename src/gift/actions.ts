@@ -102,7 +102,7 @@ export function interactables(): Interactable[] {
     for (const m of memorySpots) {
       if (!m.inside || roomOfMemory(m) !== s.room || (!m.home && !s.done.includes(m.site.id))) continue
       const at = roomSpot(m)
-      list.push({ id: m.key, label: memoryLabel(m, s.hearts, 'Was ist das?'), x: at.x, z: at.z, h: 1.3, r: 0.75, stand: towards(at, runtime.player, 1.45) })
+      list.push({ id: m.key, label: memoryLabel(m, s.hearts, s.stage === 'suche' && searchChapter(s)?.id === m.site.id ? 'Erinnerung' : 'Was ist das?'), x: at.x, z: at.z, h: 1.3, r: 0.75, stand: towards(at, runtime.player, 1.45) })
     }
     if (s.room === 'home') {
       // Brett „Pläne für uns“ mit der Reisekasse daneben
@@ -222,7 +222,7 @@ export function interactables(): Interactable[] {
     }
     for (const l of ort.leute ?? []) {
       const w = walkerAt[l.id]
-      if (w?.shown) list.push({ id: 'wink:' + l.id, label: spiel.vorfreude.winken, x: w.x, z: w.z, h: 2.1, r: 0.55, stand: towards(w, p, 2.2) })
+      if (w?.shown) list.push({ id: 'wink:' + l.id, label: l.tun || spiel.vorfreude.winken, x: w.x, z: w.z, h: 2.1, r: 0.55, stand: towards(w, p, 1.8) })
     }
   }
   // Straßenmusik am Marktplatz
@@ -501,9 +501,12 @@ export function film(pages: Page[], spot: { x: number; z: number; h: number }, o
 }
 
 /** beide setzen sich und schauen in die Ferne (vom Berg, am Strand …) */
-function viewScene(lines: Line[], onEnd?: () => void, toward?: Vec, seat?: Vec) {
+function viewScene(lines: Line[], onEnd?: () => void, toward?: Vec, seat?: Vec, floor = !seat) {
   const p = runtime.player
   if (seat) p.set(seat.x, p.y, seat.z)
+  // ohne Bank sitzt man auf dem Boden (Wiese, Stegplanken)
+  runtime.floorSit = floor
+  runtime.seatY = floor ? -0.44 : null
   // ohne Ziel: aufs Meer hinaus
   const to = toward ?? { x: p.x * 2, z: p.z * 2 }
   let yaw = Math.atan2(to.x - p.x, to.z - p.z)
@@ -530,7 +533,11 @@ function viewScene(lines: Line[], onEnd?: () => void, toward?: Vec, seat?: Vec) 
   }
   const ux = Math.sin(yaw)
   const uz = Math.cos(yaw)
-  film(toPages(lines), { x: p.x + ux * 16, z: p.z + uz * 16, h: 1 }, { view: yaw }, onEnd)
+  film(toPages(lines), { x: p.x + ux * 16, z: p.z + uz * 16, h: 1 }, { view: yaw }, () => {
+    runtime.floorSit = false
+    runtime.seatY = null
+    onEnd?.()
+  })
 }
 /**
  * Sternschnuppe gesehen: Ist Anna in der Nähe, setzen sie sich zusammen hin und schauen in den Himmel;
@@ -554,9 +561,19 @@ export function starScene() {
   })
 }
 /** vom Berg aus: über das Viertel hinweg zum Wasser */
-const overTown = (m: MemorySpot) => fromSite(m.site, 1.5, -2.5)
-/** der Platz auf der Terrasse: vor der Bank, frei zum Geländer */
-const onTerrace = (m: MemorySpot) => fromSite(m.site, 18.8, -2.6)
+/** Aussichtsplatz einer Erinnerung: die Terrasse im Viertel (Bank), sonst das Ende des Badestegs (auf den Planken), sonst der Platz selbst */
+function viewSpot(m: MemorySpot): { lines: Line[]; seat?: Vec; toward: Vec; floor: boolean } {
+  const q = m.site.q
+  const terr = q.pieces.find((pc) => pc.kind === 'terrasse')
+  if (terr) return { lines: spiel.aussicht, seat: fromSite(m.site, terr.x - 0.2, terr.z - 0.3), toward: fromSite(m.site, 1.5, -2.5), floor: false }
+  const pier = q.pieces.find((pc) => pc.kind === 'badesteg')
+  if (pier) {
+    const r = pier.rot ?? 0
+    const end = (d: number) => fromSite(m.site, pier.x - Math.sin(r) * d, pier.z - Math.cos(r) * d)
+    return { lines: spiel.aussichtSteg, seat: end(3.6), toward: end(30), floor: true }
+  }
+  return { lines: spiel.aussichtSteg, toward: { x: m.x * 2 - m.site.x, z: m.z * 2 - m.site.z }, floor: true }
+}
 
 // ---------------------------------------------------------------- Anna
 
@@ -959,14 +976,15 @@ function lookAhead(place: PlaceId, thing: string) {
   else say([{ wer: 'erzaehler', text: nextOf(`vor:${place}:${thing}`, lines) }], focus)
 }
 
-/** den Leuten in der Ferne winken: sie winken zurück */
+/** Oma und Opa begrüßen: sie winken und sagen jedes Mal etwas anderes */
 function waveTo(id: string) {
   const w = walkerAt[id]
-  const satz = spiel.vorfreude.orte.flatMap((o) => o.leute ?? []).find((l) => l.id === id)?.satz
-  if (!w || !satz) return
+  const l = spiel.vorfreude.orte.flatMap((o) => o.leute ?? []).find((l) => l.id === id)
+  if (!w || !l?.saetze.length) return
   w.waveUntil = runtime.time + 3.2
   startAct('freude', 1200, w)
-  window.setTimeout(() => say([{ wer: 'erzaehler', text: satz }], { x: w.x, z: w.z, h: 1.9 }), 600)
+  bump('hallo')
+  window.setTimeout(() => say([{ wer: id, text: nextLine('wink:' + id, l.saetze), gefuehl: 'herz' }], { x: w.x, z: w.z, h: 1.9 }), 500)
 }
 
 /** der Hut am Marktplatz */
@@ -1025,7 +1043,10 @@ function openMemory(m: MemorySpot) {
   const kind = m.mem.spiel
   // schon gefunden: das Spiel geht jederzeit wieder (Bagels machen, Gitarre spielen …), die Aussicht auch
   if (!first && kind) return playGame(kind, focus)
-  if (!first && m.mem.extra === 'aussicht') return viewScene(spiel.aussicht, undefined, overTown(m), onTerrace(m))
+  if (!first && m.mem.extra === 'aussicht') {
+    const v = viewSpot(m)
+    return viewScene(v.lines, undefined, v.toward, v.seat, v.floor)
+  }
   if (!first && m.mem.extra === 'klingel') return ringBell(m)
   const pages = toPages(m.mem.text)
   if (pages[0]) pages[0].tag = `${m.site.chapter.ort} · ${m.mem.titel}`
@@ -1036,16 +1057,19 @@ function openMemory(m: MemorySpot) {
   const photos = () => showPhotos(m.mem.fotos, () => first && foundMemory(m))
   const after = () => {
     if (kind) return playGame(kind, focus, photos)
-    if (m.mem.extra === 'aussicht')
+    if (m.mem.extra === 'aussicht') {
+      const v = viewSpot(m)
       return viewScene(
-        spiel.aussicht,
+        v.lines,
         () => {
           bump('aussicht')
           photos()
         },
-        overTown(m),
-        onTerrace(m),
+        v.toward,
+        v.seat,
+        v.floor,
       )
+    }
     photos()
   }
   film(pages, focus, {}, after)
@@ -1833,7 +1857,15 @@ export function missionHint(s = useGift.getState()): string {
   const search = searchChapter(s)
   if (s.stage === 'suche' && search) {
     const left = memoriesOf(search).filter((m) => !s.hearts.includes(memKey(m.id)))
-    if (s.scene === 'home') return leftHere(search, s).length ? 'Schau dich um, was funkelt' : 'Draußen geht es weiter'
+    if (s.scene === 'home') {
+      if (leftHere(search, s).length) return 'Schau dich um, was funkelt'
+      // in einem anderen Stockwerk: sag ihm, wohin
+      const rooms = left.filter((m) => m.zuhause).map((m) => HOME_ROOM_OF[m.platz] ?? 'home')
+      if (rooms.includes('og2')) return s.room === 'home' ? 'Die Treppe hoch, bis ganz oben in dein Zimmer' : 'Noch eine Treppe hoch, in dein Zimmer'
+      if (rooms.includes('og1')) return s.room === 'home' ? 'Die Treppe hoch, ins Schlafzimmer' : 'Die Treppe runter, ins Schlafzimmer'
+      if (rooms.includes('home')) return 'Die Treppe runter, ins Wohnzimmer'
+      return 'Draußen geht es weiter'
+    }
     if (left.length && left.every((m) => m.zuhause)) return left.length === 1 ? 'Die letzte wartet bei uns zu Hause' : 'Der Rest wartet bei uns zu Hause'
     if (left.length && left.every((m) => m.innen || m.zuhause)) return left.every((m) => m.innen) && left.length === 1 ? 'Die letzte ist im Haus: geh durch die Tür' : 'Im Haus wartet noch etwas: geh durch die Tür'
     if (left.length === 1) return `Es fehlt noch: ${left[0].titel}`

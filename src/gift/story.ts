@@ -228,7 +228,7 @@ export const spiel = spielJson as unknown as {
   /** Vorfreude-Orte in der Ferne: Schild, Dinge zum Ansehen, Leute zum Winken */
   vorfreude: {
     winken: string
-    orte: { id: string; name: string; schild: string; saetze: string[]; dinge?: { id: string; tun: string; saetze: string[] }[]; leute?: { id: string; satz: string }[] }[]
+    orte: { id: string; name: string; schild: string; saetze: string[]; dinge?: { id: string; tun: string; saetze: string[] }[]; leute?: { id: string; name: string; tun: string; saetze: string[] }[] }[]
   }
   /** Straßenmusik am Marktplatz: einmal am Tag gibt es Taler in den Hut */
   strassenmusik: { tun: string; taler: number; start: Line[]; fertig: string[]; voll: string[] }
@@ -304,6 +304,8 @@ export const spiel = spielJson as unknown as {
   see: { klingel: string[] }
   /** oben auf dem Berg: beide sitzen und schauen */
   aussicht: Line[]
+  /** dieselbe Szene am Badesteg: Füße im Wasser */
+  aussichtSteg: Line[]
   schatz: { zu: string; schluessel: string; titel: string; brief: string; offen: string; gutschein: string }
   /** was Anna bei den gemeinsamen Aktionen sagt */
   zusammen: { kuss: string[]; umarmen: string[]; hand: string[]; handEnde: string[]; kopfstand: string[]; tanzen: string[]; sitzen: Line[]; selfie: string[] }
@@ -348,7 +350,7 @@ export interface DayWish {
 }
 
 export const personById = new Map(spiel.personen.map((p) => [p.id, p]))
-export const nameOf = (wer: Who) => (wer === 'anna' ? spiel.anna.name : wer === 'aron' ? spiel.spieler.name : (personById.get(wer)?.name ?? ''))
+export const nameOf = (wer: Who) => (wer === 'anna' ? spiel.anna.name : wer === 'aron' ? spiel.spieler.name : (personById.get(wer)?.name ?? spiel.vorfreude.orte.flatMap((o) => o.leute ?? []).find((l) => l.id === wer)?.name ?? ''))
 
 /** Pfad zu einem Foto (liegt in public/insel/fotos) */
 export const photoUrl = (datei: string) => `./insel/fotos/${datei}`

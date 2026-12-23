@@ -18,6 +18,8 @@ export const runtime = {
   joy: { x: 0, y: 0, active: false },
   /** beim Sitzen auf Sofa, Bett oder Stuhl: Höhe der Figur über dem Boden (null = steht) */
   seatY: null as number | null,
+  /** sitzt gerade auf dem Boden (Steg, Wiese): Figuren rutschen auf Bodenhöhe */
+  floorSit: false,
   camYaw: Math.PI,
   /** Pfeiltasten: -1 = links herum, 1 = rechts herum */
   camTurn: 0,

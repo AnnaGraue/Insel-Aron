@@ -183,9 +183,9 @@ const lobes: Disc[] = sites.flatMap((s) => (s.q.land ?? DEFAULT_LAND).map(([lx, 
 export const ISLETS = {
   herz: { ...polar(rad(84), 76), r: 7 },
   turm: { ...polar(rad(297), 72), r: 5.6 },
-  /** Vorfreude-Orte: schon zu sehen, die Geschichten kommen noch */
-  berlin: { ...polar(rad(176), 76), r: 8.5 },
-  frankreich: { ...polar(rad(16), 76), r: 8.5 },
+  /** die kleinen Inseln in der Ferne: Oma und Opa im Norden, Italien im Süden */
+  omaopa: { ...polar(rad(176), 76), r: 8.5 },
+  italien: { ...polar(rad(16), 76), r: 8.5 },
 }
 const islets: Disc[] = Object.values(ISLETS)
 /** weiche Vereinigung zweier Abstände */
@@ -345,15 +345,32 @@ export const isWater = (x: number, z: number) => landSd(x, z) > G.water && !(Mat
 /** Hier bleibt der Boden eben (Stände, Terrasse, Wahrzeichen) */
 const flats = pieces.filter((p) => p.clear > 0 && landSd(p.x, p.z) < 0).map((p) => ({ x: p.x, z: p.z, r: p.clear }))
 
+/** Badestege in den Vierteln: Holzplanken 0.34 hoch, die ins Wasser führen (Richtung −z des Teils) */
+const piers = pieces.filter((p) => p.kind === 'badesteg')
+export function onPier(x: number, z: number) {
+  for (const p of piers) {
+    const c = Math.cos(p.rot)
+    const s = Math.sin(p.rot)
+    const dx = x - p.x
+    const dz = z - p.z
+    const lx = dx * c - dz * s
+    const lz = dx * s + dz * c
+    if (Math.abs(lx) < 0.8 && lz > -4.45 && lz < 1.95) return true
+  }
+  return false
+}
+export const PIER_Y = 0.34
+
 /** Tief genug zum Schwimmen? (wer schon schwimmt, bleibt etwas länger dabei) */
 export const isDeep = (x: number, z: number, swimming = false) =>
-  !worldState.interior && !onDock(x, z) && !onBridge(x, z) && groundAt(x, z) < (swimming ? -0.72 : -1)
+  !worldState.interior && !onDock(x, z) && !onBridge(x, z) && !onPier(x, z) && groundAt(x, z) < (swimming ? -0.72 : -1)
 
 /** Höhe, auf der man steht (mit Steg und Brücke) */
 export function heightAt(x: number, z: number) {
   if (worldState.interior) return 0
   if (onDock(x, z)) return Math.max(groundAt(x, z), 0.2 * smooth(z, G.radius - 1.6, G.radius - 0.7))
   if (onBridge(x, z)) return bridgeY(bridgeLocal(x, z)[0])
+  if (onPier(x, z)) return Math.max(groundAt(x, z), PIER_Y)
   return groundAt(x, z)
 }
 
@@ -473,7 +490,7 @@ export const heartSpots: { id: string; x: number; z: number }[] = []
     for (const lz of [8.4, 11.2, 13.6, 16.4, 19.2, 22]) occupied.push({ ...fromSite(s, 0, lz), r: 2.6 })
   }
   // Brücke, Leuchtturm und das Herz auf der kleinen Insel bleiben frei
-  occupied.push({ x: BRIDGE.x, z: BRIDGE.z, r: 6.5 }, { x: ISLETS.turm.x, z: ISLETS.turm.z, r: 2.6 }, { x: ISLETS.herz.x, z: ISLETS.herz.z, r: 1.6 }, { ...TREASURE.chest, r: 1.6 }, { x: ISLETS.berlin.x, z: ISLETS.berlin.z, r: 10 }, { x: ISLETS.frankreich.x, z: ISLETS.frankreich.z, r: 10 })
+  occupied.push({ x: BRIDGE.x, z: BRIDGE.z, r: 6.5 }, { x: ISLETS.turm.x, z: ISLETS.turm.z, r: 2.6 }, { x: ISLETS.herz.x, z: ISLETS.herz.z, r: 1.6 }, { ...TREASURE.chest, r: 1.6 }, { x: ISLETS.omaopa.x, z: ISLETS.omaopa.z, r: 10 }, { x: ISLETS.italien.x, z: ISLETS.italien.z, r: 10 })
   // der Weg auf den Berg und die Kuppe bleiben frei
   for (const b of bergs) {
     occupied.push({ x: b.x, z: b.z, r: BERG_TOP + 1 })
@@ -723,6 +740,13 @@ export const HOME_SPOTS: Record<string, [number, number, number]> = {
 }
 /** Möbel in den anderen Häusern (je Einrichtung; relativ zur Raum-Mitte) */
 const ROOM_BLOCKS: Record<string, [number, number, number][]> = {
+  vereinsheim: [[1.6, -2.0, 0.8], [-1.4, -0.4, 1.0], [-1.5, -2.9, 0.5], [2.4, 1.1, 0.5]],
+  bootsverleih: [[-1.8, -1.6, 0.5], [1.5, -2.6, 1.2], [-2.6, -0.4, 0.4]],
+  fahrradladen: [[-2.2, -1.6, 0.7], [-1.0, -1.6, 0.7], [1.8, -2.7, 1.3], [2.6, 1.0, 0.5], [2.9, -1.9, 0.3]],
+  campingkiosk: [[-1.6, -2.6, 1.4], [1.9, -1.4, 1.0], [2.95, 1.1, 0.9], [-2.6, 0.6, 0.5], [-1.6, 1.2, 0.4]],
+  kanuclub: [[1.6, -1.6, 0.6], [-1.6, -2.6, 0.9], [-2.9, -2.6, 0.4], [-1.8, 1.2, 1.0]],
+  legoladen: [[-3.0, -1.6, 1.3], [-1.3, -1.4, 0.7], [-0.6, -0.4, 0.6], [1.6, -2.0, 0.9], [2.8, 0.2, 0.3], [2.6, 1.4, 0.3], [-2.2, 1.4, 0.4]],
+  museumshalle: [[1.6, -1.6, 1.0], [-1.8, -2.3, 0.7], [-0.9, -1.4, 0.3], [-1.6, 1.2, 0.9]],
   // 1. Stock: Mamas und Papas Schlafzimmer mit Schrank, Sessel und Treppe
   og1: [
     [-1.3, -2.3, 1.0],
@@ -779,6 +803,8 @@ const ROOM_BLOCKS: Record<string, [number, number, number][]> = {
     [0.2, -2.9, 0.7],
   ],
   bootshaus: [
+    [1.6, -1.5, 0.9],
+    [-2.95, -0.6, 0.5],
     [-1.8, -2.6, 1.0],
     [2.4, -2.4, 0.8],
   ],
@@ -787,7 +813,7 @@ const ROOM_BLOCKS: Record<string, [number, number, number][]> = {
     [2.6, -2.4, 0.7],
   ],
 }
-export const roomColliders = (room: string): Collider[] => (room === 'home' ? [...homeColliders, ...homeExtra] : (ROOM_BLOCKS[room] ?? []).map(([x, z, r]) => ({ x: HOME.x + x, z: HOME.z + z, r })))
+export const roomColliders = (room: string): Collider[] => (room === 'home' ? [...homeColliders, ...homeExtra] : (ROOM_BLOCKS[room] ?? ROOM_BLOCKS[siteById.get(room)?.q.room ?? ''] ?? []).map(([x, z, r]) => ({ x: HOME.x + x, z: HOME.z + z, r })))
 /** Platz einer Erinnerung im Haus (Raumkoordinaten) */
 export const roomSpot = (m: MemorySpot): Vec => {
   const at = (m.home ? HOME_SPOTS[m.mem.platz] : m.site.q.spots[m.mem.platz]) ?? [0, -0.5]

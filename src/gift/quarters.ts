@@ -68,7 +68,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
     roof: '#3b8fe3',
     accent: '#ff4f6d',
     height: 5.8,
-    room: 'cafe',
+    room: 'vereinsheim',
     pieces: [
       SIGN,
       { kind: 'wimpelkette', x: 0, z: 8.4, r: 0, clear: 3 },
@@ -98,7 +98,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
     roof: '#d9534a',
     accent: '#3b8fe3',
     height: 4.4,
-    room: 'bootshaus',
+    room: 'bootsverleih',
     pieces: [
       SIGN,
       { kind: 'bank', x: 8.9, z: 8.2, rot: Math.PI / 2, r: 0.9, clear: 1.8 },
@@ -141,7 +141,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
     ],
     spots: {
       sup: [4.4, -2.8],
-      steg: [-3.0, -6.4],
+      steg: [-3.2, -9.4],
       eis: [1.6, -1.6],
     },
     paving: [],
@@ -159,7 +159,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
     roof: '#4f9a3d',
     accent: '#ffd23f',
     height: 4.4,
-    room: 'zimmer',
+    room: 'fahrradladen',
     pieces: [
       SIGN,
       { kind: 'fahrraeder', x: 6.4, z: 4.4, rot: 0.4, r: 1.0, clear: 2 },
@@ -189,7 +189,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
     roof: '#a4533f',
     accent: '#4f8a63',
     height: 6.2,
-    room: 'hotel',
+    room: 'campingkiosk',
     pieces: [
       SIGN,
       { kind: 'zelt', x: -7.4, z: 3.2, rot: 0.5, r: 1.8, h: 2.2, clear: 2.8 },
@@ -227,7 +227,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
     roof: '#5f4a43',
     accent: '#ffd23f',
     height: 7,
-    room: 'lokal',
+    room: 'kanuclub',
     pieces: [
       SIGN,
       { kind: 'kanus', x: 7.8, z: -3.6, rot: 0.2, r: 1.4, clear: 2.6 },
@@ -259,7 +259,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
     roof: '#d9534a',
     accent: '#3b8fe3',
     height: 7.2,
-    room: 'cafe',
+    room: 'legoladen',
     pieces: [
       SIGN,
       { kind: 'spielauto', x: 6.4, z: 3.2, rot: -0.5, r: 1.0, h: 1.2, clear: 2 },
@@ -288,7 +288,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
     roof: '#4a4f58',
     accent: '#ff4f6d',
     height: 7.4,
-    room: 'hotel',
+    room: 'museumshalle',
     pieces: [
       SIGN,
       { kind: 'concorde', x: 0, z: -3.0, r: 0, h: 10, clear: 0 },

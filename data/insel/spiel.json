@@ -869,8 +869,103 @@
     }
   ],
   "vorfreude": {
-    "winken": "Winken",
-    "orte": []
+    "winken": "Hallo sagen",
+    "orte": [
+      {
+        "id": "omaopa",
+        "name": "Oma und Opa",
+        "schild": "Schild lesen",
+        "saetze": [
+          "Hier wohnen Oma und Opa.",
+          "Sag mal Hallo!"
+        ],
+        "dinge": [
+          {
+            "id": "haus",
+            "tun": "Ansehen",
+            "saetze": [
+              "Omas Haus. Es riecht nach Kuchen.",
+              "Im Fenster brennt Licht."
+            ]
+          },
+          {
+            "id": "baum",
+            "tun": "Ansehen",
+            "saetze": [
+              "Opas Tannenbaum. Schön bunt.",
+              "Die Kugeln hat Oma aufgehängt."
+            ]
+          },
+          {
+            "id": "bank",
+            "tun": "Ansehen",
+            "saetze": [
+              "Opas Bank. Hier sitzt er gern.",
+              "Platz für zwei."
+            ]
+          }
+        ],
+        "leute": [
+          {
+            "id": "oma",
+            "name": "Oma",
+            "tun": "Hallo sagen",
+            "saetze": [
+              "Aron, mein Schatz!",
+              "Komm, es gibt Kuchen.",
+              "Du bist ja groß geworden!",
+              "Grüß Anna von mir."
+            ]
+          },
+          {
+            "id": "opa",
+            "name": "Opa",
+            "tun": "Hallo sagen",
+            "saetze": [
+              "Na, Großer!",
+              "Bist du schon Boot gefahren?",
+              "Komm, wir schauen Trecker an.",
+              "Gib Oma einen Kuss."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "italien",
+        "name": "Italien",
+        "schild": "Schild lesen",
+        "saetze": [
+          "Italien! Nächster Sommer?",
+          "Pizza, Eis und Meer."
+        ],
+        "dinge": [
+          {
+            "id": "haus",
+            "tun": "Ansehen",
+            "saetze": [
+              "Ein Haus mit blauen Läden.",
+              "Hier schlafen wir im Urlaub."
+            ]
+          },
+          {
+            "id": "eis",
+            "tun": "Ansehen",
+            "saetze": [
+              "Der Eiswagen! Drei Kugeln?",
+              "Schoko, Erdbeer, Zitrone."
+            ]
+          },
+          {
+            "id": "blumen",
+            "tun": "Ansehen",
+            "saetze": [
+              "Lila Blumen. Die riechen gut.",
+              "Hier summen die Bienen."
+            ]
+          }
+        ]
+      }
+    ]
   },
   "strassenmusik": {
     "tun": "Musik machen",
@@ -2592,5 +2687,24 @@
         ]
       }
     ]
-  }
+  },
+  "aussichtSteg": [
+    {
+      "wer": "erzaehler",
+      "text": "Ihr sitzt am Steg. Füße im Wasser.",
+      "bild": "aussicht",
+      "sie": "sitzen",
+      "er": "sitzen"
+    },
+    {
+      "wer": "anna",
+      "text": "Schau, der See glitzert.",
+      "gefuehl": "herz"
+    },
+    {
+      "wer": "anna",
+      "text": "Platsch! Rein da?",
+      "gefuehl": "lachen"
+    }
+  ]
 }
