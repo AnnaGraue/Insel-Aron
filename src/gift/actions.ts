@@ -1100,7 +1100,7 @@ function talkToPerson(id: string) {
     const annaNear = s.scene === 'island' && dist(runtime.anna, runtime.player) < 11
     const hello = toPages(p.gespraeche[0])
     if (hello[0]) hello[0].tag = `${p.name} · ${p.rolle}`
-    const pages = [...(annaNear ? annaSays(nextOf('vorstellen', spiel.freunde.vorstellen), 'lachen') : []), ...hello]
+    const pages = [...(annaNear ? annaSays(nextOf('vorstellen', spiel.freunde.vorstellen).replace('{name}', p.name), 'lachen') : []), ...hello]
     return film(pages, spot, { anna: annaNear }, () => {
       useGift.setState({ profile: id })
       bump('leute')

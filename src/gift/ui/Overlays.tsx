@@ -4,7 +4,7 @@ import { hush, speak, warmVoice } from '../../audio/voice'
 import { levelUp, paper } from '../sounds'
 import { closeLetter, closeReward, missionSteps } from '../actions'
 import { closeLove } from '../post'
-import { datumText, photoUrl, spiel } from '../story'
+import { chapters, datumText, photoUrl, spiel } from '../story'
 import { levelInfo, useGift } from '../store'
 import { HeartIcon } from './Hud'
 import { DuoChips, HeartRow, LevelEmblem } from './Level'
@@ -14,8 +14,27 @@ import { DuoChips, HeartRow, LevelEmblem } from './Level'
 export function StartScreen() {
   const phase = useGift((s) => s.phase)
   const fresh = useGift((s) => s.stage === 'intro')
+  const done = useGift((s) => s.done.length)
+  const hearts = useGift((s) => s.hearts.length)
   const [leaving, setLeaving] = useState(false)
+  const [sure, setSure] = useState(false)
+  // der Browser soll den Spielstand behalten, auch wenn lange nicht gespielt wird
+  useEffect(() => {
+    try {
+      navigator.storage?.persist?.().catch(() => undefined)
+    } catch {
+      /* nicht überall vorhanden */
+    }
+  }, [])
   if (phase !== 'title') return null
+  const go = () => {
+    unlockAudio()
+    warmVoice()
+    pop()
+    setLeaving(true)
+    window.setTimeout(() => useGift.setState({ phase: 'play' }), 380)
+  }
+  const lv = levelInfo(done, hearts)
   return (
     <div className={`start ${leaving ? 'leaving' : ''}`}>
       <div className="start-card">
@@ -28,18 +47,29 @@ export function StartScreen() {
           ))}
         </h1>
       </div>
-      <button
-        className="start-btn"
-        onClick={() => {
-          unlockAudio()
-          warmVoice()
-          pop()
-          setLeaving(true)
-          window.setTimeout(() => useGift.setState({ phase: 'play' }), 380)
-        }}
-      >
-        {fresh ? 'Ankommen' : 'Weiter'}
-      </button>
+      <div className="start-actions">
+        {!fresh && (
+          <div className="start-save">
+            Dein Spielstand: {spiel.levels[lv.level]} · {done} von {chapters.length} Orten
+          </div>
+        )}
+        <button className="start-btn" onClick={go}>
+          {fresh ? 'Ankommen' : 'Weiterspielen'}
+        </button>
+        {!fresh && (
+          <button
+            className="start-again"
+            onClick={() => {
+              if (!sure) return setSure(true)
+              pop()
+              useGift.getState().reset()
+              window.location.reload()
+            }}
+          >
+            {sure ? 'Wirklich? Alles geht verloren. Nochmal tippen' : 'Von vorn anfangen'}
+          </button>
+        )}
+      </div>
     </div>
   )
 }

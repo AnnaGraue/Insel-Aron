@@ -513,7 +513,6 @@ function Props() {
     if (lamps.current) lamps.current.instanceMatrix.needsUpdate = true
     if (glows.current) glows.current.instanceMatrix.needsUpdate = true
   }, [spots])
-  const wood = toon(PALETTE.holz)
   return (
     <group>
       <instancedMesh ref={lamps} args={[lamp, solid(), spots.length]} frustumCulled={false} castShadow />
@@ -536,20 +535,6 @@ function Props() {
           <mesh material={toon('#fff8e4')} position={[0, 1.27, 0.39]}>
             <boxGeometry args={[0.2, 0.03, 0.02]} />
           </mesh>
-        </group>
-        {/* Bank am Platz */}
-        <group position={[-3.6, 0, 6.6]} rotation-y={0.45}>
-          <mesh material={wood} position-y={0.45} castShadow>
-            <boxGeometry args={[1.7, 0.09, 0.5]} />
-          </mesh>
-          <mesh material={wood} position={[0, 0.82, -0.24]} rotation-x={-0.18} castShadow>
-            <boxGeometry args={[1.7, 0.45, 0.07]} />
-          </mesh>
-          {[-0.7, 0.7].map((x) => (
-            <mesh key={x} material={toon('#a8713f')} position={[x, 0.22, 0]}>
-              <boxGeometry args={[0.1, 0.45, 0.45]} />
-            </mesh>
-          ))}
         </group>
       </StaticMerge>
     </group>

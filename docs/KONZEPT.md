@@ -416,3 +416,11 @@ Noch offen: Testlauf auf Arons Handy, Feinschliff der Texte nach dem ersten Spie
 - Jedes Haus hat eine eigene Einrichtung (`THEMES` in Rooms.tsx, Kollisionen in `ROOM_BLOCKS`): Vereinsheim (Pokalvitrine, Kicker, Trikots), Bootsverleih (Westen, Kanu, Urkunde, Rettungsring), Bootshaus mit Eistheke und SUP, Fahrradladen (Räder, Werkbank, großer Tacho, Helme), Camping-Rezeption (Landkarte, Zelt, Kühlbox, Gondel-Poster), Kanuclub (Medaillenwand, Pokal, Kajak unter der Decke, Podest), Legoladen (Kistenregale, Riesensteine, Führerschein-Schalter, Ampel), Museumshalle (Motor hinter Absperrseil, Vitrine, Concorde, Propeller). Die Erinnerung steht jeweils an ihrem Platz.
 - Vorfreude-Inseln: statt Berlin/Frankreich jetzt „Oma und Opa" (Haus, Tannenbaum, Bank, Laternen; Oma und Opa stehen davor, drehen sich zu Aron, winken und sprechen ihn mit „Hallo sagen" an) und „Italien" (Ferienhaus, Eiswagen, Lavendel, Zypressen). Figuren: `ELDERS` in vorfreude.ts.
 - Mission zu Hause: Erinnerungen der laufenden Suche heißen „Erinnerung" statt „Was ist das?", der Hinweis sagt, in welches Stockwerk es geht („Die Treppe hoch, bis ganz oben in dein Zimmer"). Mama sitzt im Wohnzimmer auf dem Sofa.
+
+## 20. Startbildschirm, Spielstand, kleine Korrekturen
+
+- Startbildschirm: Bei vorhandenem Spielstand steht dort „Dein Spielstand: <Level> · n von 8 Orten", der Knopf heißt „Weiterspielen", darunter „Von vorn anfangen" (zweimal tippen, dann wird alles gelöscht und neu geladen). Beim ersten Mal weiterhin „Ankommen".
+- Spielstand liegt im localStorage des Browsers (`arons-insel`), beim Start wird `navigator.storage.persist()` angefragt, damit der Browser ihn nicht aufräumt. Am sichersten bleibt er, wenn Aron die Seite als App auf den Home-Bildschirm legt.
+- Anna setzt beim Vorstellen den echten Namen ein (vorher stand „{name}" in der Sprechblase).
+- Vor dem Haus steht nur noch eine Bank (die zweite, rein dekorative, ist weg).
+- Camping-Anreise: der große Familien-Van mit Dachzelt, Text zu Mercedes und Vito.

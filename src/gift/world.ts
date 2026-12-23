@@ -659,8 +659,6 @@ export const islandColliders: Collider[] = [
   ...signposts.map((sp) => ({ x: sp.x, z: sp.z, r: 0.22 })),
   // Briefkasten neben dem Platz
   { x: 3.3, z: 6.4, r: 0.35 },
-  // Bank
-  { x: -3.6, z: 6.6, r: 0.8 },
   // Brückengeländer: auf die Brücke kommt man nur von den Enden
   ...[-1, 1].flatMap((side) =>
     [-3.6, -2.4, -1.2, 0, 1.2, 2.4, 3.6].map((along) => ({
