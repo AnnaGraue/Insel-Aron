@@ -763,10 +763,10 @@ export const BUILD: Record<string, (k: Kit) => void> = {
 
   /** Klettergerüst: Holzpfosten, Sprossen, Plattform oben, rote Rutsche, Kletternetz */
   klettergeruest: (k) => {
-    const P = '#c98f55'
+    const P = '#e8564a'
     const RAIL = '#3b8fe3'
     for (const [x, z] of [[-1.0, -1.0], [1.0, -1.0], [-1.0, 1.0], [1.0, 1.0]]) k.solid.push(B(0.16, 2.6, 0.16, P, [x, 1.3, z]))
-    k.solid.push(B(2.3, 0.1, 2.3, '#d9a05b', [0, 1.9, 0]))
+    k.solid.push(B(2.3, 0.1, 2.3, '#3f9a3a', [0, 1.9, 0]))
     for (const z of [-1.08, 1.08]) k.solid.push(B(2.3, 0.06, 0.06, RAIL, [0, 2.5, z]), B(2.3, 0.06, 0.06, RAIL, [0, 2.2, z]))
     k.solid.push(B(0.06, 0.06, 2.3, RAIL, [1.08, 2.5, 0]), B(0.06, 0.06, 2.3, RAIL, [1.08, 2.2, 0]))
     // Sprossen zum Hochklettern (links)

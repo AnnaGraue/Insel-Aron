@@ -144,7 +144,7 @@ export const spotByKey = new Map(memorySpots.map((m) => [m.key, m]))
 export const HOME_ROOMS = ['home', 'og1', 'og2'] as const
 export const isHomeRoom = (room: string) => (HOME_ROOMS as readonly string[]).includes(room)
 /** in welchem Stockwerk ein Platz der Wohnung liegt */
-export const HOME_ROOM_OF: Record<string, string> = { bett: 'og2' }
+export const HOME_ROOM_OF: Record<string, string> = { bett: 'og2', schreibtisch: 'og2' }
 export const roomOfMemory = (m: MemorySpot) => (m.home ? (HOME_ROOM_OF[m.mem.platz] ?? 'home') : m.site.id)
 
 /** Pflanzen zum Anschauen und Stellen zum Bäumepflanzen (botanischer Garten) */
@@ -719,6 +719,7 @@ export const HOME_SPOTS: Record<string, [number, number, number]> = {
   theke: [2.8, 0.2, 1.35],
   balkon: [-2.9, -1.75, 1.5],
   sofa: [-1.4, -2.2, 1.2],
+  schreibtisch: [1.9, -2.3, 1.1],
 }
 /** Möbel in den anderen Häusern (je Einrichtung; relativ zur Raum-Mitte) */
 const ROOM_BLOCKS: Record<string, [number, number, number][]> = {

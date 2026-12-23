@@ -982,6 +982,12 @@
           "Mit extra viel Soße. Lecker!"
         ]
       }
+    ],
+    "sitzen": [
+      "Ah, gemütlich.",
+      "Kurz Pause machen.",
+      "Hier sitzt du gut.",
+      "Füße hoch!"
     ]
   },
   "kasse": {

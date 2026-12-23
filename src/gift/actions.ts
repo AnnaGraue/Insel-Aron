@@ -62,6 +62,19 @@ const HOME_THINGS: Record<string, { room: string; x: number; z: number; h: numbe
   trecker: { room: 'og2', x: 0.9, z: 1.9, h: 0.6, r: 0.6, stand: [0.9, 0.9] },
   spaghetti: { room: 'home', x: -0.65, z: 1.3, h: 1.1, r: 0.5, stand: [-0.65, 2.2] },
 }
+/** Sitzplätze im Haus: Sofa, Bett, Stühle. `y` ist die Höhe der Sitzfläche (Bänke draußen: 0.5) */
+const SEATS: Record<string, { room: string; x: number; z: number; yaw: number; y: number }> = {
+  sofa: { room: 'home', x: -0.4, z: -2.45, yaw: 0, y: 0.6 },
+  liege: { room: 'home', x: 0.12, z: -1.2, yaw: -Math.PI / 2, y: 0.6 },
+  stuhl1: { room: 'home', x: -1.5, z: 0.12, yaw: 0, y: 0.59 },
+  stuhl2: { room: 'home', x: -0.25, z: 0.9, yaw: -Math.PI / 2, y: 0.59 },
+  balkon1: { room: 'home', x: -6.0, z: -1.75, yaw: 0.5, y: 0.59 },
+  balkon2: { room: 'home', x: -4.2, z: -1.75, yaw: -0.5, y: 0.59 },
+  elternbett: { room: 'og1', x: -0.75, z: -1.0, yaw: 0, y: 0.74 },
+  sessel: { room: 'og1', x: -2.3, z: 1.0, yaw: Math.PI / 2 + 0.3, y: 0.59 },
+  aronbett: { room: 'og2', x: -1.3, z: -0.7, yaw: 0, y: 0.74 },
+  schreibtischstuhl: { room: 'og2', x: 1.9, z: -1.9, yaw: 0, y: 0.59 },
+}
 /** Treppen: wo man steht, wohin es geht, und wo man oben bzw. unten ankommt (Raumkoordinaten) */
 const STAIRS: { room: string; to: string; x: number; z: number; stand: [number, number]; label: string; arrive: [number, number] }[] = [
   { room: 'home', to: 'og1', x: 5.55, z: -0.5, stand: [5.55, 1.7], label: 'Nach oben', arrive: [-2.3, 1.6] },
@@ -99,6 +112,12 @@ export function interactables(): Interactable[] {
         const sp = PLAN_SPOTS[id]
         if (sp?.home) list.push({ id: 'plan:' + id, label: planById.get(id)!.tun, x: sp.x, z: sp.z, h: sp.h, r: sp.r, stand: sp.stand })
       }
+    }
+    // Hinsetzen: Sofa, Bett, Stühle
+    for (const [id, t] of Object.entries(SEATS)) {
+      if (t.room !== s.room) continue
+      const at = { x: HOME.x + t.x, z: HOME.z + t.z }
+      list.push({ id: 'sitz:' + id, label: spiel.baenke.tun, x: at.x, z: at.z, h: 0.9, r: 0.7, stand: { x: at.x + Math.sin(t.yaw) * 1.1, z: at.z + Math.cos(t.yaw) * 1.1 } })
     }
     // Kleinigkeiten in den Zimmern (je Stockwerk)
     for (const d of spiel.wohnung.dinge) {
@@ -315,6 +334,7 @@ export function interact(id: string) {
     return usePlan(id.slice(5), (text) => say([{ wer: 'erzaehler', text }], sp ? { x: sp.x, z: sp.z, h: sp.h } : null))
   }
   if (id.startsWith('ding:')) return touchThing(id.slice(5))
+  if (id.startsWith('sitz:')) return sitAt(id.slice(5))
   if (id.startsWith('treppe:')) return goFloor(id.slice(7))
   if (id === 'basteln') return openWorkshop()
   if (id === 'musik') return busk()
@@ -974,6 +994,20 @@ function busk() {
 }
 
 /** Couch, Bett, Kleiderstange …: ein kleiner Satz dazu */
+/** auf Sofa, Bett oder Stuhl setzen: Figur auf die Sitzfläche, kurz verweilen */
+function sitAt(id: string) {
+  const t = SEATS[id]
+  if (!t || runtime.act) return
+  const x = HOME.x + t.x
+  const z = HOME.z + t.z
+  runtime.player.set(x, t.y - 0.5, z)
+  runtime.playerYaw = t.yaw
+  runtime.seatY = t.y - 0.5
+  startAct('sitzen', 4200, { x: x + Math.sin(t.yaw) * 4, z: z + Math.cos(t.yaw) * 4 })
+  bump('sitz')
+  window.setTimeout(() => say([{ wer: 'erzaehler', text: nextLine('sitz', spiel.wohnung.sitzen) }], { x: x + Math.sin(t.yaw) * 2, z: z + Math.cos(t.yaw) * 2, h: 1.0 }), 500)
+}
+
 function touchThing(id: string) {
   const d = spiel.wohnung.dinge.find((x) => x.id === id)
   const t = HOME_THINGS[id]

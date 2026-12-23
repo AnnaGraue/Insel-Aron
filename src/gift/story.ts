@@ -233,7 +233,7 @@ export const spiel = spielJson as unknown as {
   /** Straßenmusik am Marktplatz: einmal am Tag gibt es Taler in den Hut */
   strassenmusik: { tun: string; taler: number; start: Line[]; fertig: string[]; voll: string[] }
   /** Kleinigkeiten in der Wohnung: was er dort tun kann und was dann erzählt wird */
-  wohnung: { dinge: { id: string; tun: string; saetze: string[] }[] }
+  wohnung: { dinge: { id: string; tun: string; saetze: string[] }[]; sitzen: string[] }
   /** Papas Werkstatt in der Garage: Teile sammeln, Projekte bauen */
   bastel: {
     name: string

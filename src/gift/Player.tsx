@@ -41,6 +41,7 @@ export function Player() {
     const blocked = busy(game)
     const now = performance.now()
     if (runtime.act && now > runtime.act.until) runtime.act = null
+    if (runtime.seatY !== null && runtime.act?.kind !== 'sitzen') runtime.seatY = null
     const acting = !!runtime.act || line.phase === 'wurf' || line.phase === 'zug'
 
     // ---------------------------------------------------- schwimmt er?
@@ -181,7 +182,7 @@ export function Player() {
         }
       }
     }
-    p.y = THREE.MathUtils.damp(p.y, runtime.swimming ? -0.92 + Math.sin(now / 420) * 0.05 : runtime.afloat ? boatSeatY() + Math.sin(now / 800) * 0.06 : heightAt(p.x, p.z), runtime.swimming || runtime.afloat ? 6 : 14, dt)
+    p.y = THREE.MathUtils.damp(p.y, runtime.swimming ? -0.92 + Math.sin(now / 420) * 0.05 : runtime.afloat ? boatSeatY() + Math.sin(now / 800) * 0.06 : runtime.seatY !== null ? heightAt(p.x, p.z) + runtime.seatY : heightAt(p.x, p.z), runtime.swimming || runtime.afloat ? 6 : 14, dt)
 
     // ---------------------------------------------------- was ist in der Nähe?
     let nearest: string | null = null

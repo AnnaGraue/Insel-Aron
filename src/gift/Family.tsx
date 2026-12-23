@@ -11,12 +11,12 @@ import { useGift } from './store'
  * Die Familie im Haus: Mama sitzt im Wohnzimmer auf der Couch, Papa steht in der Garage an der Werkbank.
  * Beide stehen in `runtime.npcs`, damit man sie ansprechen kann (siehe talkToPerson in actions.ts).
  */
-const AT_HOME: { id: string; room: string; x: number; z: number; yaw: number; acts: Act[] }[] = [
-  { id: 'mama', room: 'home', x: -1.9, z: -2.3, yaw: 0, acts: ['sitzen'] },
-  { id: 'papa', room: 'home', x: 9.05, z: -1.6, yaw: -Math.PI / 2, acts: ['halten', 'schauen', 'halten', 'strecken'] },
+const AT_HOME: { id: string; room: string; x: number; z: number; y: number; yaw: number; acts: Act[] }[] = [
+  { id: 'mama', room: 'home', x: -1.9, z: -2.45, y: 0.1, yaw: 0, acts: ['sitzen'] },
+  { id: 'papa', room: 'home', x: 9.05, z: -1.6, y: 0, yaw: -Math.PI / 2, acts: ['halten', 'schauen', 'halten', 'strecken'] },
 ]
 
-function Member({ id, room, x, z, yaw, acts }: (typeof AT_HOME)[number]) {
+function Member({ id, room, x, z, y, yaw, acts }: (typeof AT_HOME)[number]) {
   const person = personById.get(id)
   const pose = useMemo(makePose, [])
   const st = useRef({ pageKey: '', pageAt: 0 })
@@ -33,7 +33,7 @@ function Member({ id, room, x, z, yaw, acts }: (typeof AT_HOME)[number]) {
     if (!here) return
     let px = HOME.x + x
     let pz = HOME.z + z
-    let py = 0
+    let py = y
     let fixedYaw = yaw
     if (crew) {
       if (runtime.afloat) {

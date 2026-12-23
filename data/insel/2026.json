@@ -530,6 +530,35 @@
               "notiz": "Das neue Bett"
             }
           ]
+        },
+        {
+          "id": "rad-schreibtisch",
+          "titel": "Hausaufgaben",
+          "platz": "schreibtisch",
+          "zuhause": true,
+          "text": [
+            {
+              "wer": "erzaehler",
+              "text": "Dein Schreibtisch. Stifte, Globus, Rudolph.",
+              "bild": "ort"
+            },
+            {
+              "wer": "anna",
+              "text": "Du schreibst schon richtig schön!",
+              "gefuehl": "freude"
+            },
+            {
+              "wer": "anna",
+              "text": "Mama hilft dir bei den Hausaufgaben.",
+              "gefuehl": "herz"
+            }
+          ],
+          "fotos": [
+            {
+              "datei": "04-hausaufgaben-1.jpg",
+              "notiz": "Am Schreibtisch"
+            }
+          ]
         }
       ]
     },
@@ -850,7 +879,12 @@
               "gefuehl": "lachen"
             }
           ],
-          "fotos": []
+          "fotos": [
+            {
+              "datei": "06-pinnwand-1.jpg",
+              "notiz": "Deine Pinnwand"
+            }
+          ]
         }
       ]
     },
@@ -917,6 +951,10 @@
             }
           ],
           "fotos": [
+            {
+              "datei": "07-legoland-schild-1.jpg",
+              "notiz": "Legoland!"
+            },
             {
               "datei": "07-fahrschule-1.jpg",
               "notiz": "In der Fahrschule"
@@ -1048,6 +1086,10 @@
             {
               "datei": "08-concorde-cockpit-1.jpg",
               "notiz": "Im Cockpit"
+            },
+            {
+              "datei": "08-tupolew-1.jpg",
+              "notiz": "Die Tupolew, von unten"
             }
           ],
           "spiel": "cockpit"

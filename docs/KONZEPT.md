@@ -396,3 +396,8 @@ Noch offen: Testlauf auf Arons Handy, Feinschliff der Texte nach dem ersten Spie
 
 - **Vorlesen** (`src/audio/voice.ts`): jede Sprechblase und kurze Meldung wird mit der deutschen Stimme des Handys vorgelesen (Web Speech API, kein Server). Jede Figur hat ihre eigene Tonlage. Schalter „Vorlesen“ in den Einstellungen; beim Vorlesen schweigen die Tipp-Blips.
 - **Persönliches**: Spaghetti Bolognese und Kakao (Küche, Tisch, Mamas Sätze), Lego-Trecker und Fußball in Arons Zimmer, Planeten-Projektionslampe mit Sternenhimmel an der Decke, Papa spricht über Motorrad, Werkstatt und eBay-Verkäufe.
+
+## 17. Hinsetzen im Haus, neue Fotos
+
+- **Hinsetzen** (`SEATS` in actions.ts): Sofa, Liegefläche, Esstischstühle, Balkonstühle, Elternbett, Lesesessel, Arons Bett und Schreibtischstuhl. Die Figur sitzt auf der Sitzfläche (`runtime.seatY`), Mama sitzt richtig auf der Couch.
+- **Neue Fotos**: Tupolew (Museum), Legoland-Schild, Pinnwand mit Medaillen (Kanu), Aron am Schreibtisch (neue Erinnerung „Hausaufgaben“ in Arons Zimmer, immer erreichbar).

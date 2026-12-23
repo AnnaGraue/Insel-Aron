@@ -16,6 +16,8 @@ export const runtime = {
   pending: null as string | null,
   /** Daumen-Steuerung: x = rechts, y = nach vorn (je -1…1) */
   joy: { x: 0, y: 0, active: false },
+  /** beim Sitzen auf Sofa, Bett oder Stuhl: Höhe der Figur über dem Boden (null = steht) */
+  seatY: null as number | null,
   camYaw: Math.PI,
   /** Pfeiltasten: -1 = links herum, 1 = rechts herum */
   camTurn: 0,
