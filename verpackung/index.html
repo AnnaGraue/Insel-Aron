@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Ein Geschenk für Aron</title>
+<meta name="theme-color" content="#1b2a4a">
+<style>
+  :root { --gold: #ffd23f; --red: #e8564a; --cream: #fff8e4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(120% 80% at 50% 110%, #2f5d8a 0%, #1b2a4a 55%, #0e1630 100%);
+    color: var(--cream);
+    overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; user-select: none; -webkit-user-select: none;
+    padding: env(safe-area-inset-top) 20px env(safe-area-inset-bottom);
+  }
+  .stars { position: fixed; inset: 0; pointer-events: none; }
+  .stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: .7; animation: tw 2.4s ease-in-out infinite; }
+  @keyframes tw { 50% { opacity: .15; transform: scale(.6); } }
+
+  .scene { position: relative; width: min(86vw, 360px); display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .hello { font-size: 30px; font-weight: 900; letter-spacing: .5px; text-shadow: 0 3px 0 rgba(0,0,0,.25); animation: drop .7s cubic-bezier(.3,1.5,.5,1) both; }
+  .hello small { display: block; font-size: 17px; font-weight: 800; opacity: .85; margin-top: 6px; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-30px); } }
+
+  .gift { position: relative; width: 230px; height: 230px; cursor: pointer; animation: wobble 2.2s ease-in-out infinite; }
+  @keyframes wobble { 0%,100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-6px); } }
+  .box { position: absolute; left: 25px; bottom: 0; width: 180px; height: 150px; background: var(--red); border-radius: 10px; box-shadow: inset 0 -16px 0 rgba(0,0,0,.14), 0 18px 30px rgba(0,0,0,.35); }
+  .box::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 34px; margin-left: -17px; background: var(--gold); }
+  .lid { position: absolute; left: 12px; bottom: 138px; width: 206px; height: 50px; background: #f0695d; border-radius: 10px; box-shadow: inset 0 -10px 0 rgba(0,0,0,.12), 0 6px 14px rgba(0,0,0,.25); transform-origin: 20px 100%; transition: transform .8s cubic-bezier(.3,1.4,.5,1), opacity .8s; }
+  .lid::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 34px; margin-left: -17px; background: var(--gold); }
+  .bow { position: absolute; left: 50%; bottom: 176px; width: 0; height: 0; transition: transform .6s, opacity .5s; }
+  .bow i { position: absolute; width: 46px; height: 30px; border: 9px solid var(--gold); border-radius: 50%; bottom: 0; }
+  .bow i:first-child { left: -50px; transform: rotate(-20deg); }
+  .bow i:last-child { left: 4px; transform: rotate(20deg); }
+  .tag { position: absolute; right: -6px; bottom: 60px; background: var(--cream); color: #5a4a3a; font-weight: 900; font-size: 18px; padding: 8px 14px; border-radius: 10px; transform: rotate(8deg); box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+  .tag::before { content: ""; position: absolute; left: -10px; top: 50%; width: 14px; height: 3px; background: #c9a04a; }
+  .tap { font-size: 18px; font-weight: 900; color: var(--gold); animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.08); opacity: .75; } }
+
+  .open .gift { animation: none; }
+  .open .hello { opacity: 0; transition: opacity .4s; }
+  .open .lid { transform: translate(-30px, -170px) rotate(-38deg); opacity: 0; }
+  .open .bow { transform: translateY(-160px) rotate(40deg); opacity: 0; }
+  .open .tap { display: none; }
+  .glow { position: absolute; left: 50%; bottom: 60px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 60px 40px rgba(255,210,63,.7); opacity: 0; transition: opacity .5s; }
+  .open .glow { opacity: 1; }
+
+  .card { position: absolute; left: 50%; bottom: 40px; width: 250px; margin-left: -125px; background: var(--cream); color: #3a2c28; border-radius: 22px; padding: 22px 18px 18px; box-shadow: 0 20px 40px rgba(0,0,0,.4); opacity: 0; transform: translateY(60px) scale(.6); transition: transform .9s .35s cubic-bezier(.3,1.4,.5,1), opacity .5s .35s; pointer-events: none; }
+  .open .card { opacity: 1; transform: translateY(-120px) scale(1); pointer-events: auto; }
+  .card .island { font-size: 54px; line-height: 1; }
+  .card h1 { font-size: 26px; font-weight: 900; margin: 8px 0 4px; }
+  .card p { font-size: 17px; font-weight: 800; color: #7a5a4a; line-height: 1.35; }
+  .card p b { color: #e8564a; }
+
+  .go { display: none; margin-top: 10px; width: 100%; padding: 18px 30px 20px; border: 0; border-radius: 999px; background: var(--gold); color: #3a2c28; font: inherit; font-size: 26px; font-weight: 900; box-shadow: 0 7px 0 #d9a514, 0 14px 30px rgba(0,0,0,.35); animation: pop .6s .9s cubic-bezier(.3,1.6,.5,1) both, breathe 2.2s 1.6s ease-in-out infinite; }
+  .go:active { transform: translateY(5px); box-shadow: 0 2px 0 #d9a514; }
+  .open .go { display: block; }
+  @keyframes pop { from { opacity: 0; transform: scale(.4); } }
+  @keyframes breathe { 50% { transform: scale(1.04); } }
+  .hint { display: none; font-size: 14px; font-weight: 800; opacity: .8; line-height: 1.5; animation: pop .6s 1.4s both; }
+  .open .hint { display: block; }
+  .hint .ico { display: inline-block; width: 22px; height: 22px; vertical-align: -5px; border-radius: 6px; background: var(--cream); color: #1b2a4a; font-size: 15px; line-height: 22px; font-weight: 900; }
+
+  .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .confetti i { position: absolute; top: -12px; width: 10px; height: 14px; border-radius: 3px; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  .shake { animation: shake .5s; }
+  @keyframes shake { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-8deg) translateY(-8px); } 50% { transform: rotate(8deg) translateY(-12px); } 80% { transform: rotate(-5deg); } }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="confetti" id="confetti"></div>
+
+<div class="scene" id="scene">
+  <div class="hello">Hallo Aron! <small>Hier ist ein Geschenk für dich.</small></div>
+
+  <div class="gift" id="gift" role="button" aria-label="Geschenk öffnen">
+    <div class="glow"></div>
+    <div class="box"></div>
+    <div class="lid"></div>
+    <div class="bow"><i></i><i></i></div>
+    <div class="tag">Für Aron</div>
+    <div class="card">
+      <div class="island">🏝️</div>
+      <h1>Arons Insel</h1>
+      <p>Deine eigene Insel.<br>Mit <b>Anna</b> drauf.<br>Von Anna, für dich. ❤️</p>
+    </div>
+  </div>
+
+  <div class="tap">Tippe auf das Geschenk!</div>
+
+  <button class="go" id="go">Auspacken!</button>
+  <div class="hint">Danach: <span class="ico">⬆</span> Teilen → „Zum Home-Bildschirm“.<br>Dann bleibt dein Spielstand immer da.</div>
+</div>
+
+<script>
+  var GAME = 'https://claude.ai/artifact/T3622iEcbp7gY41gdmPUZb';
+  var stars = document.getElementById('stars');
+  for (var i = 0; i < 60; i++) {
+    var s = document.createElement('i');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 2.4) + 's';
+    s.style.transform = 'scale(' + (0.5 + Math.random()) + ')';
+    stars.appendChild(s);
+  }
+  var scene = document.getElementById('scene');
+  var gift = document.getElementById('gift');
+  var taps = 0;
+  function say(text) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'de-DE'; u.rate = 0.95; u.pitch = 1.05;
+      var v = speechSynthesis.getVoices().filter(function (v) { return v.lang && v.lang.indexOf('de') === 0; });
+      if (v.length) u.voice = v.find(function (x) { return /Anna|Petra|Helena/.test(x.name); }) || v[0];
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function confetti() {
+    var c = document.getElementById('confetti');
+    var cols = ['#ffd23f', '#e8564a', '#5fb8c9', '#3f9a3a', '#ff8a3d', '#fff8e4'];
+    for (var i = 0; i < 90; i++) {
+      var p = document.createElement('i');
+      p.style.left = Math.random() * 100 + '%';
+      p.style.background = cols[i % cols.length];
+      p.style.animationDuration = (2.2 + Math.random() * 2) + 's';
+      p.style.animationDelay = (Math.random() * 0.8) + 's';
+      p.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+      c.appendChild(p);
+    }
+  }
+  gift.addEventListener('click', function () {
+    if (scene.classList.contains('open')) return;
+    taps++;
+    if (taps < 3) {
+      gift.classList.remove('shake'); void gift.offsetWidth; gift.classList.add('shake');
+      if (navigator.vibrate) navigator.vibrate(40);
+      say(taps === 1 ? 'Hallo Aron! Tipp noch mal.' : 'Noch einmal!');
+      return;
+    }
+    scene.classList.add('open');
+    confetti();
+    if (navigator.vibrate) navigator.vibrate([60, 40, 120]);
+    say('Überraschung! Deine eigene Insel. Von Anna, für dich. Tipp auf Auspacken!');
+  });
+  document.getElementById('go').addEventListener('click', function () {
+    say('Los geht es!');
+    setTimeout(function () { window.location.href = GAME; }, 350);
+  });
+</script>
+</body>
+</html>
