@@ -99,11 +99,16 @@ export function interactables(): Interactable[] {
       const f = frameSlot(i)
       list.push({ id: 'foto:' + fr.id, label: 'Fotos anschauen', x: f.x, z: f.z, h: f.y + 0.5, r: 1.35, stand: { x: f.x, z: f.z + 2.4 } })
     })
+    // noch nicht gefundene Erinnerungen: sie haben Vorrang vor Hinsetzen und Kleinkram am selben Möbel
+    const fresh: Vec[] = []
     for (const m of memorySpots) {
       if (!m.inside || roomOfMemory(m) !== s.room || (!m.home && !s.done.includes(m.site.id))) continue
       const at = roomSpot(m)
-      list.push({ id: m.key, label: memoryLabel(m, s.hearts, s.stage === 'suche' && searchChapter(s)?.id === m.site.id ? 'Erinnerung' : 'Was ist das?'), x: at.x, z: at.z, h: 1.3, r: 0.75, stand: towards(at, runtime.player, 1.45) })
+      const found = s.hearts.includes(m.key)
+      if (!found) fresh.push(at)
+      list.push({ id: m.key, label: memoryLabel(m, s.hearts, s.stage === 'suche' && searchChapter(s)?.id === m.site.id ? 'Erinnerung' : 'Was ist das?'), x: at.x, z: at.z, h: 1.3, r: found ? 0.75 : 1.3, stand: towards(at, runtime.player, 1.45) })
     }
+    const nearFresh = (x: number, z: number) => fresh.some((f) => Math.hypot(f.x - x, f.z - z) < 1.7)
     if (s.room === 'home') {
       // Brett „Pläne für uns“ mit der Reisekasse daneben
       const b = { x: HOME.x + BOARD.x, z: HOME.z + BOARD.z }
@@ -117,12 +122,13 @@ export function interactables(): Interactable[] {
     for (const [id, t] of Object.entries(SEATS)) {
       if (t.room !== s.room) continue
       const at = { x: HOME.x + t.x, z: HOME.z + t.z }
+      if (nearFresh(at.x, at.z)) continue
       list.push({ id: 'sitz:' + id, label: spiel.baenke.tun, x: at.x, z: at.z, h: 0.9, r: 0.7, stand: { x: at.x + Math.sin(t.yaw) * 1.1, z: at.z + Math.cos(t.yaw) * 1.1 } })
     }
     // Kleinigkeiten in den Zimmern (je Stockwerk)
     for (const d of spiel.wohnung.dinge) {
       const t = HOME_THINGS[d.id]
-      if (t && t.room === s.room) list.push({ id: 'ding:' + d.id, label: d.tun, x: HOME.x + t.x, z: HOME.z + t.z, h: t.h, r: t.r, stand: { x: HOME.x + t.stand[0], z: HOME.z + t.stand[1] } })
+      if (t && t.room === s.room && !nearFresh(HOME.x + t.x, HOME.z + t.z)) list.push({ id: 'ding:' + d.id, label: d.tun, x: HOME.x + t.x, z: HOME.z + t.z, h: t.h, r: t.r, stand: { x: HOME.x + t.stand[0], z: HOME.z + t.stand[1] } })
     }
     return list
   }
