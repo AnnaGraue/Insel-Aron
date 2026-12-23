@@ -47,6 +47,8 @@ const HEAD_Y = 0.36
 /** so viel länger sind die Beine als im Grundmodell */
 const LEG = 0.09
 const HIP = 0.58 + LEG
+/** Sitzhöhe aller Sitzgelegenheiten (Bank-Sitzfläche liegt bei 0.5) */
+const SEAT = 0.54
 const SHOULDER = 1.08
 const DEG = Math.PI / 180
 const onHead = (az: number, el: number, r: number): [number, number, number] => [Math.sin(az * DEG) * Math.cos(el * DEG) * r, Math.sin(el * DEG) * r, Math.cos(az * DEG) * Math.cos(el * DEG) * r]
@@ -360,7 +362,8 @@ export function Figure({ look, pose, onStep, lite = false }: { look: Look; pose:
     s.flip = THREE.MathUtils.damp(s.flip, pose.act === 'kopfstand' ? 1 : 0, 6, dt)
     s.sit = THREE.MathUtils.damp(s.sit, pose.act === 'sitzen' ? 1 : 0, 7, dt)
     const dance = pose.act === 'tanzen' ? Math.sin((t - s.actAt) * 3.1) * 0.55 : 0
-    r.position.set(pose.x, pose.y + (s.flip * 2.08 - s.sit * (HIP - 0.14)) * look.groesse, pose.z)
+    // Sitzen: der Po landet auf Sitzhöhe SEAT (Bank, Sofa, Bootsbank), nicht auf dem Boden
+    r.position.set(pose.x, pose.y + (s.flip * 2.08 - s.sit * (HIP - SEAT)) * look.groesse, pose.z)
     r.rotation.set(s.swim * 1.18 + s.flip * Math.PI, pose.yaw + dance, 0, 'YXZ')
     if (guitar.current) guitar.current.visible = pose.act === 'gitarre'
 
@@ -595,7 +598,7 @@ export function Figure({ look, pose, onStep, lite = false }: { look: Look; pose:
     if (act === 'tanzen') stride = Math.sin(at * 6.2) * 0.32
     if (act === 'kopfstand') stride = Math.sin(at * 4.4) * 0.42 * s.flip
     // im Sitzen zeigen beide Beine nach vorn
-    const sitLeg = -1.42 * s.sit
+    const sitLeg = -1.05 * s.sit
     if (legL.current) {
       legL.current.rotation.x = -stride
       legL.current.position.y = HIP + Math.max(0, Math.cos(s.phase)) * 0.05 * speedNorm

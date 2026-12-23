@@ -64,15 +64,15 @@ const HOME_THINGS: Record<string, { room: string; x: number; z: number; h: numbe
 }
 /** Sitzplätze im Haus: Sofa, Bett, Stühle. `y` ist die Höhe der Sitzfläche (Bänke draußen: 0.5) */
 const SEATS: Record<string, { room: string; x: number; z: number; yaw: number; y: number }> = {
-  sofa: { room: 'home', x: -0.4, z: -2.45, yaw: 0, y: 0.6 },
-  liege: { room: 'home', x: 0.12, z: -1.2, yaw: -Math.PI / 2, y: 0.6 },
+  sofa: { room: 'home', x: -0.4, z: -2.15, yaw: 0, y: 0.6 },
+  liege: { room: 'home', x: -0.15, z: -1.2, yaw: -Math.PI / 2, y: 0.6 },
   stuhl1: { room: 'home', x: -1.5, z: 0.12, yaw: 0, y: 0.59 },
   stuhl2: { room: 'home', x: -0.25, z: 0.9, yaw: -Math.PI / 2, y: 0.59 },
   balkon1: { room: 'home', x: -6.0, z: -1.75, yaw: 0.5, y: 0.59 },
   balkon2: { room: 'home', x: -4.2, z: -1.75, yaw: -0.5, y: 0.59 },
-  elternbett: { room: 'og1', x: -0.75, z: -1.0, yaw: 0, y: 0.74 },
+  elternbett: { room: 'og1', x: -0.75, z: -0.8, yaw: 0, y: 0.74 },
   sessel: { room: 'og1', x: -2.3, z: 1.0, yaw: Math.PI / 2 + 0.3, y: 0.59 },
-  aronbett: { room: 'og2', x: -1.3, z: -0.7, yaw: 0, y: 0.74 },
+  aronbett: { room: 'og2', x: -1.3, z: -0.45, yaw: 0, y: 0.74 },
   schreibtischstuhl: { room: 'og2', x: 1.9, z: -1.9, yaw: 0, y: 0.59 },
 }
 /** Treppen: wo man steht, wohin es geht, und wo man oben bzw. unten ankommt (Raumkoordinaten) */

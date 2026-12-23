@@ -12,7 +12,7 @@ import { useGift } from './store'
  * Beide stehen in `runtime.npcs`, damit man sie ansprechen kann (siehe talkToPerson in actions.ts).
  */
 const AT_HOME: { id: string; room: string; x: number; z: number; y: number; yaw: number; acts: Act[] }[] = [
-  { id: 'mama', room: 'home', x: -1.9, z: -2.45, y: 0.1, yaw: 0, acts: ['sitzen'] },
+  { id: 'mama', room: 'home', x: -1.9, z: -2.15, y: 0.1, yaw: 0, acts: ['sitzen'] },
   { id: 'papa', room: 'home', x: 9.05, z: -1.6, y: 0, yaw: -Math.PI / 2, acts: ['halten', 'schauen', 'halten', 'strecken'] },
 ]
 

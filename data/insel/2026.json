@@ -528,6 +528,10 @@
             {
               "datei": "04-bett-neu-1.jpg",
               "notiz": "Das neue Bett"
+            },
+            {
+              "datei": "04-planetenlampe-1.jpg",
+              "notiz": "Deine Planetenlampe"
             }
           ]
         },
@@ -616,6 +620,10 @@
             {
               "datei": "05-anreise-lenkrad-1.jpg",
               "notiz": "Am Lenkrad"
+            },
+            {
+              "datei": "05-anreise-anna-papa-1.jpg",
+              "notiz": "Anna und Papa vorne"
             }
           ]
         },
@@ -764,7 +772,16 @@
           "bild": "weit"
         }
       ],
-      "fotos": [],
+      "fotos": [
+        {
+          "datei": "06-kanu-pause-familie-1.jpg",
+          "notiz": "Pause mit Mama und Papa"
+        },
+        {
+          "datei": "06-kanu-pause-papa-1.jpg",
+          "notiz": "Stärkung bei Papa"
+        }
+      ],
       "erinnerungen": [
         {
           "id": "kanu-start",
@@ -789,6 +806,10 @@
             }
           ],
           "fotos": [
+            {
+              "datei": "06-kanu-steg-1.jpg",
+              "notiz": "Nummer 4, bereit!"
+            },
             {
               "datei": "06-kanu-rennen-1.jpg",
               "notiz": "Im Rennen"
@@ -849,6 +870,14 @@
           ],
           "fotos": [
             {
+              "datei": "06-kanu-podest-2.jpg",
+              "notiz": "Platz 1!"
+            },
+            {
+              "datei": "06-kanu-mama-1.jpg",
+              "notiz": "Mama drückt dich"
+            },
+            {
               "datei": "06-kanu-podest-1.jpg",
               "notiz": "Ganz oben"
             },
@@ -880,6 +909,10 @@
             }
           ],
           "fotos": [
+            {
+              "datei": "06-kanu-treppe-1.jpg",
+              "notiz": "Mit Paddel die Treppe hoch"
+            },
             {
               "datei": "06-pinnwand-1.jpg",
               "notiz": "Deine Pinnwand"
@@ -1053,7 +1086,32 @@
           "bild": "weit"
         }
       ],
-      "fotos": [],
+      "fotos": [
+        {
+          "datei": "08-flugzeug-familie-1.jpg",
+          "notiz": "Alle im Flugzeug"
+        },
+        {
+          "datei": "08-flugzeug-anna-aron-1.jpg",
+          "notiz": "Gummischlangen"
+        },
+        {
+          "datei": "08-flugzeug-anna-papa-1.jpg",
+          "notiz": "Anna und Papa"
+        },
+        {
+          "datei": "08-bob-anna-1.jpg",
+          "notiz": "Anna im Bob"
+        },
+        {
+          "datei": "08-lok-anna-papa-1.jpg",
+          "notiz": "Vor der Lok"
+        },
+        {
+          "datei": "08-cat-papa-aron-1.jpg",
+          "notiz": "Die Riesen-Schaufel"
+        }
+      ],
       "erinnerungen": [
         {
           "id": "museum-concorde",
@@ -1088,6 +1146,10 @@
               "notiz": "Im Cockpit"
             },
             {
+              "datei": "08-concorde-cockpit-2.jpg",
+              "notiz": "Im Cockpit"
+            },
+            {
               "datei": "08-tupolew-1.jpg",
               "notiz": "Die Tupolew, von unten"
             }
@@ -1119,6 +1181,46 @@
             {
               "datei": "08-uboot-familie-1.jpg",
               "notiz": "Vor dem U-Boot"
+            },
+            {
+              "datei": "08-uboot-innen-1.jpg",
+              "notiz": "Drinnen, rotes Licht"
+            }
+          ]
+        },
+        {
+          "id": "museum-rennwagen",
+          "titel": "Die Rennwagen",
+          "platz": "oldtimer",
+          "text": [
+            {
+              "wer": "erzaehler",
+              "text": "Ein alter Rennwagen. Steig ein!",
+              "bild": "ort"
+            },
+            {
+              "wer": "anna",
+              "text": "Brumm! Du warst der schnellste Fahrer.",
+              "gefuehl": "lachen"
+            },
+            {
+              "wer": "anna",
+              "text": "Und im Bob warst du auch drin.",
+              "gefuehl": "freude"
+            }
+          ],
+          "fotos": [
+            {
+              "datei": "08-bronzeauto-1.jpg",
+              "notiz": "Vollgas!"
+            },
+            {
+              "datei": "08-rennwagen-1.jpg",
+              "notiz": "Im Rennwagen"
+            },
+            {
+              "datei": "08-bob-aron-1.jpg",
+              "notiz": "Im Bob"
             }
           ]
         },
@@ -1150,7 +1252,12 @@
               "gefuehl": "herz"
             }
           ],
-          "fotos": []
+          "fotos": [
+            {
+              "datei": "08-gunbus-1.jpg",
+              "notiz": "Das größte Motorrad"
+            }
+          ]
         }
       ]
     }

@@ -301,6 +301,7 @@ export const QUARTERS: Record<string, QuarterDef> = {
       concorde: [3.0, 7.2],
       uboot: [-7.2, 5.2],
       motor: [1.6, -1.6],
+      oldtimer: [6.6, 6.8],
     },
     paving: [{ x: 0, z: 6.0, rx: 10, rz: 3.4 }],
   },

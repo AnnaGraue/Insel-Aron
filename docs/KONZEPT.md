@@ -401,3 +401,10 @@ Noch offen: Testlauf auf Arons Handy, Feinschliff der Texte nach dem ersten Spie
 
 - **Hinsetzen** (`SEATS` in actions.ts): Sofa, Liegefläche, Esstischstühle, Balkonstühle, Elternbett, Lesesessel, Arons Bett und Schreibtischstuhl. Die Figur sitzt auf der Sitzfläche (`runtime.seatY`), Mama sitzt richtig auf der Couch.
 - **Neue Fotos**: Tupolew (Museum), Legoland-Schild, Pinnwand mit Medaillen (Kanu), Aron am Schreibtisch (neue Erinnerung „Hausaufgaben“ in Arons Zimmer, immer erreichbar).
+
+## 18. Sitzhöhe und Museums-/Kanu-Fotos
+
+- Sitzen: Figuren setzen sich jetzt auf die Sitzfläche (Konstante `SEAT` in Figure.tsx, Sitzfläche der Bänke bei 0.5), nicht mehr auf den Boden. Gilt für Spieler, Mama, Crew und Boote. Beine hängen leicht nach unten (-1.05 rad).
+- Sitzplätze im Haus liegen an der Vorderkante der Möbel (Sofa z -2.15, Betten weiter vorn), damit die Figur nicht in der Lehne steckt.
+- Museum: Kapitel-Fotos (Flugzeugkabine, Bob, Lok, CAT-Schaufel), neue Erinnerung „Die Rennwagen" am Oldtimer, Cockpit/U-Boot-innen/Gunbus bei den vorhandenen Erinnerungen.
+- Kanu: Steg-Foto am Start, Podest- und Mama-Umarmung (Videobild) bei Platz 1, Treppe mit Paddel bei den Medaillen, Pausenfotos als Kapitel-Fotos. Anreise-Selfie bei Camping, Planetenlampe beim Bett.
