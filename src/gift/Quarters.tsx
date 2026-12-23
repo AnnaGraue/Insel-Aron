@@ -831,13 +831,23 @@ export const BUILD: Record<string, (k: Kit) => void> = {
     k.solid.push(C(0.08, 0.07, 0.16, '#d9534a', [-0.3, 0.83, 0.1], 8), C(0.08, 0.07, 0.16, '#ffd23f', [0.3, 0.83, -0.1], 8))
   },
 
-  /** Auto mit Dachbox (Anreise) */
+  /** Der große Familien-Van (Anreise): lang, dunkelgrau, mit aufgeklapptem Dachzelt und Leiter */
   auto: (k) => {
-    k.solid.push(B(3.2, 0.7, 1.6, '#3f4a5e', [0, 0.65, 0]), B(1.9, 0.6, 1.4, '#3f4a5e', [-0.2, 1.3, 0]))
-    k.solid.push(B(1.6, 0.4, 1.1, '#59b7ee', [-0.2, 1.4, 0]))
-    k.solid.push(B(1.8, 0.3, 0.8, '#2f2c2a', [-0.2, 1.75, 0]))
-    for (const x of [-1.0, 1.0]) for (const z of [-0.85, 0.85]) k.solid.push(C(0.3, 0.3, 0.2, '#2f2c2a', [x, 0.3, z], 10, [Math.PI / 2, 0, 0]))
-    k.glow.push(B(0.05, 0.16, 0.3, WARM, [1.62, 0.75, 0.5]), B(0.05, 0.16, 0.3, WARM, [1.62, 0.75, -0.5]))
+    k.solid.push(B(4.4, 0.9, 1.9, '#4a4f58', [0, 0.78, 0]), B(3.6, 0.8, 1.8, '#4a4f58', [-0.2, 1.6, 0]), B(0.6, 0.5, 1.7, '#4a4f58', [2.0, 1.3, 0], [0, 0, -0.5]))
+    // Fenster rundherum, Scheinwerfer, Räder
+    k.solid.push(B(3.3, 0.5, 1.84, '#59b7ee', [-0.2, 1.65, 0]), B(0.5, 0.5, 1.72, '#59b7ee', [2.0, 1.4, 0], [0, 0, -0.5]))
+    for (const x of [-1.4, 1.4]) for (const z of [-1.0, 1.0]) k.solid.push(C(0.36, 0.36, 0.24, '#2f2c2a', [x, 0.36, z], 12, [Math.PI / 2, 0, 0]), C(0.18, 0.18, 0.26, '#c9ced6', [x, 0.36, z], 10, [Math.PI / 2, 0, 0]))
+    k.glow.push(B(0.05, 0.18, 0.34, WARM, [2.22, 0.9, 0.6]), B(0.05, 0.18, 0.34, WARM, [2.22, 0.9, -0.6]))
+    k.solid.push(B(0.05, 0.14, 0.3, '#d9534a', [-2.22, 0.9, 0.6]), B(0.05, 0.14, 0.3, '#d9534a', [-2.22, 0.9, -0.6]), S(0.1, '#c9ced6', [2.24, 1.1, 0], 1, 0))
+    // Dachzelt: Bodenplatte, aufgeklappter Deckel wie ein Dach, Stoff dazwischen, Leiter hinten
+    k.solid.push(B(2.6, 0.12, 1.5, '#2f2c2a', [-0.6, 2.06, 0]))
+    k.solid.push(B(2.6, 0.08, 1.5, '#1f3a5a', [-0.6, 2.85, 0], [0, 0, 0.42]))
+    k.solid.push(prism(2.5, 0.75, 1.45, '#e9a23b', [-0.6, 2.12, 0]))
+    k.solid.push(B(0.6, 0.5, 0.04, '#bfe6f2', [-1.5, 2.45, 0.74]), B(0.6, 0.5, 0.04, '#bfe6f2', [-1.5, 2.45, -0.74]))
+    k.glow.push(S(0.09, WARM, [-0.4, 2.5, 0], 1, 0))
+    for (const z of [-0.3, 0.3]) k.solid.push(C(0.03, 0.03, 2.2, IRON, [-2.4, 1.05, z], 6, [0, 0, 0.35]))
+    for (let i = 0; i < 5; i++) k.solid.push(B(0.04, 0.04, 0.6, IRON, [-2.75 + i * 0.18, 0.2 + i * 0.48, 0]))
+    k.solid.push(S(0.18, '#d9534a', [0.6, 2.2, -0.3], 1, 0), S(0.16, '#3f9a3a', [0.9, 2.2, 0.2], 1, 0))
   },
 
   /** Gondel der Seilbahn auf einer Stütze */

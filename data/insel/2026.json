@@ -596,34 +596,39 @@
       "erinnerungen": [
         {
           "id": "camping-anreise",
-          "titel": "Die Anreise",
+          "titel": "Unser großer Wagen",
           "platz": "bus",
           "text": [
             {
               "wer": "erzaehler",
-              "text": "Ein Auto mit Dachbox. Startklar.",
+              "text": "Unser großer Mercedes. Oben im Dach schläft man.",
               "bild": "ort"
             },
             {
               "wer": "anna",
-              "text": "Am Lenkrad: du. Fast.",
+              "text": "Zelt auf dem Dach! Besser als jedes Hotel.",
               "gefuehl": "lachen",
               "sie": "zeigen"
             },
             {
               "wer": "anna",
-              "text": "Lange Fahrt. Aber es hat sich gelohnt.",
+              "text": "Damit waren wir oft im Urlaub.",
               "gefuehl": "freude"
+            },
+            {
+              "wer": "anna",
+              "text": "Und das: Papa und ich im Vito. Auf dem Weg zu dir!",
+              "gefuehl": "herz"
             }
           ],
           "fotos": [
             {
               "datei": "05-anreise-lenkrad-1.jpg",
-              "notiz": "Am Lenkrad"
+              "notiz": "Unser großer Wagen"
             },
             {
               "datei": "05-anreise-anna-papa-1.jpg",
-              "notiz": "Anna und Papa vorne"
+              "notiz": "Anna und Papa im Vito, unterwegs zu Aron"
             }
           ]
         },
